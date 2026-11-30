@@ -1,94 +1,140 @@
-# Calendario de publicación · Serie psicotrading
+# Calendario de publicación · Serie psicotrading (v2 optimizada)
 
-Hora: 18:00 (America/Mazatlan). Instagram (@caelumjournal) como Reel; YouTube (Caelum) como Short público.
+Hora: 18:00 America/Mazatlan (19:00 CDMX), un video por día.
+Instagram (@caelumjournal): Reel, share_to_feed=true, portada thumb_offset=1600 ms (frame del gancho), primer comentario con la pregunta.
+YouTube (Caelum): Short público, categoría 27 (Educación), made_for_kids=false.
 Video: https://raw.githubusercontent.com/ger536709-png/caelumjournal-redes/main/videos/CaelumJournal_<archivo>.mp4
 
-| # | Fecha | Archivo | YouTube título |
+| # | Fecha | Archivo | Título YouTube |
 |---|-------|---------|----------------|
-| 01 | 2026-11-30 | fomo | Ese tren ya se fue: FOMO en trading #Shorts |
-| 02 | 2026-12-01 | tamano | Un contrato de más: tamaño de posición #Shorts |
-| 03 | 2026-12-02 | racha | 5 ganadas no te hacen invencible #Shorts |
-| 04 | 2026-12-03 | sobreoperar | Más lances, menos peces: sobreoperar #Shorts |
-| 05 | 2026-12-04 | journal | Sin registro repites el mismo error #Shorts |
-| 06 | 2026-12-05 | venganza | El trade de venganza tumba tu cuenta #Shorts |
+| 01 | 2026-11-30 | fomo | Por esto pierdes cuando entras tarde (FOMO) #Shorts |
+| 02 | 2026-12-01 | tamano | El error de tamaño que quema cuentas fondeadas #Shorts |
+| 03 | 2026-12-02 | racha | Ganó 5 seguidas… y perdió la semana #Shorts |
+| 04 | 2026-12-03 | sobreoperar | 8 trades, -2.6R. 1 trade, +3R #Shorts |
+| 05 | 2026-12-04 | journal | Cayó en el mismo error 3 veces (¿tú también?) #Shorts |
+| 06 | 2026-12-05 | venganza | El -1R no te quemó la cuenta. Esto sí. #Shorts |
 
-## Textos (Instagram caption = YouTube descripción)
+Tags YouTube (todos): trading, psicotrading, psicologia del trading, cuenta fondeada, prop firm, fundednext, gestion de riesgo, day trading, trading para principiantes, futuros, forex, caelumjournal
+
+---
 
 ### 01 fomo
-Ese tren ya se fue. 🚆 Y perseguirlo te sale caro.
+IG:
+Entrar tarde a un trade te cuesta más de lo que crees 🚆
 
-Entrar tarde = stop más lejos, objetivo más corto, R:B que no vale la pena.
+Cuando el precio ya se fue:
+❌ tu stop queda más lejos
+❌ tu objetivo queda más corto
+❌ tu R:B pasa de 3.0 a casi nada
+
+El FOMO no te hace ganar el movimiento. Te hace pagar el final.
 Si el precio ya se fue, no lo persigas: siempre llega otro setup.
 
-¿Cuántas veces has entrado tarde por FOMO? 👇
-Guárdalo para tu próximo "ya se va sin mí".
+Comenta "TREN" si alguna vez entraste tarde y lo pagaste 👇
+📌 Guárdalo para el próximo "se va sin mí".
+📤 Mándaselo a tu amigo que persigue velas.
 
-📓 CaelumJournal · Serie psicotrading 01/06
+Serie psicotrading 01/06 · @caelumjournal
 Información general, no asesoría financiera.
 
-#trading #fomo #psicotrading #tradingfondeado #fundednext #daytrading #diariodetrading
+#trading #fomo #psicotrading #cuentafondeada #daytrading
+Primer comentario: ¿Qué te pasa más: entrar tarde o salir antes de tiempo? 👇
 
 ### 02 tamano
-"Uno más, no pasa nada"… hasta que pasa. 🎈
+El error de tamaño que quema cuentas fondeadas 🎈
 
-Cada contrato extra infla tu riesgo. Con suficiente tamaño, un movimiento normal te termina el día.
+"Uno más, no pasa nada"…
+Cada contrato extra infla tu riesgo hasta que un movimiento NORMAL del mercado te termina el día.
+
+Con $1,000 de límite diario:
+2 contratos = 20% del límite ✅
+10 contratos = un solo trade y se acabó ❌
+
 Elige el tamaño que tu cuenta aguanta, no el que sueñas.
 
-¿Con cuántos contratos operas hoy y cuánto es de tu límite diario? 👇
+Comenta "TAMAÑO" y dime con cuántos contratos operas 👇
+📌 Guárdalo antes de tu próximo trade.
 
-📓 CaelumJournal · Serie psicotrading 02/06
+Serie psicotrading 02/06 · @caelumjournal
 Información general, no asesoría financiera.
 
-#trading #gestionderiesgo #tamañodeposicion #tradingfondeado #fundednext #futuros #psicotrading
+#trading #gestionderiesgo #cuentafondeada #propfirm #futuros
+Primer comentario: ¿Qué % de tu límite diario arriesgas por trade? 👇
 
 ### 03 racha
-Cinco ganadas no te hacen invencible. 🤹
+Ganó 5 seguidas… y perdió la semana en un trade 🤹
 
-Después de una racha llega la tentación de subir el riesgo. Una sola pérdida grande borra días de trabajo.
++5R con 1R por trade.
+Se sintió invencible y subió a 4R.
+Una pérdida y quedó en +1R.
+
 La racha no sube tu riesgo. Tu ego sí lo hace.
+En racha o en caída: mismo tamaño.
 
-¿Qué haces después de 3 trades ganadores seguidos? 👇
+Comenta "EGO" si te ha pasado 👇
+📤 Compártelo con alguien que está en racha (lo va a necesitar).
 
-📓 CaelumJournal · Serie psicotrading 03/06
+Serie psicotrading 03/06 · @caelumjournal
 Información general, no asesoría financiera.
 
-#trading #psicotrading #disciplina #tradingfondeado #fundednext #gestionderiesgo #daytrading
+#trading #psicotrading #disciplina #cuentafondeada #daytrading
+Primer comentario: Después de 3 ganadas seguidas, ¿subes el riesgo o lo mantienes? 👇
 
 ### 04 sobreoperar
-Más lances, menos peces. 🎣
+8 trades: -2.6R. 1 trade: +3R 🎣
 
-Sobreoperar no es trabajar más: son comisiones, cansancio y setups que no eran.
+Sobreoperar no es trabajar más.
+Es comisiones, cansancio y setups que nunca fueron setups.
+Cada lance de más espanta al pez.
+
 No ganas por operar más. Ganas por esperar el bueno.
 
-¿Cuántos trades haces en un día normal? Sé honesto 👇
+Comenta "UNO" si hoy vas a operar solo tu setup 👇
+📌 Guárdalo para los días de ansiedad.
 
-📓 CaelumJournal · Serie psicotrading 04/06
+Serie psicotrading 04/06 · @caelumjournal
 Información general, no asesoría financiera.
 
-#trading #overtrading #paciencia #psicotrading #tradingfondeado #fundednext #daytrading
+#trading #overtrading #paciencia #psicotrading #cuentafondeada
+Primer comentario: Sé honesto: ¿cuántos trades hiciste en tu peor día? 👇
 
 ### 05 journal
-Día 1: mala suerte. Día 2: mala suerte otra vez. Día 3: ya es un patrón. 🕳️
+Cayó en el mismo error 3 veces. ¿Tú también? 🕳️
 
-Sin registro repites el mismo error sin darte cuenta. Con un journal lo ves antes de caer.
+Día 1: "mala suerte".
+Día 2: "mala suerte… otra vez".
+Día 3: ya no es suerte. Es un patrón.
+
+El día que lo anotó, lo vio venir y lo esquivó.
 Lo que no anotas, lo vuelves a repetir.
 
-¿Cuál es el error que más repites? 👇
+Comenta "JOURNAL" y dime cuál es el error que más repites 👇
+📌 Guárdalo y empieza tu registro hoy.
 
-📓 CaelumJournal · tu diario de trading · Serie psicotrading 05/06
-Información general, no asesoría financiera.
+📓 CaelumJournal: tu diario de trading para cuentas fondeadas.
+Serie psicotrading 05/06 · Información general, no asesoría financiera.
 
-#trading #diariodetrading #tradingjournal #psicotrading #tradingfondeado #fundednext #disciplina
+#trading #diariodetrading #tradingjournal #psicotrading #cuentafondeada
+Primer comentario: ¿Llevas journal de tus trades? Sí / No / A veces 👇
 
 ### 06 venganza
-Una pérdida no tumba tu cuenta. La venganza sí. 🁢
+El -1R no te quemó la cuenta. Esto sí 🁢
 
--1R es un trade normal. Lo que viene después (doblar tamaño, quitar el stop, "me la tiene que devolver") es lo que rompe el límite.
+-1R es un trade normal.
+Lo que viene después es lo que rompe todo:
+→ "me la tiene que devolver"
+→ doblas el tamaño
+→ quitas el stop
+→ límite roto
+
+Una pérdida es un trade. La venganza es tu cuenta.
 Aceptas, respiras y cierras el día.
 
-¿Alguna vez un trade de venganza te costó la semana? 👇
+Comenta "PAUSA" si te ha pasado 👇
+📤 Mándaselo a quien necesita leer esto hoy.
 
-📓 CaelumJournal · Serie psicotrading 06/06
+Serie psicotrading 06/06 · @caelumjournal
 Información general, no asesoría financiera.
 
-#trading #revengetrading #psicotrading #tradingfondeado #fundednext #gestionderiesgo #disciplina
+#trading #revengetrading #psicotrading #cuentafondeada #gestionderiesgo
+Primer comentario: ¿Qué haces después de una pérdida para no vengarte? 👇
