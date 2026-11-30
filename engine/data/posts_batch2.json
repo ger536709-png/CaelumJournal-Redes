@@ -1,0 +1,32 @@
+[
+ {"id": "drawdown", "tag": "CUENTAS FONDEADAS", "seed": 3, "slides": [
+  {"type": "cover", "lines": [["El drawdown", "ink"], ["que sube", "ink"], ["contigo.", "red"]], "sub": "Trailing drawdown, explicado fácil"},
+  {"type": "formula", "title": "Cómo se mueve el piso", "formula": ["Piso = tu máximo de cierre", "− el drawdown permitido"],
+   "ex": "EJEMPLO · 25K, DRAWDOWN $1,000 (EOD)", "rows": [["Día 1 · cierras en $25,000", "Piso $24,000", "ink"], ["Día 2 · cierras en $25,600", "Piso $24,600", "green"], ["Día 3 · cierras en $25,300", "Piso $24,600", "ink"], ["Colchón real hoy", "$700", "red"]]},
+  {"type": "list", "title": "Lo que casi nadie te dice", "items": [
+    ["El piso sube, no baja", "Tus ganancias también suben el límite de pérdida.", "blue"],
+    ["Tu colchón no es $1,000", "Es tu balance menos el piso de hoy.", "red"],
+    ["Cada firma lo calcula distinto", "Intradía o al cierre (EOD): revisa tus reglas.", "blue"]]},
+  {"type": "rule", "l1": "Antes de operar, revisa tu piso de hoy.", "l2": ["Tu colchón es", "lo que importa."], "cta": "Guárdalo si operas fondeado"}]},
+ {"id": "journal5", "tag": "JOURNAL", "seed": 0, "slides": [
+  {"type": "cover", "lines": [["5 cosas", "ink"], ["que anotar en", "ink"], ["cada trade.", "red"]], "sub": "Menos de 1 minuto por trade"},
+  {"type": "list", "title": "Tu registro mínimo", "items": [
+    ["Setup", "¿Qué viste? Nombre corto y siempre el mismo.", "blue"],
+    ["Riesgo en R", "Cuánto arriesgaste, no solo en dólares.", "blue"],
+    ["Resultado en R", "+2R, -1R… así comparas todo.", "blue"]]},
+  {"type": "list", "title": "Las 2 que más enseñan", "items": [
+    ["Emoción antes de entrar", "Calma, prisa, miedo, revancha. Una palabra.", "red"],
+    ["¿Seguiste tu plan?", "Sí o no. Sin excusas. Aquí está tu patrón.", "red"]]},
+  {"type": "rule", "l1": "Lo que no anotas,", "l2": ["lo vuelves", "a repetir."], "cta": "Empieza hoy: CaelumJournal"}]},
+ {"id": "dos_perdidas", "tag": "DISCIPLINA", "seed": 1, "slides": [
+  {"type": "cover", "lines": [["2 pérdidas", "ink"], ["y cierras.", "red"]], "sub": "La regla más simple que protege tu cuenta"},
+  {"type": "compare", "title": "Límite diario $1,000, riesgo $250", "cols": [
+    {"name": "SIN REGLA", "rows": [["Pérdidas", "4", "red"], ["Total", "-$1,000", "red"], ["Día", "Terminado", "red"], ["Mañana", "Sin colchón", "red"]]},
+    {"name": "CON REGLA", "dark": true, "rows": [["Pérdidas", "2", "ink"], ["Total", "-$500", "ink"], ["Día", "Cerrado", "ink"], ["Mañana", "Operas", "green"]]}],
+   "note": "Perder 2 seguidas no es mala suerte que hay que corregir hoy. Es una señal."},
+  {"type": "list", "title": "Por qué funciona", "items": [
+    ["Cortas el tilt antes de que empiece", "La tercera pérdida casi nunca es la última.", "green"],
+    ["Proteges el límite de mañana", "Un día malo no se vuelve una semana mala.", "green"],
+    ["Decides en frío, no en caliente", "La regla ya la tomaste antes de abrir el mercado.", "green"]]},
+  {"type": "rule", "l1": "Dos pérdidas seguidas:", "l2": ["el día ya", "terminó."], "cta": "Guárdalo y aplícalo mañana"}]}
+]

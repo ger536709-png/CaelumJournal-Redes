@@ -1,0 +1,348 @@
+[
+ {
+  "id": "tilt",
+  "tag": "PSICOTRADING",
+  "seed": 0,
+  "slides": [
+   {
+    "type": "cover",
+    "lines": [
+     [
+      "¿Estás",
+      "ink"
+     ],
+     [
+      "en tilt?",
+      "red"
+     ]
+    ],
+    "sub": "3 señales para cerrar la plataforma"
+   },
+   {
+    "type": "list",
+    "title": "3 señales de tilt",
+    "items": [
+     [
+      "Subes el tamaño tras perder",
+      "Quieres recuperar en un solo trade lo que perdiste en dos.",
+      "red"
+     ],
+     [
+      "Entras sin tu checklist",
+      "“Este sí se ve bien” no es un setup.",
+      "red"
+     ],
+     [
+      "Mueves o quitas el stop",
+      "Le das más espacio a una idea que ya falló.",
+      "red"
+     ]
+    ]
+   },
+   {
+    "type": "compare",
+    "title": "Mismo día, dos finales",
+    "cols": [
+     {
+      "name": "SIGUES OPERANDO",
+      "rows": [
+       [
+        "Pérdidas",
+        "-2R",
+        "red"
+       ],
+       [
+        "Trade de venganza",
+        "-3R",
+        "red"
+       ],
+       [
+        "Fin del día",
+        "-5R",
+        "red"
+       ],
+       [
+        "Límite",
+        "Roto",
+        "red"
+       ]
+      ]
+     },
+     {
+      "name": "CIERRAS",
+      "dark": true,
+      "rows": [
+       [
+        "Pérdidas",
+        "-2R",
+        "red"
+       ],
+       [
+        "Trade de venganza",
+        "—",
+        "ink"
+       ],
+       [
+        "Fin del día",
+        "-2R",
+        "ink"
+       ],
+       [
+        "Mañana",
+        "Operas",
+        "green"
+       ]
+      ]
+     }
+    ],
+    "note": "El tilt no se vence con fuerza de voluntad. Se vence apagando la pantalla."
+   },
+   {
+    "type": "rule",
+    "l1": "Si detectas 2 de las 3 señales,",
+    "l2": [
+     "cierra la",
+     "plataforma."
+    ],
+    "cta": "Guárdalo para tu peor día"
+   }
+  ]
+ },
+ {
+  "id": "tamano_formula",
+  "tag": "GESTIÓN DE RIESGO",
+  "seed": 1,
+  "slides": [
+   {
+    "type": "cover",
+    "lines": [
+     [
+      "El stop decide",
+      "ink"
+     ],
+     [
+      "tu tamaño.",
+      "red"
+     ]
+    ],
+    "sub": "La fórmula que usan los fondeados"
+   },
+   {
+    "type": "formula",
+    "title": "Cómo calcular tus contratos",
+    "formula": [
+     "Contratos = Riesgo $ ÷",
+     "(Stop en puntos × $ por punto)"
+    ],
+    "ex": "EJEMPLO · MNQ ($2 por punto)",
+    "rows": [
+     [
+      "Riesgo por trade",
+      "$200",
+      "ink"
+     ],
+     [
+      "Stop",
+      "20 pts",
+      "ink"
+     ],
+     [
+      "Riesgo por micro",
+      "20 × $2 = $40",
+      "ink"
+     ],
+     [
+      "Contratos",
+      "5 micros",
+      "green"
+     ]
+    ]
+   },
+   {
+    "type": "compare",
+    "title": "Mismo riesgo, otro stop",
+    "cols": [
+     {
+      "name": "STOP 20 PTS",
+      "rows": [
+       [
+        "Riesgo",
+        "$200",
+        "ink"
+       ],
+       [
+        "Por micro",
+        "$40",
+        "ink"
+       ],
+       [
+        "Contratos",
+        "5",
+        "green"
+       ],
+       [
+        "Si pierdes",
+        "-$200",
+        "ink"
+       ]
+      ]
+     },
+     {
+      "name": "STOP 40 PTS",
+      "dark": true,
+      "rows": [
+       [
+        "Riesgo",
+        "$200",
+        "ink"
+       ],
+       [
+        "Por micro",
+        "$80",
+        "ink"
+       ],
+       [
+        "Contratos",
+        "2",
+        "green"
+       ],
+       [
+        "Si pierdes",
+        "-$160",
+        "ink"
+       ]
+      ]
+     }
+    ],
+    "note": "Stop más amplio = menos contratos. Así el riesgo se queda fijo."
+   },
+   {
+    "type": "rule",
+    "l1": "Primero pones el stop. Después calculas.",
+    "l2": [
+     "Nunca al",
+     "revés."
+    ],
+    "cta": "Guárdalo y úsalo hoy"
+   }
+  ]
+ },
+ {
+  "id": "winrate",
+  "tag": "ESTADÍSTICA",
+  "seed": 2,
+  "slides": [
+   {
+    "type": "cover",
+    "lines": [
+     [
+      "70% de aciertos",
+      "ink"
+     ],
+     [
+      "y casi",
+      "ink"
+     ],
+     [
+      "no gana.",
+      "red"
+     ]
+    ],
+    "sub": "Por qué el win rate no lo es todo"
+   },
+   {
+    "type": "compare",
+    "title": "Dos traders, 10 trades",
+    "cols": [
+     {
+      "name": "TRADER A",
+      "rows": [
+       [
+        "Win rate",
+        "70%",
+        "ink"
+       ],
+       [
+        "Gana",
+        "+0.5R",
+        "green"
+       ],
+       [
+        "Pierde",
+        "-1R",
+        "red"
+       ],
+       [
+        "Por trade",
+        "+0.05R",
+        "ink"
+       ]
+      ]
+     },
+     {
+      "name": "TRADER B",
+      "dark": true,
+      "rows": [
+       [
+        "Win rate",
+        "40%",
+        "ink"
+       ],
+       [
+        "Gana",
+        "+2.5R",
+        "green"
+       ],
+       [
+        "Pierde",
+        "-1R",
+        "red"
+       ],
+       [
+        "Por trade",
+        "+0.40R",
+        "green"
+       ]
+      ]
+     }
+    ],
+    "note": "B acierta menos y gana 8 veces más por trade."
+   },
+   {
+    "type": "formula",
+    "title": "La expectativa",
+    "formula": [
+     "E = (% gana × R promedio)",
+     "− (% pierde × 1R)"
+    ],
+    "ex": "TRADER B",
+    "rows": [
+     [
+      "0.40 × 2.5R",
+      "+1.00R",
+      "green"
+     ],
+     [
+      "0.60 × 1R",
+      "-0.60R",
+      "red"
+     ],
+     [
+      "Expectativa",
+      "+0.40R",
+      "green"
+     ]
+    ]
+   },
+   {
+    "type": "rule",
+    "l1": "No midas cuánto aciertas.",
+    "l2": [
+     "Mide cuánto",
+     "ganas por trade."
+    ],
+    "cta": "Guárdalo y revisa tus números"
+   }
+  ]
+ }
+]

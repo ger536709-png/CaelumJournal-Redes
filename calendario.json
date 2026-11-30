@@ -1,0 +1,139 @@
+{
+ "start": "2026-11-30",
+ "time": "18:00 America/Mazatlan",
+ "pattern": "3 días de video (1 por día) y luego 1 día con 3 carruseles; se repite",
+ "entries": [
+  {
+   "date": "2026-11-30",
+   "type": "video",
+   "id": "fomo",
+   "file": "videos/CaelumJournal_fomo.mp4",
+   "yt_title": "Por esto pierdes cuando entras tarde (FOMO) #Shorts",
+   "caption": "Entrar tarde a un trade te cuesta más de lo que crees 🚆\n\nCuando el precio ya se fue:\n❌ tu stop queda más lejos\n❌ tu objetivo queda más corto\n❌ tu R:B pasa de 3.0 a casi nada\n\nEl FOMO no te hace ganar el movimiento. Te hace pagar el final.\nSi el precio ya se fue, no lo persigas: siempre llega otro setup.\n\nComenta \"TREN\" si alguna vez entraste tarde y lo pagaste 👇\n📌 Guárdalo para el próximo \"se va sin mí\".\n📤 Mándaselo a tu amigo que persigue velas.\n\nSerie psicotrading 01/06 · @caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #fomo #psicotrading #cuentafondeada #daytrading",
+   "first_comment": "¿Qué te pasa más: entrar tarde o salir antes de tiempo? 👇"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "video",
+   "id": "tamano",
+   "file": "videos/CaelumJournal_tamano.mp4",
+   "yt_title": "El error de tamaño que quema cuentas fondeadas #Shorts",
+   "caption": "El error de tamaño que quema cuentas fondeadas 🎈\n\n\"Uno más, no pasa nada\"…\nCada contrato extra infla tu riesgo hasta que un movimiento NORMAL del mercado te termina el día.\n\nCon $1,000 de límite diario:\n2 contratos = 20% del límite ✅\n10 contratos = un solo trade y se acabó ❌\n\nElige el tamaño que tu cuenta aguanta, no el que sueñas.\n\nComenta \"TAMAÑO\" y dime con cuántos contratos operas 👇\n📌 Guárdalo antes de tu próximo trade.\n\nSerie psicotrading 02/06 · @caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #gestionderiesgo #cuentafondeada #propfirm #futuros",
+   "first_comment": "¿Qué % de tu límite diario arriesgas por trade? 👇"
+  },
+  {
+   "date": "2026-12-02",
+   "type": "video",
+   "id": "racha",
+   "file": "videos/CaelumJournal_racha.mp4",
+   "yt_title": "Ganó 5 seguidas… y perdió la semana #Shorts",
+   "caption": "Ganó 5 seguidas… y perdió la semana en un trade 🤹\n\n+5R con 1R por trade.\nSe sintió invencible y subió a 4R.\nUna pérdida y quedó en +1R.\n\nLa racha no sube tu riesgo. Tu ego sí lo hace.\nEn racha o en caída: mismo tamaño.\n\nComenta \"EGO\" si te ha pasado 👇\n📤 Compártelo con alguien que está en racha (lo va a necesitar).\n\nSerie psicotrading 03/06 · @caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #psicotrading #disciplina #cuentafondeada #daytrading",
+   "first_comment": "Después de 3 ganadas seguidas, ¿subes el riesgo o lo mantienes? 👇"
+  },
+  {
+   "date": "2026-12-03",
+   "type": "posts",
+   "items": [
+    {
+     "id": "tilt",
+     "images": [
+      "posts/tilt_1.jpg",
+      "posts/tilt_2.jpg",
+      "posts/tilt_3.jpg",
+      "posts/tilt_4.jpg"
+     ],
+     "caption": "¿Estás en tilt? 3 señales para cerrar la plataforma 🧠\n\n1️⃣ Subes el tamaño después de perder\n2️⃣ Entras sin tu checklist\n3️⃣ Mueves o quitas el stop\n\nSi detectas 2 de las 3, el día ya terminó. Mañana el mercado sigue ahí.\n\nComenta \"TILT\" si te ha pasado 👇\n📌 Guárdalo para tu peor día.\n\n@caelumjournal · Información general, no asesoría financiera.\n\n#trading #psicotrading #tilt #cuentafondeada #daytrading",
+     "first_comment": "¿Cuál de las 3 señales te pasa más? 👇"
+    },
+    {
+     "id": "tamano_formula",
+     "images": [
+      "posts/tamano_formula_1.jpg",
+      "posts/tamano_formula_2.jpg",
+      "posts/tamano_formula_3.jpg",
+      "posts/tamano_formula_4.jpg"
+     ],
+     "caption": "El stop decide tu tamaño. No al revés 📐\n\nContratos = Riesgo $ ÷ (Stop en puntos × $ por punto)\n\nEjemplo MNQ: riesgo $200, stop 20 pts → 5 micros.\nStop de 40 pts → 2 micros. El riesgo se queda fijo.\n\nComenta \"FÓRMULA\" y dime qué instrumento operas 👇\n📌 Guárdalo y úsalo en tu próximo trade.\n\n@caelumjournal · Información general, no asesoría financiera.\n\n#trading #gestionderiesgo #futuros #cuentafondeada #propfirm",
+     "first_comment": "¿Calculas tus contratos antes de entrar o a ojo? 👇"
+    },
+    {
+     "id": "winrate",
+     "images": [
+      "posts/winrate_1.jpg",
+      "posts/winrate_2.jpg",
+      "posts/winrate_3.jpg",
+      "posts/winrate_4.jpg"
+     ],
+     "caption": "70% de aciertos… y casi no gana 📊\n\nTrader A: 70% win, gana 0.5R → +0.05R por trade\nTrader B: 40% win, gana 2.5R → +0.40R por trade\n\nNo midas cuánto aciertas. Mide cuánto ganas por trade.\n\nComenta \"R\" si quieres más sobre expectativa 👇\n📌 Guárdalo para revisar tus números.\n\n@caelumjournal · Información general, no asesoría financiera.\n\n#trading #estadistica #psicotrading #cuentafondeada #daytrading",
+     "first_comment": "¿Cuál es tu win rate y tu R promedio? 👇"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "type": "video",
+   "id": "sobreoperar",
+   "file": "videos/CaelumJournal_sobreoperar.mp4",
+   "yt_title": "8 trades, -2.6R. 1 trade, +3R #Shorts",
+   "caption": "8 trades: -2.6R. 1 trade: +3R 🎣\n\nSobreoperar no es trabajar más.\nEs comisiones, cansancio y setups que nunca fueron setups.\nCada lance de más espanta al pez.\n\nNo ganas por operar más. Ganas por esperar el bueno.\n\nComenta \"UNO\" si hoy vas a operar solo tu setup 👇\n📌 Guárdalo para los días de ansiedad.\n\nSerie psicotrading 04/06 · @caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #overtrading #paciencia #psicotrading #cuentafondeada",
+   "first_comment": "Sé honesto: ¿cuántos trades hiciste en tu peor día? 👇"
+  },
+  {
+   "date": "2026-12-05",
+   "type": "video",
+   "id": "journal",
+   "file": "videos/CaelumJournal_journal.mp4",
+   "yt_title": "Cayó en el mismo error 3 veces (¿tú también?) #Shorts",
+   "caption": "Cayó en el mismo error 3 veces. ¿Tú también? 🕳️\n\nDía 1: \"mala suerte\".\nDía 2: \"mala suerte… otra vez\".\nDía 3: ya no es suerte. Es un patrón.\n\nEl día que lo anotó, lo vio venir y lo esquivó.\nLo que no anotas, lo vuelves a repetir.\n\nComenta \"JOURNAL\" y dime cuál es el error que más repites 👇\n📌 Guárdalo y empieza tu registro hoy.\n\n📓 CaelumJournal: tu diario de trading para cuentas fondeadas.\nSerie psicotrading 05/06 · Información general, no asesoría financiera.\n\n#trading #diariodetrading #tradingjournal #psicotrading #cuentafondeada",
+   "first_comment": "¿Llevas journal de tus trades? Sí / No / A veces 👇"
+  },
+  {
+   "date": "2026-12-06",
+   "type": "video",
+   "id": "venganza",
+   "file": "videos/CaelumJournal_venganza.mp4",
+   "yt_title": "El -1R no te quemó la cuenta. Esto sí. #Shorts",
+   "caption": "El -1R no te quemó la cuenta. Esto sí 🁢\n\n-1R es un trade normal.\nLo que viene después es lo que rompe todo:\n→ \"me la tiene que devolver\"\n→ doblas el tamaño\n→ quitas el stop\n→ límite roto\n\nUna pérdida es un trade. La venganza es tu cuenta.\nAceptas, respiras y cierras el día.\n\nComenta \"PAUSA\" si te ha pasado 👇\n📤 Mándaselo a quien necesita leer esto hoy.\n\nSerie psicotrading 06/06 · @caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #revengetrading #psicotrading #cuentafondeada #gestionderiesgo",
+   "first_comment": "¿Qué haces después de una pérdida para no vengarte? 👇"
+  },
+  {
+   "date": "2026-12-07",
+   "type": "posts",
+   "items": [
+    {
+     "id": "drawdown",
+     "images": [
+      "posts/drawdown_1.jpg",
+      "posts/drawdown_2.jpg",
+      "posts/drawdown_3.jpg",
+      "posts/drawdown_4.jpg"
+     ],
+     "caption": "El drawdown que sube contigo 📈\n\nEn un trailing drawdown, tu piso sigue a tu máximo de cierre.\nGanaste $600 → tu piso también subió $600.\n\nTu colchón real no es el drawdown completo: es tu balance menos el piso de hoy.\nCada firma lo calcula distinto (intradía o EOD): revisa tus reglas.\n\nComenta \"PISO\" si te ha sorprendido 👇\n📌 Guárdalo si operas fondeado.\n\n@caelumjournal · Información general, no asesoría financiera.\n\n#cuentafondeada #propfirm #trading #futuros #gestionderiesgo",
+     "first_comment": "¿Tu firma usa drawdown intradía o al cierre? 👇"
+    },
+    {
+     "id": "journal5",
+     "images": [
+      "posts/journal5_1.jpg",
+      "posts/journal5_2.jpg",
+      "posts/journal5_3.jpg",
+      "posts/journal5_4.jpg"
+     ],
+     "caption": "5 cosas que anotar en cada trade (menos de 1 minuto) 📓\n\n1. Setup\n2. Riesgo en R\n3. Resultado en R\n4. Emoción antes de entrar\n5. ¿Seguiste tu plan? Sí / No\n\nLas últimas dos son las que más te enseñan.\nLo que no anotas, lo vuelves a repetir.\n\nComenta \"JOURNAL\" y dime qué anotas tú 👇\n📌 Guárdalo y empieza hoy.\n\n📓 CaelumJournal · Información general, no asesoría financiera.\n\n#diariodetrading #tradingjournal #trading #psicotrading #cuentafondeada",
+     "first_comment": "¿Qué campo agregarías a la lista? 👇"
+    },
+    {
+     "id": "dos_perdidas",
+     "images": [
+      "posts/dos_perdidas_1.jpg",
+      "posts/dos_perdidas_2.jpg",
+      "posts/dos_perdidas_3.jpg",
+      "posts/dos_perdidas_4.jpg"
+     ],
+     "caption": "2 pérdidas y cierras. La regla más simple que protege tu cuenta ✋\n\nLímite $1,000, riesgo $250:\nSin regla → 4 pérdidas, -$1,000, sin colchón mañana\nCon regla → 2 pérdidas, -$500, mañana operas\n\nLa tercera pérdida casi nunca es la última.\n\nComenta \"DOS\" si vas a aplicarla 👇\n📌 Guárdalo y úsalo mañana.\n\n@caelumjournal · Información general, no asesoría financiera.\n\n#trading #disciplina #gestionderiesgo #cuentafondeada #daytrading",
+     "first_comment": "¿Cuál es tu regla para dejar de operar en el día? 👇"
+    }
+   ]
+  }
+ ]
+}
