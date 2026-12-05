@@ -1,0 +1,32 @@
+[
+ {"id": "no_operar", "tag": "DISCIPLINA", "seed": 2, "slides": [
+  {"type": "cover", "lines": [["Cuándo", "ink"], ["NO operar.", "red"]], "sub": "5 momentos para cerrar la plataforma"},
+  {"type": "list", "title": "Cierra la plataforma si…", "items": [
+    ["Hay noticia fuerte en minutos", "Si no está en tu plan, el slippage decide por ti.", "red"],
+    ["Dormiste mal o estás agotado", "Decides lento y te saltas el checklist.", "red"],
+    ["Ya tocaste tu límite del día", "Pérdida máxima o tu regla de cierre: se acabó.", "red"]]},
+  {"type": "list", "title": "Y también si…", "items": [
+    ["Estás en tilt", "Quieres recuperar, no operar tu setup.", "red"],
+    ["Estás fuera de tu horario", "Sin volumen, tu setup casi no aparece.", "blue"]]},
+  {"type": "rule", "l1": "No operar también es una decisión.", "l2": ["A veces tu mejor", "trade es ninguno."], "cta": "Guárdalo para tus días difíciles"}]},
+ {"id": "rb", "tag": "GESTIÓN DE RIESGO", "seed": 0, "slides": [
+  {"type": "cover", "lines": [["Cómo leer", "ink"], ["un R:B en", "ink"], ["10 segundos.", "red"]], "sub": "Riesgo : Beneficio, explicado fácil"},
+  {"type": "formula", "title": "Qué significa 1:2", "formula": ["R:B = lo que arriesgas", ": lo que buscas ganar"],
+   "ex": "EJEMPLO · RIESGO $200", "rows": [["Stop", "-$200 = 1R", "red"], ["Objetivo", "+$400 = 2R", "green"], ["Tu R:B", "1:2", "ink"], ["Aciertos para quedar en 0", "33%", "blue"]]},
+  {"type": "list", "title": "Errores comunes", "items": [
+    ["Inventar el objetivo para cumplir", "El objetivo sale de tu setup, no de un número bonito.", "red"],
+    ["Achicar el stop para mejorar el R:B", "Si el mercado lo toca antes, solo perdiste más seguido.", "red"],
+    ["Olvidar las comisiones", "Con comisiones, tu 1:2 real es un poco menos.", "red"]]},
+  {"type": "rule", "l1": "Antes de entrar, di tu R:B en voz alta.", "l2": ["Si no lo sabes,", "no entres."], "cta": "Guárdalo para tu próximo trade"}]},
+ {"id": "fondeada_errores", "tag": "CUENTAS FONDEADAS", "seed": 1, "slides": [
+  {"type": "cover", "lines": [["3 errores", "ink"], ["al pasar a", "ink"], ["fondeada.", "red"]], "sub": "Pasaste la evaluación. Ahora empieza lo difícil"},
+  {"type": "list", "title": "Lo que más cuentas quema", "items": [
+    ["Subir el riesgo por el primer retiro", "La prisa por cobrar es la misma que quema.", "red"],
+    ["Operar distinto que en la evaluación", "Lo que te hizo pasar es tu plan. No lo cambies.", "red"],
+    ["No releer las reglas de la fondeada", "Consistencia, drawdown y retiros pueden cambiar.", "red"]]},
+  {"type": "list", "title": "Tu primera semana", "items": [
+    ["Mismo plan, mismo riesgo", "Lo que te funcionó, sin cambios.", "green"],
+    ["Revisa tu piso de drawdown", "Tu colchón real, cada día antes de operar.", "green"],
+    ["Anota cada trade", "Tu journal te avisa antes que el drawdown.", "green"]]},
+  {"type": "rule", "l1": "La cuenta fondeada no es el premio.", "l2": ["Es otra prueba,", "cada día."], "cta": "Guárdalo si vas a pasar a fondeada"}]}
+]
