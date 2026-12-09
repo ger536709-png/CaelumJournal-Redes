@@ -1,0 +1,35 @@
+[
+ {"id": "plan_1pag", "tag": "PLAN DE TRADING", "seed": 1, "slides": [
+  {"type": "cover", "lines": [["Tu plan de", "ink"], ["trading en", "ink"], ["1 página.", "red"]], "sub": "Si no cabe en una hoja, no lo vas a seguir"},
+  {"type": "list", "title": "Qué y cuándo", "items": [
+    ["Qué operas", "1 o 2 instrumentos. Siempre los mismos.", "blue"],
+    ["En qué horario", "Tu ventana fija. Fuera de ella, no hay trades.", "blue"],
+    ["Tu setup en 1 frase", "Si no lo puedes decir corto, no lo tienes claro.", "blue"]]},
+  {"type": "list", "title": "Cuánto y cuándo paras", "items": [
+    ["Riesgo por trade", "Un monto fijo en $ = tu 1R.", "green"],
+    ["Pérdida máxima del día", "Por debajo del límite de tu cuenta, no igual.", "red"],
+    ["Regla de cierre", "Ej.: 2 pérdidas seguidas o +2R y terminas.", "red"]]},
+  {"type": "rule", "l1": "Imprímelo y tenlo a la vista.", "l2": ["Lo que no está", "en el plan, no se opera."], "cta": "Guárdalo y escribe el tuyo hoy"}]},
+ {"id": "checklist_pre", "tag": "RUTINA", "seed": 0, "slides": [
+  {"type": "cover", "lines": [["Checklist", "ink"], ["pre-mercado", "ink"], ["en 5 minutos.", "red"]], "sub": "Lo que revisas antes de abrir la plataforma"},
+  {"type": "list", "title": "Antes de la apertura", "items": [
+    ["Noticias del día", "¿Hay datos fuertes en tu horario? Anota la hora.", "red"],
+    ["Tu colchón real", "Balance menos tu piso de drawdown hoy.", "blue"],
+    ["Tus niveles clave", "Marcados antes, no en caliente.", "blue"]]},
+  {"type": "list", "title": "Y contigo", "items": [
+    ["¿Cómo dormiste?", "Si estás agotado, reduce o no operes.", "red"],
+    ["Tu riesgo de hoy en $", "Escríbelo. 1R y pérdida máxima.", "green"],
+    ["Tu regla de cierre", "Decide hoy cuándo terminas, no a media sesión.", "green"]]},
+  {"type": "rule", "l1": "5 minutos antes te ahorran el día.", "l2": ["Si no pasa el", "checklist, no operas."], "cta": "Guárdalo para mañana antes de abrir"}]},
+ {"id": "revision_semana", "tag": "JOURNAL", "seed": 2, "slides": [
+  {"type": "cover", "lines": [["Revisa tu", "ink"], ["semana en", "ink"], ["10 minutos.", "red"]], "sub": "El hábito que convierte tu journal en mejora"},
+  {"type": "compare", "title": "Ejemplo · 12 trades en la semana", "cols": [
+    {"name": "DENTRO DEL PLAN", "rows": [["Trades", "9", "ink"], ["Resultado", "+6.5R", "green"], ["Promedio", "+0.72R", "green"], ["Emoción", "Calma", "ink"]]},
+    {"name": "FUERA DEL PLAN", "dark": true, "rows": [["Trades", "3", "ink"], ["Resultado", "-2.5R", "red"], ["Promedio", "-0.83R", "red"], ["Emoción", "Prisa", "red"]]}],
+   "note": "Semana total: +4R. Sin esos 3 trades habría sido +6.5R."},
+  {"type": "list", "title": "3 preguntas cada viernes", "items": [
+    ["¿Cuántos trades fueron fuera del plan?", "Y cuánto te costaron en R.", "red"],
+    ["¿Qué setup funcionó mejor?", "Haz más de lo que ya te da resultado.", "green"],
+    ["¿Qué cambias el lunes?", "Una sola cosa. Escríbela.", "blue"]]},
+  {"type": "rule", "l1": "Anotar sin revisar es solo guardar.", "l2": ["El viernes se", "aprende la semana."], "cta": "Guárdalo para este viernes"}]}
+]

@@ -53,10 +53,10 @@ Agrega entradas a `calendario.json → entries` siguiendo el patrón (3 video + 
 Commit y push a `main`. Verifica con curl que los raw URLs respondan 200.
 
 ## 7. Temas ya usados (no repetir)
-Videos: peso (operar para recuperar), riesgo por operación, piensa en R, pérdida diaria, checklist, mismo riesgo, disciplina (pesa/correr/stop), escalera (proceso), boxeo (guardia tras pérdida), básquet (proceso vs resultado), planta (paciencia), cuerda floja (noticias/tamaño), FOMO (tren), tamaño (globo), racha (malabares), sobreoperar (pesca), journal (hoyo), venganza (dominó), cortar ganancias (cosecha), comparar con otros (carril/vallas), fuera de horario (surf sin olas).
-Carruseles: tilt, fórmula de tamaño, win rate/expectativa, trailing drawdown, 5 campos del journal, regla de 2 pérdidas, cuándo NO operar, cómo leer un R:B, errores al pasar a fondeada.
+Videos: peso (operar para recuperar), riesgo por operación, piensa en R, pérdida diaria, checklist, mismo riesgo, disciplina (pesa/correr/stop), escalera (proceso), boxeo (guardia tras pérdida), básquet (proceso vs resultado), planta (paciencia), cuerda floja (noticias/tamaño), FOMO (tren), tamaño (globo), racha (malabares), sobreoperar (pesca), journal (hoyo), venganza (dominó), cortar ganancias (cosecha), comparar con otros (carril/vallas), fuera de horario (surf sin olas), consistencia (vaso a gotas vs. cubetazo), operar cansado (manejar dormido), saber parar con objetivo diario (tragamonedas).
+Carruseles: tilt, fórmula de tamaño, win rate/expectativa, trailing drawdown, 5 campos del journal, regla de 2 pérdidas, cuándo NO operar, cómo leer un R:B, errores al pasar a fondeada, plan de trading en 1 página, checklist pre-mercado, revisar tu semana en 10 min.
 Instagram previos de Gerardo: riesgo por operación, piensa en R, $250 por trade/$1,000 límite, mismo riesgo, operar para recuperar, checklist, reglas de fondeo.
 
 ## 8. Banco de ideas
-Videos: mover a breakeven demasiado pronto (paracaídas que abres antes de saltar) · no operar cansado (conducir con sueño) · plan de trading (GPS vs. manejar sin mapa) · overconfidence tras pasar la fase (portero que celebra antes) · objetivo diario y saber parar (casino vs. tienda) · consistencia en cuentas fondeadas (gota que llena el vaso) · respetar tu stop (cinturón de seguridad).
-Carruseles: plan de trading en 1 página · checklist pre-mercado · regla de consistencia · cómo revisar tu semana en 10 min.
+Videos: mover a breakeven demasiado pronto (paracaídas que abres antes de saltar) · plan de trading (GPS vs. manejar sin mapa) · overconfidence tras pasar la fase (portero que celebra antes) · respetar tu stop (cinturón de seguridad) · promediar pérdidas (bote que hace agua y le subes más carga) · operar con noticias sin plan (paraguas en tormenta).
+Carruseles: regla de consistencia explicada · cómo calcular tu colchón real · 5 señales de tilt · cómo elegir tu horario de operación · qué anotar después de una pérdida.
