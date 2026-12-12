@@ -1,0 +1,61 @@
+[
+ {"id": "consistencia", "tag": "CUENTAS FONDEADAS", "seed": 2, "slides": [
+  {"type": "cover", "lines": [["La regla de", "ink"], ["consistencia", "ink"], ["explicada.", "red"]], "sub": "Por qué puedes ganar y aun así no cobrar"},
+  {"type": "formula", "title": "Cómo se calcula", "formula": ["% = tu mejor día", "÷ tu ganancia total"],
+   "ex": "EJEMPLO · REGLA DE 40%", "rows": [["Mejor $2,400 de $3,000", "80% · no cobra", "red"], ["Mejor $1,000 de $3,000", "33% · cumple", "green"], ["Mejor $500 de $3,000", "17% · cumple", "green"]]},
+  {"type": "list", "title": "Cómo no romperla", "items": [
+    ["Riesgo fijo por trade", "Los días gigantes casi siempre vienen de tamaño de más.", "blue"],
+    ["Objetivo diario", "Llegas y cierras. Así ningún día pesa demasiado.", "blue"],
+    ["Revisa tu % cada semana", "Cada firma usa su propio %: lee tus reglas.", "red"]]},
+  {"type": "rule", "l1": "La cuenta no premia un gran día,", "l2": ["premia muchos", "días normales."], "cta": "Guárdalo si operas fondeado"}]},
+ {"id": "colchon", "tag": "CUENTAS FONDEADAS", "seed": 3, "slides": [
+  {"type": "cover", "lines": [["Tu colchón", "ink"], ["real no es", "ink"], ["el que crees.", "red"]], "sub": "Calcúlalo antes de abrir la plataforma"},
+  {"type": "formula", "title": "La cuenta de hoy", "formula": ["Colchón = balance de hoy", "− piso de drawdown de hoy"],
+   "ex": "EJEMPLO · 25K, DRAWDOWN $1,000", "rows": [["Balance de hoy", "$25,400", "ink"], ["Piso de hoy", "$24,600", "ink"], ["Colchón real", "$800", "red"], ["Con riesgo de $200", "4 trades de margen", "blue"]]},
+  {"type": "list", "title": "Úsalo así", "items": [
+    ["Ajusta tu riesgo al colchón", "Si el colchón baja, tu 1R también.", "blue"],
+    ["Ojo con la pérdida diaria", "Puede ser más chica que tu colchón total.", "red"],
+    ["Anótalo cada mañana", "Un número. Diez segundos.", "green"]]},
+  {"type": "rule", "l1": "Opera contra tu colchón,", "l2": ["no contra", "tu balance."], "cta": "Guárdalo para tu rutina"}]},
+ {"id": "senales_tilt", "tag": "PSICOTRADING", "seed": 1, "slides": [
+  {"type": "cover", "lines": [["5 señales de", "ink"], ["que estás", "ink"], ["en tilt.", "red"]], "sub": "Si ves 2, cierra la plataforma"},
+  {"type": "list", "title": "En tu cabeza", "items": [
+    ["\"Me la tiene que devolver\"", "Ya no operas el mercado. Operas tu enojo.", "red"],
+    ["Prisa por entrar", "Sientes que si no entras ya, te lo pierdes.", "red"],
+    ["Ignoras tu checklist", "\"Esta vez no hace falta.\"", "red"]]},
+  {"type": "list", "title": "En tus números", "items": [
+    ["Subes el tamaño tras perder", "Para recuperar más rápido.", "red"],
+    ["Trades seguidos sin pausa", "Uno detrás de otro, sin revisar nada.", "red"]]},
+  {"type": "rule", "l1": "2 señales = fin del día.", "l2": ["Mañana el mercado", "sigue ahí."], "cta": "Guárdalo y compártelo"}]},
+ {"id": "horario", "tag": "RUTINA", "seed": 0, "slides": [
+  {"type": "cover", "lines": [["Cómo elegir", "ink"], ["tu horario", "ink"], ["para operar.", "red"]], "sub": "Menos horas, mejores trades"},
+  {"type": "list", "title": "Las sesiones (hora del centro de México)", "items": [
+    ["Asia", "Tarde-noche. Movimientos más lentos en índices.", "blue"],
+    ["Londres", "Madrugada. Más volumen en divisas y oro.", "blue"],
+    ["Nueva York", "Mañana. Apertura con más volumen en índices.", "blue"]]},
+  {"type": "list", "title": "Elige con 3 preguntas", "items": [
+    ["¿Qué operas?", "Cada instrumento tiene sus horas fuertes.", "green"],
+    ["¿Cuándo estás despierto y tranquilo?", "Sin trabajo, sin prisa, sin sueño.", "green"],
+    ["¿Qué dice tu journal?", "Revisa a qué hora ganas y a qué hora pierdes.", "green"]]},
+  {"type": "rule", "l1": "Una ventana fija.", "l2": ["Fuera de ella,", "no hay trades."], "cta": "Guárdalo y anota tu horario"}]},
+ {"id": "tras_perdida", "tag": "JOURNAL", "seed": 2, "slides": [
+  {"type": "cover", "lines": [["Qué anotar", "ink"], ["después de", "ink"], ["una pérdida.", "red"]], "sub": "La pérdida enseña, si la registras"},
+  {"type": "list", "title": "En 1 minuto", "items": [
+    ["¿Seguí mi plan?", "Sí o no. Es lo primero.", "blue"],
+    ["¿El stop estaba donde debía?", "Por estructura, no por miedo.", "blue"],
+    ["¿Cómo me sentía al entrar?", "Una palabra: calma, prisa, revancha.", "blue"]]},
+  {"type": "list", "title": "Y la que más importa", "items": [
+    ["¿Qué hago ahora?", "Pausa, cierro o sigo con el plan. Escríbelo antes de actuar.", "red"]]},
+  {"type": "rule", "l1": "Una pérdida con plan es un costo.", "l2": ["Sin plan,", "es un error."], "cta": "Guárdalo para tu próxima pérdida"}]},
+ {"id": "fvg_basico", "tag": "CONCEPTOS", "seed": 3, "slides": [
+  {"type": "cover", "lines": [["Qué es un", "ink"], ["Fair Value", "ink"], ["Gap (FVG).", "red"]], "sub": "Explicado en 4 diapositivas"},
+  {"type": "list", "title": "Cómo se forma", "items": [
+    ["3 velas", "La del medio es un impulso fuerte.", "blue"],
+    ["Mira las mechas", "La de la vela 1 y la de la vela 3.", "blue"],
+    ["Si no se tocan", "Ese espacio es el FVG: un desequilibrio.", "blue"]]},
+  {"type": "list", "title": "Cómo leerlo", "items": [
+    ["Alcista", "Hueco debajo del precio.", "green"],
+    ["Bajista", "Hueco arriba del precio.", "red"],
+    ["Es una zona, no una señal", "Muchos se atraviesan sin respetarse.", "red"]]},
+  {"type": "rule", "l1": "Márcalos y anota cuáles se respetan.", "l2": ["Tus datos", "> opiniones."], "cta": "Guárdalo para tu próximo análisis"}]}
+]

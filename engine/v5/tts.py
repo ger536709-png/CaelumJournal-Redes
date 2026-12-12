@@ -6,7 +6,7 @@ k = Kokoro("/home/claude/tts/kokoro.onnx", "/home/claude/tts/voices.bin")
 SR = 24000; out = [np.zeros(int(0.25 * SR), np.float32)]; tl = []; t = 0.25
 for sg in segs:
     sid, spoken, cap, cols = sg[:4]
-    s, sr = k.create(spoken, voice="em_alex", speed=1.12, lang="es")
+    s, sr = k.create(spoken, voice="em_alex", speed=float(__import__("os").environ.get("SPD", "1.12")), lang="es")
     s = s.astype(np.float32)
     # recorta silencios de los extremos
     env = np.abs(s) > 0.01; i0 = max(0, np.argmax(env) - 400); i1 = len(s) - max(0, np.argmax(env[::-1]) - 1200)

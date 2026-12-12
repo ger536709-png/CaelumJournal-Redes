@@ -9,6 +9,14 @@ CFG = {
  'GOTAS': dict(mod='p10', out='gotas', chip='GOTAS · PSICOTRADING 10', rule=('MUCHOS DÍAS', 'NORMALES', L.GREEN), kw='GOTA', shakes=[9.7, 11.0]),
  'SUENO': dict(mod='p11', out='sueno', chip='SUEÑO · PSICOTRADING 11', rule=('NO OPERES', 'CANSADO', L.RED), kw='DORMIR', shakes=[9.9, 11.0]),
  'TRAGA': dict(mod='p12', out='tragamonedas', chip='TRAGAMONEDAS · PSICOTRADING 12', rule=('CIERRA Y', 'LEVÁNTATE', L.BLUE), kw='CIERRO', shakes=[10.3]),
+ 'TAMANO': dict(mod='p2', out='tamano', chip='TAMAÑO · PSICOTRADING 02', rule=('TAMAÑO QUE', 'AGUANTA', L.GREEN), kw='TAMAÑO', shakes=[11.0]),
+ 'RACHA': dict(mod='p3', out='racha', chip='RACHAS · PSICOTRADING 03', rule=('MISMO', 'RIESGO', L.BLUE), kw='EGO', shakes=[11.7]),
+ 'SOBREOP': dict(mod='p4', out='sobreoperar', chip='SOBREOPERAR · PSICOTRADING 04', rule=('ESPERA', 'EL BUENO', L.GREEN), kw='PEZ', shakes=[]),
+ 'JOURNAL': dict(mod='p5', out='journal', chip='JOURNAL · PSICOTRADING 05', rule=('ANÓTALO', 'TODO', L.BLUE), kw='JOURNAL', shakes=[5.8, 8.8, 11.8]),
+ 'VENGANZA': dict(mod='p6', out='venganza', chip='VENGANZA · PSICOTRADING 06', rule=('ACEPTA', 'Y CIERRA', L.GREEN), kw='CALMA', shakes=[7.6, 8.02, 8.44, 8.86]),
+ 'COSECHA': dict(mod='p7', out='cosecha', chip='COSECHA · PSICOTRADING 07', rule=('DEJA CRECER', 'TU GANANCIA', L.GREEN), kw='COSECHA', shakes=[9.9]),
+ 'CARRIL': dict(mod='p8', out='carril', chip='CARRIL · PSICOTRADING 08', rule=('CORRE EN', 'TU CARRIL', L.BLUE), kw='CARRIL', shakes=[9.15]),
+ 'OLAS': dict(mod='p9', out='olas', chip='OLAS · PSICOTRADING 09', rule=('ESPERA', 'TU OLA', L.BLUE), kw='OLA', shakes=[5.0, 6.6, 8.2, 9.8]),
  'FOMO':  dict(mod='p1', out='fomo', chip='FOMO · PSICOTRADING 01', rule=('NO LO', 'PERSIGAS', L.RED), kw='TREN', shakes=[8.95]),
 }
 NAME = sys.argv[1]; C = CFG[NAME]
@@ -55,7 +63,7 @@ L.captions = lambda fr, pg, t, **k: _cap(fr, pg, t, y=640)
 def sfx():
     ev = [('whoosh', S[sid][0] - .05, .8) for sid in S]
     ev += [('boom', inv(o), .7) for o in C['shakes']]
-    ev += [('ding', S['s8'][0] + .2, .7), ('boom', S['regla'][0] + .1, .6), ('pop', S['cta'][0] + .1, 1)]
+    ev += [('ding', SEG[-3]['t0'] + .2, .7), ('boom', S['regla'][0] + .1, .6), ('pop', S['cta'][0] + .1, 1)]
     return ev
 if __name__ == '__main__':
     if sys.argv[2] == 'frames':
