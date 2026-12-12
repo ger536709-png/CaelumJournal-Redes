@@ -41,3 +41,42 @@ FOMO = [
  ('regla',  "Si el precio ya se fue, no lo persigas.", "Si el precio ya se fue, no lo persigas.", {'persigas.': R}, (19.4, 20.4)),
  ('cta',    "Comenta tren si te ha pasado. Y síguenos para más.", "Comenta \"TREN\" si te ha pasado. Y síguenos para más.", {'"TREN"': B}, (20.4, 21.2)),
 ]
+GOTAS = [
+ ('hook', "Ganó tres mil dólares... y aun así, no cobró.", "Ganó $3,000… y aun así no cobró.", {'$3,000…': G, 'cobró.': R}, (0.0, 3.0)),
+ ('s1', "Hoy me la juego toda.", "\"Hoy me la juego toda.\"", {'toda."': R}, (3.0, 5.8)),
+ ('s2', "Un día de más dos mil cuatrocientos.", "Un día de +$2,400.", {'+$2,400.': G}, (5.8, 7.0)),
+ ('s3', "Luego, cuatro días de ciento cincuenta.", "Luego 4 días de +$150.", {'+$150.': G}, (7.0, 9.6)),
+ ('s4', "Pero la regla de consistencia es de cuarenta por ciento.", "Pero la regla de consistencia es de 40%.", {'consistencia': B, '40%.': R}, (9.6, 10.95)),
+ ('s5', "Y su mejor día es el ochenta por ciento del total. No cobra.", "Y su mejor día es el 80% del total. No cobra.", {'80%': R, 'cobra.': R}, (10.95, 12.3)),
+ ('s6', "Otra vez. Los mismos tres mil.", "Otra vez. Los mismos $3,000.", {'$3,000.': B}, (12.3, 14.5)),
+ ('s7', "Pero ahora: un vaso a la vez.", "Pero ahora: \"un vaso a la vez\".", {'vaso': G}, (14.5, 16.7)),
+ ('s8', "Seis días de quinientos. Cumple la regla.", "6 días de $500. Cumple la regla.", {'Cumple': G}, (16.7, 18.3)),
+ ('regla', "La cuenta no premia un gran día. Premia muchos días normales.", "La cuenta no premia un gran día. Premia muchos días normales.", {'normales.': G}, (18.3, 18.9)),
+ ('cta', "Comenta gota si te ha pasado. Y síguenos para más.", "Comenta \"GOTA\" si te ha pasado. Y síguenos para más.", {'"GOTA"': B}, (18.9, 19.6)),
+]
+SUENO = [
+ ('hook', "Operar cansado... es como manejar dormido. Y casi nadie lo toma en serio.", "Operar cansado… es como manejar dormido. Y casi nadie lo toma en serio.", {'cansado…': A, 'dormido.': R}, (0.0, 3.0)),
+ ('s1', "Dormí cuatro horas... pero hoy sí.", "\"Dormí 4 horas… pero hoy sí.\"", {'4': R}, (3.0, 6.0)),
+ ('s2', "Entra tarde, sin revisar su checklist.", "Entra tarde, sin revisar su checklist.", {'checklist.': R}, (6.0, 8.0)),
+ ('s3', "Mueve el stop. Y otra más.", "Mueve el stop. Y otra más.", {'stop.': R}, (8.0, 9.8)),
+ ('s4', "Tres trades fuera del plan.", "3 trades fuera del plan.", {'3': R, 'plan.': R}, (9.8, 10.95)),
+ ('s5', "Cierra el día en menos tres erre. Y todo por no descansar.", "Cierra el día en -3R. Y todo por no descansar.", {'-3R.': R}, (10.95, 12.3)),
+ ('s6', "Otro día: durmió ocho horas y revisó su plan.", "Otro día: durmió 8 horas y revisó su plan.", {'8': B}, (12.3, 14.5)),
+ ('s7', "Solo mi setup.", "\"Solo mi setup.\"", {'setup."': G}, (14.5, 16.7)),
+ ('s8', "Un solo trade. Más dos erre... y a descansar.", "1 solo trade. +2R… y a descansar.", {'+2R…': G}, (16.7, 18.3)),
+ ('regla', "Si no manejarías así... no operes así.", "Si no manejarías así… no operes así.", {'operes': R}, (18.3, 18.9)),
+ ('cta', "Comenta dormir si te ha pasado. Y síguenos para más.", "Comenta \"DORMIR\" si te ha pasado. Y síguenos para más.", {'"DORMIR"': B}, (18.9, 19.6)),
+]
+TRAGA = [
+ ('hook', "Iba más dos erre... y terminó en menos uno. Así funciona la trampa.", "Iba +2R… y terminó en -1R. Así funciona la trampa.", {'+2R…': G, '-1R.': R}, (0.0, 3.0)),
+ ('s1', "Hoy saco dos erre y me voy.", "\"Hoy saco +2R y me voy.\"", {'+2R': G}, (3.0, 5.85)),
+ ('s2', "Más dos erre. Objetivo cumplido.", "+2R. Objetivo cumplido.", {'+2R.': G, 'cumplido.': G}, (5.85, 7.1)),
+ ('s3', "Pero... una más. Voy en racha.", "Pero… \"una más, voy en racha\".", {'racha".': R}, (7.1, 8.7)),
+ ('s4', "Una más... y otra... y otra.", "Una más… y otra… y otra.", {'otra.': R}, (8.7, 10.2)),
+ ('s5', "De más dos erre, a menos uno en el día. Le regresó todo al mercado.", "De +2R a -1R en el día. Le regresó todo al mercado.", {'+2R': G, '-1R': R}, (10.2, 12.3)),
+ ('s6', "Otro día. Mismo plan, mismo objetivo.", "Otro día. Mismo plan, mismo objetivo.", {'plan.': B}, (12.3, 14.6)),
+ ('s7', "Más dos erre: cierra la plataforma.", "+2R: cierra la plataforma.", {'+2R:': G, 'cierra': B}, (14.6, 16.5)),
+ ('s8', "Y se levanta de la silla con más dos erre.", "Y se levanta de la silla con +2R.", {'+2R.': G}, (16.5, 18.3)),
+ ('regla', "Llegaste a tu objetivo: cierra, y levántate.", "Llegaste a tu objetivo: cierra y levántate.", {'cierra': B, 'levántate.': B}, (18.3, 18.9)),
+ ('cta', "Comenta cierro si te ha pasado. Y síguenos para más.", "Comenta \"CIERRO\" si te ha pasado. Y síguenos para más.", {'"CIERRO"': B}, (18.9, 19.6)),
+]
