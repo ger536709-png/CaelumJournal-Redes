@@ -29,3 +29,15 @@ FVG = [
  ('journal',"Márcalos. Anota en tu journal cuáles se respetaron... y en dos semanas vas a saber si te funcionan.", "Márcalos. Anota en tu journal cuáles se respetaron… y en 2 semanas vas a saber si te funcionan.", {'journal': B, '2': B, 'semanas': B}),
  ('cta',    "Mañana: el órder blok. Síguenos para no perdértelo.", "Mañana: el Order Block. Síguenos para no perdértelo.", {'Order': B, 'Block.': B}),
 ]
+# Remaster FOMO (p1): (id, hablado, pantalla, colores, tramo original a-b en s)
+FOMO = [
+ ('hook',   "Ese tren era tuyo... y lo dejaste ir.", "Ese tren era tuyo… y lo dejaste ir.", {'tuyo…': G, 'ir.': R}, (0.0, 3.0)),
+ ('llega',  "Tu setup llega a tiempo. Stop de diez puntos, objetivo de treinta. Erre be, tres. Pero estás en el celular.", "Tu setup llega a tiempo. Stop 10 pts, objetivo 30. R:B 3. Pero estás en el celular.", {'R:B': G, '3.': G, 'celular.': A}, (3.0, 6.2)),
+ ('corre',  "Se va... y corres detrás de él.", "Se va… y corres detrás de él.", {'corres': R}, (6.2, 8.6)),
+ ('tarde',  "Entras tarde: el stop queda a cuarenta puntos, y el objetivo a cuatro. Erre be: cero punto uno.", "Entras tarde: stop a 40 pts y objetivo a 4. R:B 0.1", {'tarde:': R, '40': R, 'R:B': R, '0.1': R}, (8.6, 11.6)),
+ ('caro',   "No ganas el movimiento. Pagas el final.", "No ganas el movimiento. Pagas el final.", {'Pagas': R, 'final.': R}, (11.6, 12.3)),
+ ('respira',"La otra opción: respira. En el mercado, siempre llega otro tren.", "La otra opción: respira. En el mercado siempre llega otro tren.", {'respira.': B, 'otro': G, 'tren.': G}, (12.3, 16.2)),
+ ('sube',   "Esperas tu precio, subes a tiempo... y vuelves a erre be tres.", "Esperas tu precio, subes a tiempo… y vuelves a R:B 3.", {'tiempo…': G, 'R:B': G, '3.': G}, (16.2, 19.4)),
+ ('regla',  "Si el precio ya se fue, no lo persigas.", "Si el precio ya se fue, no lo persigas.", {'persigas.': R}, (19.4, 20.4)),
+ ('cta',    "Comenta tren si te ha pasado. Y síguenos para más.", "Comenta \"TREN\" si te ha pasado. Y síguenos para más.", {'"TREN"': B}, (20.4, 21.2)),
+]
