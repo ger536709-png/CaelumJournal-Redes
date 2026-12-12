@@ -104,3 +104,73 @@ def mix(name, sfx, drop, breaks=()):
     n = len(out); fo = int(.8 * SR); out[n - fo:] *= np.linspace(1, 0, fo)[:, None]
     out = np.tanh(out * 1.1); out = out / np.abs(out).max() * .93
     sf.write(f'mix_{name}.wav', out, SR); print('mix', name, round(T, 2))
+
+# ---------- v2: música más armoniosa (chill-hop melódico), sin saturación ----------
+def reverb(x, dur=1.6, wet=.22, seed=5):
+    r = np.random.default_rng(seed); n = int(dur * SR)
+    ir = r.standard_normal(n) * np.exp(-np.arange(n) / SR * 4.2); ir = lp(ir, 5000); ir /= np.sqrt((ir ** 2).sum())
+    from scipy.signal import fftconvolve
+    y = np.stack([fftconvolve(x[:, c], ir if c == 0 else np.roll(ir, 331))[:len(x)] for c in range(2)], 1)
+    return x * (1 - wet) + y * wet
+def ep(freq, dur, g=1):  # piano eléctrico suave
+    n = int(dur * SR); t = np.arange(n) / SR
+    mod = np.sin(2 * np.pi * freq * 2 * t) * 1.2 * np.exp(-t * 5)
+    x = np.sin(2 * np.pi * freq * t + mod) * (1 + .15 * np.sin(2 * np.pi * 4.5 * t))
+    e = np.minimum(t / .008, 1) * np.exp(-t / 1.1) * np.clip((dur - t) / .15, 0, 1)
+    return g * .11 * x * e
+def softkick(g=1):
+    n = int(.35 * SR); t = np.arange(n) / SR
+    f = 50 + 70 * np.exp(-t * 35); return g * .8 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 11)
+def snap(g=1):
+    n = int(.2 * SR); return g * .22 * bp(rng.standard_normal(n), 1500, 6000) * env(n, .001, .045)
+def shaker(g=1):
+    n = int(.08 * SR); return g * .07 * hp(rng.standard_normal(n), 6000) * env(n, .004, .022)
+def subbass(freq, dur, g=1):
+    n = int(dur * SR); t = np.arange(n) / SR
+    e = np.minimum(t / .02, 1) * np.clip((dur - t) / .08, 0, 1)
+    return g * .32 * (np.sin(2 * np.pi * freq * t) + .15 * np.sin(4 * np.pi * freq * t)) * e
+def pluck(freq, g=1):
+    n = int(.7 * SR); t = np.arange(n) / SR
+    x = np.sin(2 * np.pi * freq * t) + .3 * np.sin(4 * np.pi * freq * t) * np.exp(-t * 8)
+    return g * .08 * x * env(n, .002, .25)
+def music2(T, bpm=96, drop=1.6, breaks=()):
+    buf = np.zeros((int(T * SR) + SR * 2, 2)); beat = 60 / bpm; bar = 4 * beat
+    prog = [(110.0, [220, 261.6, 329.6, 392.0]), (87.3, [174.6, 220, 261.6, 329.6]),
+            (65.4, [196, 246.9, 261.6, 329.6]), (98.0, [196, 246.9, 293.7, 329.6])]  # Am7 Fmaj7 Cmaj7 G6
+    mel = [659.3, 587.3, 523.3, 440, 523.3, 587.3, 659.3, 784]
+    def inbreak(t): return any(a <= t < b for a, b in breaks)
+    for b in range(int(T / bar) + 1):
+        t0 = b * bar; root, ch = prog[b % 4]
+        for j, f in enumerate(ch): add(buf, ep(f, bar * .98, .9), t0 + j * .012, (j - 1.5) * .25)
+        if not inbreak(t0 + beat * 2.5) and t0 + beat * 2 >= drop:
+            for j, f in enumerate(ch[1:]): add(buf, ep(f, beat * 1.4, .45), t0 + beat * 2.5 + j * .01, .2)
+        for s in range(16):
+            t = t0 + s * beat / 4 + (beat / 4 * .18 if s % 2 else 0)  # swing
+            if t < drop or inbreak(t) or t >= T: continue
+            if s in (0, 7, 10): add(buf, softkick(.9 if s == 0 else .65), t)
+            if s in (4, 12): add(buf, snap(1), t, .1)
+            if s % 2 == 0: add(buf, shaker(1 if s % 4 == 2 else .6), t, .35)
+            if s == 0: add(buf, subbass(root, beat * 2.6, 1), t)
+            if s == 10: add(buf, subbass(root * (1.5 if b % 2 else 1), beat * 1.4, .8), t)
+            if s % 4 == 0 and b % 2 == 1: add(buf, pluck(mel[(b * 2 + s // 4) % 8], 1), t, -.3)
+    return reverb(buf, wet=.25)[:int(T * SR)]
+
+def mix2(name, sfx, drop, breaks=()):
+    tl = json.load(open(f'tl_{name}.json')); T = tl['T']
+    v, vsr = sf.read(f'voice_{name}.wav'); v = resample_poly(v, SR, vsr)[:int(T * SR)]
+    v = hp(v, 80); v = v / (np.abs(v).max() + 1e-9) * .9
+    m = music2(T, drop=drop, breaks=breaks); m = m / (np.sqrt((m ** 2).mean()) + 1e-9) * .05   # nivel fijo bajo
+    ve = np.convolve(np.abs(v), np.ones(int(.2 * SR)) / int(.2 * SR), 'same')
+    duck = 1 - .35 * np.clip(ve / .06, 0, 1)
+    fx = np.zeros_like(m)
+    for kind, t, g in sfx:
+        gg = g * .55
+        x = {'whoosh': lambda: whoosh(.45, gg * .7), 'boom': lambda: lp(boom(gg * .6), 900), 'pop': lambda: pop(gg),
+             'ding': lambda: ding(gg * .7), 'riser': lambda: riser(g, .4), 'whooshd': lambda: whoosh(.4, .5, False)}[kind]()
+        add(fx, x, t - (g if kind == 'riser' else 0))
+    out = m * duck[:, None] + fx * .35 + np.stack([v, v], 1)
+    n = len(out); fo = int(1.0 * SR); out[n - fo:] *= np.linspace(1, 0, fo)[:, None]
+    out = out / np.abs(out).max() * .89
+    sf.write(f'mix_{name}.wav', out, SR)
+    def db(x): return round(20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9), 1)
+    print('mix2', name, 'voz', db(v), 'música', db(m * duck[:, None]), 'fx', db(fx * .35))

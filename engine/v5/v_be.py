@@ -151,6 +151,6 @@ if __name__ == '__main__':
     if sys.argv[1] == 'frames':
         render('BE', T, scene, cam, pages, 'fr/be', frames=[float(x) for x in sys.argv[2:]])
     elif sys.argv[1] == 'audio':
-        audio5.mix('BE', sfx(), drop=S['pasa'][0], breaks=[(S['suerte'][0], S['suerte'][0] + .7)])
+        audio5.mix2('BE', sfx(), drop=S['pasa'][0], breaks=[(S['suerte'][0], S['suerte'][0] + .7)])
     else:
         render('BE', T, scene, cam, pages, 'be_v.mp4')

@@ -195,6 +195,6 @@ if __name__ == '__main__':
     if sys.argv[1] == 'frames':
         render('FVG', T, scene, cam, pages, 'fr/fvg', frames=[float(x) for x in sys.argv[2:]])
     elif sys.argv[1] == 'audio':
-        audio5.mix('FVG', sfx(), drop=S['nombre'][0], breaks=[(S['porque'][0], S['porque'][0] + 1.0)])
+        audio5.mix2('FVG', sfx(), drop=S['nombre'][0], breaks=[(S['porque'][0], S['porque'][0] + 1.0)])
     else:
         render('FVG', T, scene, cam, pages, 'fvg_v.mp4')
