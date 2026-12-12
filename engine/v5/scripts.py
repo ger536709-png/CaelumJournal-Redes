@@ -80,3 +80,83 @@ TRAGA = [
  ('regla', "Llegaste a tu objetivo: cierra, y levántate.", "Llegaste a tu objetivo: cierra y levántate.", {'cierra': B, 'levántate.': B}, (18.3, 18.9)),
  ('cta', "Comenta cierro si te ha pasado. Y síguenos para más.", "Comenta \"CIERRO\" si te ha pasado. Y síguenos para más.", {'"CIERRO"': B}, (18.9, 19.6)),
 ]
+# ---- remasters del resto (ids s1..sN; regla y cta se agregan solos) ----
+def _mk(lines, end, regla, kw):
+    out = []
+    for i, (sp, cap, cols, a, b) in enumerate(lines):
+        out.append(('hook' if i == 0 else f's{i}', sp, cap, cols, (a, b)))
+    out.append(('regla', regla[0], regla[1], regla[2], (end, end + .6)))
+    out.append(('cta', f"Comenta {kw.lower()} si te ha pasado. Y síguenos para más.", f"Comenta \"{kw}\" si te ha pasado. Y síguenos para más.", {f'"{kw}"': B}, (end + .6, end + 1.3)))
+    return out
+TAMANO = _mk([
+ ("Un contrato de más... y la cuenta revienta.", "Un contrato de más… y la cuenta revienta.", {'más…': R, 'revienta.': R}, 0, 3.0),
+ ("Uno más. No pasa nada.", "\"Uno más. No pasa nada.\"", {}, 3.0, 6.5),
+ ("Bueno... otro más.", "\"Bueno… otro más.\"", {'más."': A}, 6.5, 8.7),
+ ("Esta sí es la buena.", "\"Esta sí es la buena.\"", {'buena."': R}, 8.7, 10.95),
+ ("Un movimiento normal del mercado... y pum. Se fue el límite del día.", "Un movimiento normal del mercado… y pum. Se fue el límite del día.", {'pum.': R, 'límite': R}, 10.95, 13.6),
+ ("Otra vez. Pero ahora, con un tamaño que aguanta un día normal.", "Otra vez. Pero ahora con un tamaño que aguanta un día normal.", {'aguanta': G}, 13.6, 16.4),
+ ("El mismo movimiento ya no te saca. Sigues en el juego.", "El mismo movimiento ya no te saca. Sigues en el juego.", {'juego.': G}, 16.4, 19.2),
+], 19.2, ("Elige el tamaño que tu cuenta aguanta... no el que sueñas. Calcula tu tamaño con el stop, antes de entrar. Y anótalo en tu journal.", "Elige el tamaño que tu cuenta aguanta… no el que sueñas. Calcula tu tamaño con el stop antes de entrar. Y anótalo en tu journal.", {'aguanta…': G}), 'TAMAÑO')
+RACHA = _mk([
+ ("Cinco ganadas seguidas... no te hacen invencible.", "5 ganadas seguidas… no te hacen invencible.", {'5': G, 'invencible.': R}, 0, 3.0),
+ ("Opera con el mismo tamaño. Una tras otra, va ganando.", "Opera con el mismo tamaño. Una tras otra, va ganando.", {'ganando.': G}, 3.0, 7.55),
+ ("Cinco seguidas. Soy imparable.", "5 seguidas. \"Soy imparable.\"", {'imparable."': A}, 7.55, 9.4),
+ ("Ahora voy con todo.", "\"Ahora voy con todo.\"", {'todo."': R}, 9.4, 11.3),
+ ("Una sola pérdida... le borra cuatro ganancias.", "Una sola pérdida… le borra 4 ganancias.", {'4': R, 'ganancias.': R}, 11.3, 13.9),
+ ("Otra vez. En racha o en caída, el mismo riesgo.", "Otra vez. En racha o en caída, el mismo riesgo.", {'mismo': B, 'riesgo.': B}, 13.9, 16.6),
+ ("Así, una pérdida es solo eso: una pérdida.", "Así, una pérdida es solo eso: una pérdida.", {}, 16.6, 19.3),
+], 19.3, ("La racha no sube tu riesgo. Tu ego, sí. Define tu riesgo por trade en tu plan, y no lo toques cuando vas ganando.", "La racha no sube tu riesgo. Tu ego sí. Define tu riesgo por trade en tu plan, y no lo toques cuando vas ganando.", {'ego': R}), 'EGO')
+SOBREOP = _mk([
+ ("Más lances... menos peces. Así se ve sobreoperar.", "Más lances… menos peces. Así se ve sobreoperar.", {'peces.': R, 'sobreoperar.': R}, 0, 3.0),
+ ("¿No pica? Lanzo otra.", "\"¿No pica? Lanzo otra.\"", {'otra."': A}, 3.0, 6.75),
+ ("Pero cada lance espanta al pez.", "Pero cada lance espanta al pez.", {'espanta': R}, 6.75, 9.5),
+ ("Ocho trades. Cansado... y en negativo.", "8 trades. Cansado… y en negativo.", {'8': R, 'negativo.': R}, 9.5, 12.4),
+ ("Otra vez. Un solo lance... y esperas.", "Otra vez. Un solo lance… y esperas.", {'esperas.': B}, 12.4, 17.2),
+ ("Un buen trade vale por ocho malos.", "Un buen trade vale por 8 malos.", {'buen': G, 'trade': G}, 17.2, 19.4),
+], 19.4, ("No ganas por operar más. Ganas por esperar el bueno. Ponte un máximo de trades por día. Y cuando llegues, cierra.", "No ganas por operar más. Ganas por esperar el bueno. Ponte un máximo de trades por día. Y cuando llegues, cierra.", {'esperar': G}), 'PEZ')
+JOURNAL = _mk([
+ ("Sin registro... repites el mismo error.", "Sin registro… repites el mismo error.", {'mismo': R, 'error.': R}, 0, 3.4),
+ ("Lunes: cae en el mismo hoyo. Mala suerte.", "Lunes: cae en el mismo hoyo. \"Mala suerte.\"", {'hoyo.': R}, 3.4, 6.5),
+ ("Martes: otra vez. Mala suerte... otra vez.", "Martes: otra vez. \"Mala suerte… otra vez.\"", {}, 6.5, 9.5),
+ ("Miércoles: ya no es suerte. Es un patrón.", "Miércoles: ya no es suerte. Es un patrón.", {'patrón.': R}, 9.5, 12.6),
+ ("Ahora lo anotas en tu journal... y lo ves.", "Ahora lo anotas en tu journal… y lo ves.", {'journal…': B}, 12.6, 16.3),
+ ("Tu journal te avisa antes de caer. Y lo esquivas.", "Tu journal te avisa antes de caer. Y lo esquivas.", {'esquivas.': G}, 16.3, 20.0),
+], 20.0, ("Lo que no anotas... lo vuelves a repetir. Cinco minutos al día en tu journal te ahorran semanas de errores.", "Lo que no anotas… lo vuelves a repetir. 5 minutos al día en tu journal te ahorran semanas de errores.", {'repetir.': R}), 'JOURNAL')
+VENGANZA = _mk([
+ ("Una pérdida no tumba tu cuenta. Lo que haces después, sí.", "Una pérdida no tumba tu cuenta. Lo que haces después, sí.", {'después,': R, 'sí.': R}, 0, 4.0),
+ ("Pierde uno erre. Me la tiene que devolver.", "Pierde -1R. \"Me la tiene que devolver.\"", {'-1R.': R, 'devolver."': R}, 4.0, 7.0),
+ ("Y entra otra vez... y otra... y otra.", "Y entra otra vez… y otra… y otra.", {'otra.': R}, 7.0, 8.9),
+ ("No te tumbó la pérdida...", "No te tumbó la pérdida…", {}, 8.9, 10.35),
+ ("te tumbó la venganza.", "te tumbó la venganza.", {'venganza.': R}, 10.35, 12.3),
+ ("Otra vez. El mismo menos uno erre.", "Otra vez. El mismo -1R.", {'-1R.': B}, 12.3, 14.3),
+ ("Pero ahora: aceptas, respiras... y cierras la plataforma.", "Pero ahora: aceptas, respiras… y cierras la plataforma.", {'aceptas,': G, 'respiras…': G, 'cierras': G}, 14.3, 18.0),
+], 18.0, ("Una pérdida es un trade. La venganza es tu cuenta. Después de una pérdida, levántate cinco minutos antes de volver a ver el gráfico.", "Una pérdida es un trade. La venganza es tu cuenta. Después de una pérdida, levántate 5 minutos antes de volver a ver el gráfico.", {'venganza': R}), 'CALMA')
+COSECHA = _mk([
+ ("Ganó cinco de diez trades... y aun así, perdió.", "Ganó 5 de 10 trades… y aun así perdió.", {'5': G, 'perdió.': R}, 0, 3.0),
+ ("Ciérralo antes de que regrese.", "\"Ciérralo antes de que regrese.\"", {'regrese."': A}, 3.0, 6.7),
+ ("Cinco aciertos chiquitos.", "5 aciertos chiquitos.", {'chiquitos.': A}, 6.7, 9.5),
+ ("Y cinco pérdidas de menos uno erre completo.", "Y 5 pérdidas de -1R completo.", {'-1R': R}, 9.5, 10.95),
+ ("Acertó la mitad... y perdió.", "Acertó la mitad… y perdió.", {'perdió.': R}, 10.95, 12.3),
+ ("Otra vez. Los mismos cinco aciertos.", "Otra vez. Los mismos 5 aciertos.", {}, 12.3, 14.5),
+ ("Pero ahora: mi objetivo es más dos erre.", "Pero ahora: \"mi objetivo es +2R\".", {'+2R".': G}, 14.5, 16.7),
+ ("Mismas pérdidas... y termina en más cinco erre.", "Mismas pérdidas… y termina en +5R.", {'+5R.': G}, 16.7, 18.3),
+], 18.3, ("Si tu pérdida es completa... deja que tu ganancia también lo sea. Revisa tu erre be promedio en tu journal. Ahí está la respuesta.", "Si tu pérdida es completa… deja que tu ganancia también lo sea. Revisa tu R:B promedio en tu journal. Ahí está la respuesta.", {'ganancia': G}), 'COSECHA')
+CARRIL = _mk([
+ ("Vio a otro ganar tres mil dólares... y el que cayó fue él.", "Vio a otro ganar $3,000… y el que cayó fue él.", {'$3,000…': G, 'cayó': R}, 0, 3.0),
+ ("Va en su carril, a su ritmo.", "Va en su carril, a su ritmo.", {'carril,': B}, 3.0, 4.7),
+ ("Yo también debería...", "\"Yo también debería…\"", {}, 4.7, 6.4),
+ ("Y triplica su riesgo.", "Y triplica su riesgo.", {'triplica': R}, 6.4, 8.6),
+ ("Corrió la carrera de otro... y se cayó.", "Corrió la carrera de otro… y se cayó.", {'otro…': R, 'cayó.': R}, 8.6, 12.3),
+ ("Otra vez. Ojos al frente.", "Otra vez. Ojos al frente.", {'frente.': B}, 12.3, 14.5),
+ ("Mi carrera, mi riesgo.", "\"Mi carrera, mi riesgo.\"", {'riesgo."': G}, 14.5, 16.7),
+ ("Su único rival: su yo de ayer.", "Su único rival: su yo de ayer.", {'ayer.': G}, 16.7, 18.3),
+], 18.3, ("Tu cuenta no compite con nadie. Corre en tu carril. Lo que gana otro no cambia tu plan, ni tu riesgo.", "Tu cuenta no compite con nadie. Corre en tu carril. Lo que gana otro no cambia tu plan, ni tu riesgo.", {'carril.': B}), 'CARRIL')
+OLAS = _mk([
+ ("Cuatro trades... y ni una sola ola.", "4 trades… y ni una sola ola.", {'4': R, 'ola.': R}, 0, 3.0),
+ ("Opera fuera de su horario. Algo se tiene que mover.", "Opera fuera de su horario. \"Algo se tiene que mover.\"", {'horario.': A}, 3.0, 6.9),
+ ("Pero sin volumen, no hay ola.", "Pero sin volumen no hay ola.", {'volumen': A}, 6.9, 9.9),
+ ("Cuatro trades. Menos dos erre. Cero olas.", "4 trades. -2R. Cero olas.", {'-2R.': R}, 9.9, 12.3),
+ ("Otra vez. Ahora espera su sesión.", "Otra vez. Ahora espera su sesión.", {'sesión.': B}, 12.3, 14.5),
+ ("Esta sí es mi ola.", "\"Esta sí es mi ola.\"", {'ola."': G}, 14.5, 16.5),
+ ("Un trade. Más dos erre.", "1 trade. +2R.", {'+2R.': G}, 16.5, 18.3),
+], 18.3, ("Fuera de tu horario, solo hay agua plana. Espera tu ola. Elige tu sesión, anótala en tu plan, y respétala.", "Fuera de tu horario solo hay agua plana. Espera tu ola. Elige tu sesión, anótala en tu plan, y respétala.", {'ola.': B}), 'OLA')
