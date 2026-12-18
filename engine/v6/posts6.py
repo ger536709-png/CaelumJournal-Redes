@@ -1,0 +1,367 @@
+# Carruseles v6 · oscuros, expresivos, 1080x1350 (se dibujan en lienzo 1080x1920 y se recortan)
+import sys, os, re, math, numpy as np, cv2
+from PIL import Image
+from lib6 import *
+from lib5 import twidth, text, rrect
+PH = 1350
+OUT = sys.argv[1] if len(sys.argv) > 1 else 'posts6'
+
+def canvas(acc):
+    fr = np.zeros((H, W, 3), np.float32) + np.array(BG, np.float32)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    g = np.exp(-(((xx - W * .85) / 700) ** 2 + ((yy - 120) / 600) ** 2))
+    g2 = np.exp(-(((xx - W * .1) / 600) ** 2 + ((yy - 1300) / 500) ** 2))
+    fr += g[..., None] * np.array(acc, np.float32) * .22 + g2[..., None] * np.array(acc, np.float32) * .08
+    for y in range(60, PH, 54):
+        for x in range(30, W, 54): fr[y:y + 2, x:x + 2] += 10
+    return np.clip(fr, 0, 255).astype(np.uint8)
+
+def rich(fr, s, x, y, size, maxw, acc, fname='black', col=TXT, lh=1.12, anchor='l'):
+    """texto con *palabras resaltadas* y ajuste de línea; devuelve y final"""
+    words = s.split(); lines = [[]]; cw = 0; sp = twidth(' ', fname, size)
+    for w in words:
+        ww = twidth(w.replace('*', ''), fname, size)
+        if lines[-1] and cw + ww > maxw: lines.append([]); cw = 0
+        lines[-1].append(w); cw += ww + sp
+    hl = False
+    for i, ln in enumerate(lines):
+        tw = sum(twidth(w.replace('*', ''), fname, size) for w in ln) + sp * (len(ln) - 1)
+        xx = x if anchor == 'l' else x - tw / 2
+        for w in ln:
+            on = w.startswith('*') or hl; hl = on and not w.endswith('*')
+            if w.startswith('*') and w.endswith('*') and len(w) > 1: hl = False
+            c = acc if (on or w.endswith('*')) else col
+            ww = text(fr, w.replace('*', ''), fname, size, c, xx, y + i * size * lh, 'l')
+            xx += ww + sp
+    return y + len(lines) * size * lh
+
+def chrome(fr, i, n, acc, tag):
+    text(fr, '@caelumjournal', 'bold', 26, (200, 200, 206), 60, 82, 'l')
+    text(fr, f"{i:02d}/{n:02d}", 'mono', 24, MUTE, W - 60, 82, 'r', sp=2)
+    pill(fr, tag, W - 60 - 150 - twidth(tag, 'xb', 20) / 2, 74, (34, 34, 40), (200, 200, 206), 20, 1, 'xb')
+    for j in range(n):
+        rrect(fr, W / 2 - n * 14 + j * 28, PH - 52, 18 if j + 1 != i else 30, 8, 4, acc if j + 1 == i else (60, 60, 66))
+    if i < n: text(fr, 'Desliza →', 'bold', 26, acc, W - 60, PH - 40, 'r')
+    brand_small(fr)
+
+def brand_small(fr):
+    from lib5 import logo_patch
+    lg = logo_patch(); h, ww = lg.shape[:2]; x0, y0 = 60, PH - 46 - h // 2 - 4
+    rrect(fr, x0 - 10, y0 - 6, ww + 20 + twidth('CaelumJournal', 'bold', 26) + 18, h + 12, (h + 12) / 2, (236, 236, 239))
+    roi = fr[y0:y0 + h, x0:x0 + ww].astype(np.float32); m = lg[..., 3:4] / 255
+    fr[y0:y0 + h, x0:x0 + ww] = (roi * (1 - m) + lg[..., :3] * m).astype(np.uint8)
+    text(fr, 'CaelumJournal', 'bold', 26, INK, x0 + ww + 10, y0 + h / 2 + 10, 'l')
+
+def num_badge(fr, k, acc, y=190):
+    rrect(fr, 60, y - 50, 86, 86, 24, acc); text(fr, str(k), 'black', 50, INK if acc == GOLD else WHITE, 103, y + 10, 'c')
+
+def mini_chart(fr, seed, keys, start, x, y, w, h, sym='XAUUSD', desc='Oro / Dólar', tf='5m', show_all=True, extra=(), compact=False):
+    S = Series(start, keys, seed=seed, sig=.6, tf=5, t0='09:00')
+    P = Platform(S, sym, desc, tf, x=x, y=y, w=w, h=h, compact=compact)
+    P.tau_k = [(0, S.N)]; P.nvis_k = [(0, S.N + 2)]; P.view_k = [(0, S.N + 1.5)]
+    P.draw(fr, 0, extra=extra); return P, S
+
+def save(fr, name):
+    Image.fromarray(fr[:PH]).save(name, quality=93)
+
+# ---------------- utilidades de contenido ----------------
+def rows(fr, y, data, acc, rh=118, vcol=None, lw=600):
+    for j, r in enumerate(data):
+        l, v = r[:2]; sub = r[2] if len(r) > 2 else None
+        rrect(fr, 60, y + j * rh, W - 120, rh - 18, 22, (24, 24, 28))
+        rrect(fr, 60, y + j * rh, 8, rh - 18, 4, acc)
+        text(fr, l, 'bold', 34, TXT, 100, y + j * rh + (44 if sub else 62), 'l')
+        if sub: text(fr, sub, 'med', 24, MUTE, 100, y + j * rh + 82, 'l')
+        text(fr, v, 'black', 46, vcol or acc, W - 96, y + j * rh + 66, 'r')
+    return y + len(data) * rh
+
+def cta(fr, acc, kw, q):
+    y = rich(fr, 'Guárdalo para tenerlo a la mano.', 60, 260, 78, 900, acc)
+    y = rich(fr, f'Comenta *"{kw}"* y te respondo {q}', 60, y + 30, 40, 900, acc, 'bold', (210, 210, 216))
+    app_card(fr, 1, 5, y=y + 60)
+    text(fr, 'Registra cada trade en CaelumJournal · link en el perfil', 'bold', 28, TXT, W / 2, y + 60 + 840 + 70, 'c') if False else None
+
+def cta_slide(acc, kw, q, i, n, tag):
+    fr = canvas(acc); chrome(fr, i, n, acc, tag)
+    y = rich(fr, '*Guárdalo* para tenerlo a la mano.', 60, 230, 74, 940, acc)
+    y = rich(fr, f'Comenta "{kw}" y te respondo.', 60, y + 20, 38, 940, acc, 'bold', (210, 210, 216))
+    # mini promo de la app
+    glass(fr, 60, y + 40, W - 120, 520, 36)
+    from lib5 import logo_patch
+    lg = logo_patch(); h, ww = lg.shape[:2]; yy = int(y + 80)
+    rrect(fr, 96, yy - 8, ww + 24, h + 16, 14, (236, 236, 239))
+    roi = fr[yy:yy + h, 108:108 + ww].astype(np.float32); m = lg[..., 3:4] / 255
+    fr[yy:yy + h, 108:108 + ww] = (roi * (1 - m) + lg[..., :3] * m).astype(np.uint8)
+    text(fr, 'CaelumJournal', 'black', 44, TXT, 140 + ww, yy + 44, 'l')
+    ty = rich(fr, 'Tu diario de trading: registra cada operación y mira en *números* qué te funciona.', 96, yy + 140, 38, W - 200, UP, 'bold')
+    for j, (l, v, c) in enumerate((('Trades', '37', TXT), ('Win rate', '54%', TXT), ('R prom.', '+0.8R', UP))):
+        mx = 96 + j * 300; rrect(fr, mx, ty + 10, 280, 120, 20, (28, 28, 33))
+        text(fr, l, 'semi', 24, MUTE, mx + 140, ty + 50, 'c'); text(fr, v, 'black', 44, c, mx + 140, ty + 105, 'c')
+    text(fr, 'Vista de ejemplo · link en el perfil', 'med', 22, MUTE, W / 2, y + 540, 'c')
+    text(fr, 'Información general, no asesoría financiera.', 'med', 24, MUTE, W / 2, PH - 110, 'c')
+    return fr
+
+# ================= CARRUSEL A · valor de 1 punto =================
+def car_punto():
+    acc = GOLD; n = 7; tag = 'GUÍA RÁPIDA'; out = []
+    fr = canvas(acc); chrome(fr, 1, n, acc, tag)
+    pill(fr, 'GUARDA ESTO', 160, 190, acc, INK, 28, 1, 'black')
+    y = rich(fr, '¿Cuánto ganas o pierdes si el precio se mueve *1 punto?*', 60, 330, 92, 960, acc)
+    rich(fr, 'Oro, índices y divisas. La tabla que deberías tener antes de entrar.', 60, y + 20, 36, 900, acc, 'semi', (200, 200, 206))
+    P, S = mini_chart(fr, 5, [(10, 4203, 1), (8, 4198, 1), (12, 4210, 1)], 4200, 60, 760, 960, 500)
+    P.measure(fr, 22, 4204, 29, 4205, 1)
+    out.append(fr)
+    # 2 oro
+    fr = canvas(acc); chrome(fr, 2, n, acc, tag); num_badge(fr, 1, acc)
+    rich(fr, '*Oro* · si se mueve $1', 170, 210, 62, 840, acc)
+    rows(fr, 330, [('CFD XAUUSD · 1 lote', '$100', '100 oz en la mayoría de brókers'), ('CFD XAUUSD · 0.01 lotes', '$1', '1 oz'),
+                   ('Futuro GC (CME)', '$100', '100 oz · tick 0.10 = $10'), ('Micro MGC (CME)', '$10', '10 oz · tick 0.10 = $1')], acc, rh=150)
+    rich(fr, 'Mismo oro, *10 veces* de diferencia entre GC y MGC.', 60, 1020, 44, 960, acc, 'bold')
+    out.append(fr)
+    # 3 índices
+    fr = canvas(acc); chrome(fr, 3, n, acc, tag); num_badge(fr, 2, acc)
+    rich(fr, '*Índices* · valor de 1 punto', 170, 210, 62, 840, acc)
+    rows(fr, 300, [('Nasdaq · NQ', '$20'), ('Micro Nasdaq · MNQ', '$2'), ('S&P 500 · ES', '$50'), ('Micro S&P · MES', '$5'),
+                   ('Dow · YM', '$5'), ('Micro Dow · MYM', '$0.50')], acc, rh=120)
+    text(fr, 'Futuros de CME Group, por contrato.', 'med', 26, MUTE, 60, 1060, 'l')
+    out.append(fr)
+    # 4 divisas
+    fr = canvas(acc); chrome(fr, 4, n, acc, tag); num_badge(fr, 3, acc)
+    rich(fr, '*Divisas* · valor de 1 pip', 170, 210, 62, 840, acc)
+    rich(fr, 'En EURUSD, 1 pip = 0.0001. Si la segunda moneda es el dólar:', 60, 320, 36, 960, acc, 'semi', (200, 200, 206))
+    rows(fr, 450, [('Lote estándar · 1.00', '$10', '100,000 unidades'), ('Mini lote · 0.10', '$1', '10,000 unidades'),
+                   ('Micro lote · 0.01', '$0.10', '1,000 unidades')], acc, rh=150)
+    rich(fr, 'Si el dólar no es la segunda moneda (USDJPY, EURGBP…), el valor del pip *cambia* con el tipo de cambio.', 60, 960, 34, 960, acc, 'bold')
+    out.append(fr)
+    # 5 fórmula
+    fr = canvas(acc); chrome(fr, 5, n, acc, tag); num_badge(fr, 4, acc)
+    rich(fr, 'La *fórmula* del riesgo', 170, 210, 62, 840, acc)
+    glass(fr, 60, 320, W - 120, 260, 36)
+    text(fr, 'Riesgo $ =', 'bold', 40, MUTE, W / 2, 400, 'c')
+    text(fr, 'puntos al stop × valor del punto × tamaño', 'black', 40, TXT, W / 2, 480, 'c')
+    rich(fr, 'Ejemplo', 60, 680, 40, 900, acc, 'black', MUTE)
+    rows(fr, 720, [('Stop de 20 puntos en MNQ', '20 pts'), ('Valor del punto', '$2'), ('2 contratos', '× 2')], acc, rh=110)
+    rrect(fr, 60, 1060, W - 120, 120, 24, (40, 34, 12))
+    text(fr, 'Riesgo = 20 × $2 × 2 = $80', 'black', 50, GOLD, W / 2, 1138, 'c')
+    out.append(fr)
+    # 6 ojo
+    fr = canvas(DN); chrome(fr, 6, n, DN, tag)
+    pill(fr, 'OJO', 120, 190, DN, WHITE, 32, 1, 'black')
+    y = rich(fr, 'En CFDs el tamaño del lote lo define *tu bróker.*', 60, 330, 80, 960, DN)
+    y = rich(fr, 'Antes de operar un instrumento nuevo, abre sus especificaciones y revisa:', 60, y + 30, 38, 960, DN, 'semi', (210, 210, 216))
+    rows(fr, y + 40, [('Tamaño del contrato', '✓'), ('Valor del tick o punto', '✓'), ('Comisión y spread', '✓'), ('Horario y swap', '✓')], UP, rh=112, vcol=UP)
+    out.append(fr)
+    out.append(cta_slide(acc, 'PUNTO', '', 7, n, tag))
+    return 'valor_punto', out
+
+# ================= CARRUSEL B · apalancamiento =================
+def car_apal():
+    acc = BLUE; n = 7; tag = 'APALANCAMIENTO'; out = []
+    fr = canvas(acc); chrome(fr, 1, n, acc, tag)
+    y = rich(fr, 'Con $1,000 controlas *$100,000.*', 60, 300, 96, 960, UP)
+    y = rich(fr, 'Y con solo 1% en contra… *lo pierdes todo.*', 60, y + 30, 70, 960, DN)
+    rich(fr, 'Lo que el apalancamiento hace con tu cuenta, explicado sin humo.', 60, y + 30, 36, 900, acc, 'semi', (200, 200, 206))
+    P, S = mini_chart(fr, 9, [(14, 4200, 1), (12, 4158, 1.4)], 4204, 60, 820, 960, 420, compact=True)
+    P.hline(fr, 4200, (200, 200, 205), 'ENTRADA', 1, x0=P.X(13)); P.measure(fr, 14, 4200, 25, 4158, 1)
+    out.append(fr)
+    fr = canvas(acc); chrome(fr, 2, n, acc, tag); num_badge(fr, 1, acc)
+    rich(fr, '¿Qué es *1:100?*', 170, 210, 62, 840, acc)
+    rich(fr, 'Cada dólar tuyo controla 100. El resto lo pone el bróker.', 60, 320, 40, 960, acc, 'semi', (210, 210, 216))
+    g = 64; x0 = W / 2 - 4.5 * g
+    for i in range(100):
+        x = x0 + (i % 10) * g; yy = 470 + (i // 10) * g
+        cv2.circle(fr, (int(x), int(yy)), 20 if i == 0 else 17, WHITE if i == 0 else BLUE, -1, cv2.LINE_AA)
+    text(fr, '1 dólar tuyo', 'black', 38, WHITE, 280, 1170, 'c'); text(fr, '99 del bróker', 'black', 38, BLUE, 800, 1170, 'c')
+    out.append(fr)
+    fr = canvas(acc); chrome(fr, 3, n, acc, tag); num_badge(fr, 2, acc)
+    rich(fr, 'El *margen*', 170, 210, 62, 840, acc)
+    rich(fr, 'Es lo que te bloquean como garantía para abrir la posición. No es un costo.', 60, 320, 40, 960, acc, 'semi', (210, 210, 216))
+    text(fr, 'POSICIÓN', 'mono', 26, MUTE, 60, 540, 'l', sp=2); rrect(fr, 60, 565, W - 120, 120, 24, (40, 70, 160))
+    text(fr, '$100,000', 'black', 70, WHITE, 100, 650, 'l')
+    text(fr, 'MARGEN (1:100)', 'mono', 26, MUTE, 60, 790, 'l', sp=2); rrect(fr, 60, 815, 96, 120, 24, GOLD)
+    text(fr, '$1,000 = 1%', 'black', 70, GOLD, 190, 900, 'l')
+    rich(fr, 'Ganancias y pérdidas se calculan sobre los *$100,000*, no sobre tus $1,000.', 60, 1060, 40, 960, DN, 'bold')
+    out.append(fr)
+    fr = canvas(DN); chrome(fr, 4, n, DN, tag); num_badge(fr, 3, DN)
+    rich(fr, 'El 1% que te *liquida*', 170, 210, 62, 840, DN)
+    P, S = mini_chart(fr, 9, [(14, 4200, 1), (12, 4158, 1.4), (4, 4150, 1)], 4204, 60, 300, 960, 560)
+    P.hline(fr, 4200, (200, 200, 205), 'ENTRADA', 1, x0=P.X(13)); P.measure(fr, 14, 4200, 25, 4158, 1)
+    rows(fr, 900, [('Margin call', 'aviso', 'tus pérdidas se comen el margen'), ('Stop out', 'cierre', 'el bróker cierra tu posición')], DN, rh=150)
+    out.append(fr)
+    fr = canvas(acc); chrome(fr, 5, n, acc, tag); num_badge(fr, 4, acc)
+    rich(fr, 'Límites en la *UE*', 170, 210, 62, 840, acc)
+    rows(fr, 300, [('Divisas principales', '30:1'), ('Otras divisas, oro, índices principales', '20:1'), ('Materias primas, otros índices', '10:1'),
+                   ('Acciones', '5:1'), ('Criptomonedas', '2:1')], acc, rh=132)
+    text(fr, 'Clientes minoristas · ESMA, intervención sobre CFDs (2018)', 'med', 24, MUTE, 60, 1010, 'l')
+    text(fr, 'Fuera de la UE los límites cambian según el regulador.', 'med', 24, MUTE, 60, 1050, 'l')
+    out.append(fr)
+    fr = canvas(UP); chrome(fr, 6, n, UP, tag); num_badge(fr, 5, UP)
+    rich(fr, 'Cómo se *controla*', 170, 210, 62, 840, UP)
+    glass(fr, 60, 300, W - 120, 180, 32); text(fr, 'Tamaño = riesgo ÷ distancia al stop', 'black', 44, TXT, W / 2, 405, 'c')
+    rows(fr, 520, [('Cuenta', '$10,000'), ('Riesgo 1%', '$100'), ('Stop en oro', '$5'), ('Tamaño', '20 oz')], UP, rh=108)
+    rrect(fr, 60, 970, W - 120, 200, 26, (14, 46, 42))
+    text(fr, '20 oz × $4,200 = $84,000', 'bold', 38, TXT, W / 2, 1040, 'c'); text(fr, '≈ 8:1 de apalancamiento real', 'black', 52, UP, W / 2, 1120, 'c')
+    out.append(fr)
+    out.append(cta_slide(acc, 'MARGEN', '', 7, n, tag))
+    return 'apalancamiento', out
+
+# ================= CARRUSEL C · futuros vs CFDs =================
+def car_fut():
+    acc = BLUE; n = 7; tag = 'FUTUROS VS CFDs'; out = []
+    fr = canvas(GOLD); chrome(fr, 1, n, acc, tag)
+    y = rich(fr, 'Mismo oro. Mismo gráfico.', 60, 250, 80, 960, acc)
+    y = rich(fr, '*Dos contratos* distintos.', 60, y + 10, 80, 960, GOLD)
+    pill(fr, 'FUTUROS', 260, y + 90, BLUE, WHITE, 52, 1, 'black', 'c', 36); text(fr, 'vs', 'serif', 70, TXT, W / 2, y + 112, 'c')
+    pill(fr, 'CFDs', 820, y + 90, GOLD, INK, 52, 1, 'black', 'c', 36)
+    mini_chart(fr, 33, [(12, 4196, 1), (10, 4190, 1), (12, 4204, 1)], 4192, 60, y + 190, 960, 1240 - y - 190, compact=True)
+    out.append(fr)
+    comps = [('¿Dónde se negocia?', ('Bolsa (CME)', 'precio público, mismo para todos'), ('Tu bróker (OTC)', 'él pone precio y ejecución')),
+             ('Tamaño', ('Fijo por contrato', 'GC 100 oz · MGC 10 oz'), ('Flexible en lotes', 'desde 0.01 · cambia por bróker')),
+             ('¿Vence?', ('Sí', 'hay que hacer rollover'), ('No', 'pero pagas swap si duermes la posición')),
+             ('Costos', ('Comisión', 'por contrato, por lado'), ('Spread + swap', 'a veces también comisión')),
+             ]
+    for k, (ttl, f, c) in enumerate(comps):
+        fr = canvas(acc); chrome(fr, k + 2, n, acc, tag); num_badge(fr, k + 1, acc)
+        rich(fr, ttl, 170, 210, 62, 840, acc, 'black', TXT)
+        for j, (lab, (big, sub), col) in enumerate(((('FUTUROS'), f, BLUE), (('CFDs'), c, GOLD))):
+            yy = 330 + j * 420; glass(fr, 60, yy, W - 120, 380, 34)
+            pill(fr, lab, 60 + 40 + twidth(lab, 'black', 30) / 2 + 22, yy + 60, col, WHITE if col == BLUE else INK, 30, 1, 'black')
+            rich(fr, big, 100, yy + 190, 72, W - 200, col, 'black', TXT)
+            rich(fr, sub, 100, yy + 290, 34, W - 200, col, 'semi', (190, 190, 198))
+        out.append(fr)
+    fr = canvas(UP); chrome(fr, 6, n, UP, tag); num_badge(fr, 5, UP)
+    rich(fr, '¿Cuál es *mejor?*', 170, 210, 62, 840, UP)
+    y = rich(fr, 'Ninguno. Lo que importa es que sepas cuánto vale *cada punto* de lo que operas antes de entrar.', 60, 330, 54, 960, UP)
+    rows(fr, y + 40, [('1 contrato GC · oro +$1', '$100'), ('1 contrato MGC · oro +$1', '$10'), ('1 lote CFD (100 oz) · oro +$1', '$100')], UP, rh=120)
+    out.append(fr)
+    out.append(cta_slide(acc, 'FUTUROS', '', 7, n, tag))
+    return 'futuros_cfds', out
+
+
+# ================= CARRUSEL D · recuperación de drawdown =================
+def car_dd():
+    acc = DN; n = 6; tag = 'DRAWDOWN'; out = []
+    fr = canvas(acc); chrome(fr, 1, n, acc, tag)
+    y = rich(fr, 'Pierdes 50%.', 60, 300, 110, 960, DN)
+    y = rich(fr, 'Para volver necesitas *+100%.*', 60, y + 10, 84, 960, UP)
+    rich(fr, 'Por qué cada pérdida grande cuesta el doble de recuperar.', 60, y + 30, 38, 900, acc, 'semi', (200, 200, 206))
+    # barras
+    for j, (l, v) in enumerate(((10, 11.1), (20, 25), (30, 42.9), (50, 100))):
+        x = 110 + j * 230; yb = 1180
+        rrect(fr, x, yb - l * 3.2, 80, l * 3.2, 12, DN); rrect(fr, x + 90, yb - v * 3.2, 80, v * 3.2, 12, UP)
+        text(fr, f"-{l}%", 'black', 28, DN, x + 40, yb + 40, 'c'); text(fr, f"+{v:g}%", 'black', 28, UP, x + 130, yb + 40, 'c')
+    out.append(fr)
+    fr = canvas(acc); chrome(fr, 2, n, acc, tag); num_badge(fr, 1, acc)
+    rich(fr, 'La *tabla* que tienes que ver', 170, 210, 58, 840, acc)
+    rows(fr, 300, [('Pierdes 5%', '+5.3%'), ('Pierdes 10%', '+11.1%'), ('Pierdes 20%', '+25%'), ('Pierdes 30%', '+42.9%'),
+                   ('Pierdes 50%', '+100%'), ('Pierdes 75%', '+300%')], DN, rh=118, vcol=UP)
+    text(fr, 'Lo que necesitas ganar para volver al balance inicial.', 'med', 26, MUTE, 60, 1040, 'l')
+    out.append(fr)
+    fr = canvas(acc); chrome(fr, 3, n, acc, tag); num_badge(fr, 2, acc)
+    rich(fr, '¿Por qué *pasa?*', 170, 210, 62, 840, acc)
+    y = rich(fr, 'Porque la ganancia se calcula sobre una cuenta más chica.', 60, 330, 50, 960, acc, 'black', TXT)
+    rows(fr, y + 40, [('Cuenta inicial', '$10,000', ''), ('Pierdes 50%', '$5,000', ''), ('Para volver a $10,000', '+$5,000', 'que es +100% de $5,000')], acc, rh=150, vcol=TXT)
+    out.append(fr)
+    fr = canvas(UP); chrome(fr, 4, n, UP, tag); num_badge(fr, 3, UP)
+    rich(fr, 'La *solución* es aburrida', 170, 210, 58, 840, UP)
+    y = rich(fr, 'Riesgo pequeño por operación. Con 1% por trade, 10 pérdidas seguidas te dejan en −9.6%, no en −50%.', 60, 330, 48, 960, UP, 'black', TXT)
+    rows(fr, y + 40, [('1% por trade · 10 pérdidas', '−9.6%'), ('5% por trade · 10 pérdidas', '−40.1%'), ('10% por trade · 10 pérdidas', '−65.1%')], DN, rh=120, vcol=DN)
+    out.append(fr)
+    fr = canvas(acc); chrome(fr, 5, n, acc, tag); num_badge(fr, 4, acc)
+    rich(fr, 'En una *cuenta fondeada* es peor', 170, 210, 54, 840, acc)
+    y = rich(fr, 'Ahí no tienes que recuperar: tienes un límite. Si tu drawdown máximo es 6%, cada pérdida te acerca a perder la cuenta.', 60, 330, 44, 960, acc, 'bold', TXT)
+    rows(fr, y + 40, [('Límite de la cuenta', '6%'), ('Riesgo 1% por trade', '6 pérdidas'), ('Riesgo 2% por trade', '3 pérdidas')], acc, rh=120)
+    out.append(fr)
+    out.append(cta_slide(acc, 'DRAWDOWN', '', 6, n, tag))
+    return 'drawdown', out
+
+# ================= CARRUSEL E · win rate mínimo según R:B =================
+def car_wr():
+    acc = UP; n = 6; tag = 'WIN RATE'; out = []
+    fr = canvas(acc); chrome(fr, 1, n, acc, tag)
+    y = rich(fr, 'Puedes perder *6 de cada 10* trades…', 60, 300, 92, 960, DN)
+    y = rich(fr, '…y aun así *ganar dinero.*', 60, y + 10, 84, 960, UP)
+    y = rich(fr, 'El win rate mínimo que necesitas según tu R:B.', 60, y + 30, 38, 900, acc, 'semi', (200, 200, 206))
+    for j in range(10):
+        win = j in (1, 4, 6, 9); x = 60 + (j % 5) * 196; yy = y + 60 + (j // 5) * 170
+        rrect(fr, x, yy, 176, 150, 24, UP if win else (70, 30, 32))
+        text(fr, '+2R' if win else '−1R', 'black', 44, WHITE if win else DN, x + 88, yy + 92, 'c')
+    out.append(fr)
+    fr = canvas(acc); chrome(fr, 2, n, acc, tag); num_badge(fr, 1, acc)
+    rich(fr, 'Win rate para *no perder*', 170, 210, 58, 840, acc)
+    rows(fr, 300, [('R:B 1:1', '50%'), ('R:B 1:1.5', '40%'), ('R:B 1:2', '33.3%'), ('R:B 1:3', '25%'), ('R:B 1:4', '20%')], acc, rh=124)
+    text(fr, 'Antes de comisiones y spread. Fórmula: 1 ÷ (1 + R).', 'med', 26, MUTE, 60, 960, 'l')
+    out.append(fr)
+    fr = canvas(acc); chrome(fr, 3, n, acc, tag); num_badge(fr, 2, acc)
+    rich(fr, 'Hagamos la *cuenta*', 170, 210, 62, 840, acc)
+    y = rich(fr, '10 trades con R:B 1:2, ganas 4 y pierdes 6:', 60, 330, 46, 960, acc, 'bold', TXT)
+    rows(fr, y + 30, [('4 ganadoras × 2R', '+8R'), ('6 perdedoras × 1R', '−6R')], acc, rh=130)
+    rrect(fr, 60, y + 330, W - 120, 140, 26, (14, 46, 42)); text(fr, 'Resultado: +2R', 'black', 64, UP, W / 2, y + 425, 'c')
+    out.append(fr)
+    fr = canvas(DN); chrome(fr, 4, n, DN, tag); num_badge(fr, 3, DN)
+    rich(fr, 'La *trampa*', 170, 210, 62, 840, DN)
+    y = rich(fr, 'Un win rate de 80% puede perder dinero si tus pérdidas son más grandes que tus ganancias.', 60, 330, 46, 960, DN, 'bold', TXT)
+    rows(fr, y + 30, [('8 ganadoras × 0.2R', '+1.6R'), ('2 perdedoras × 1R', '−2R')], DN, rh=130)
+    rrect(fr, 60, y + 330, W - 120, 140, 26, (60, 20, 22)); text(fr, 'Resultado: −0.4R', 'black', 64, DN, W / 2, y + 425, 'c')
+    out.append(fr)
+    fr = canvas(acc); chrome(fr, 5, n, acc, tag); num_badge(fr, 4, acc)
+    rich(fr, 'Lo que *importa*', 170, 210, 62, 840, acc)
+    glass(fr, 60, 320, W - 120, 220, 34)
+    text(fr, 'Esperanza por trade =', 'bold', 36, MUTE, W / 2, 395, 'c')
+    text(fr, 'WR × ganancia − (1 − WR) × pérdida', 'black', 40, TXT, W / 2, 470, 'c')
+    rich(fr, 'Solo la sabes si *anotas cada trade* con su R. Sin registro, es una sensación.', 60, 650, 50, 960, acc, 'black', TXT)
+    out.append(fr)
+    out.append(cta_slide(acc, 'WINRATE', '', 6, n, tag))
+    return 'winrate_rb', out
+
+# ================= CARRUSEL F · sesiones en hora de México =================
+def car_ses():
+    acc = BLUE; n = 6; tag = 'SESIONES'; out = []
+    fr = canvas(acc); chrome(fr, 1, n, acc, tag)
+    y = rich(fr, '¿A qué hora se mueve el mercado *en México?*', 60, 300, 88, 960, acc)
+    rich(fr, 'Sesiones de Asia, Londres y Nueva York en hora del centro de México (horario de invierno).', 60, y + 30, 38, 900, acc, 'semi', (200, 200, 206))
+    # barra de 24h
+    y0 = 960; rrect(fr, 60, y0, W - 120, 122, 20, (26, 26, 30))
+    def X(h): return 60 + (W - 120) * h / 24
+    for (a, b, col, lab) in ((18, 27, (90, 90, 110), 'TOKIO'), (2, 11, GOLD, 'LONDRES'), (7, 16, BLUE, 'NUEVA YORK')):
+        segs = [(a, min(b, 24)), (0, b - 24)] if b > 24 else [(a, b)]
+        for k, (s1, s2) in enumerate(segs):
+            yy = y0 + 10 + (0 if col == GOLD else 70 if col == BLUE else 35)
+            rrect(fr, X(s1), yy, X(s2) - X(s1), 32, 10, col)
+            if k == 0: text(fr, lab, 'xb', 20, INK if col == GOLD else WHITE, X(s1) + 12, yy + 24, 'l')
+    for h in (0, 6, 12, 18):
+        text(fr, f"{h:02d}:00", 'mono', 22, MUTE, X(h) + 4, y0 + 160, 'l')
+    out.append(fr)
+    fr = canvas(acc); chrome(fr, 2, n, acc, tag); num_badge(fr, 1, acc)
+    rich(fr, 'Horarios *aproximados*', 170, 210, 58, 840, acc)
+    rows(fr, 300, [('Tokio', '18:00 – 03:00'), ('Londres', '02:00 – 11:00'), ('Nueva York', '07:00 – 16:00'), ('Apertura de la bolsa NY', '08:30')], acc, rh=130, vcol=TXT)
+    text(fr, 'Hora del centro de México (UTC−6), dic–mar. Cambian cuando EE. UU. y', 'med', 24, MUTE, 60, 880, 'l')
+    text(fr, 'Europa pasan a horario de verano.', 'med', 24, MUTE, 60, 914, 'l')
+    out.append(fr)
+    fr = canvas(GOLD); chrome(fr, 3, n, GOLD, tag); num_badge(fr, 2, GOLD)
+    rich(fr, 'El *solapamiento*', 170, 210, 62, 840, GOLD)
+    y = rich(fr, 'De 07:00 a 11:00, Londres y Nueva York están abiertas al mismo tiempo. Suele ser cuando hay más volumen.', 60, 330, 48, 960, GOLD, 'bold', TXT)
+    rrect(fr, 60, y + 60, W - 120, 160, 28, (46, 38, 10)); text(fr, '07:00 – 11:00', 'black', 90, GOLD, W / 2, y + 175, 'c')
+    out.append(fr)
+    fr = canvas(acc); chrome(fr, 4, n, acc, tag); num_badge(fr, 3, acc)
+    rich(fr, 'Noticias que *mueven* todo', 170, 210, 56, 840, acc)
+    rows(fr, 300, [('Empleo de EE. UU. (NFP)', '07:30', 'primer viernes del mes'), ('Inflación (CPI)', '07:30', 'una vez al mes'),
+                   ('Decisión de tasas (Fed)', '13:00', '8 veces al año')], acc, rh=150, vcol=TXT)
+    text(fr, 'Hora del centro de México en invierno. Revisa el calendario cada semana.', 'med', 24, MUTE, 60, 800, 'l')
+    out.append(fr)
+    fr = canvas(acc); chrome(fr, 5, n, acc, tag); num_badge(fr, 4, acc)
+    rich(fr, 'Tu *horario*, no el del mercado', 170, 210, 54, 840, acc)
+    y = rich(fr, 'El mercado está abierto casi 24 horas. Tú no tienes que estarlo. Elige 1 ventana, opera solo ahí y mide tus resultados por horario.', 60, 330, 48, 960, acc, 'bold', TXT)
+    rows(fr, y + 50, [('Ventana elegida', '07:00 – 10:00'), ('Fuera de la ventana', 'no se opera'), ('Cada semana', 'revisa R por hora')], acc, rh=120, vcol=TXT)
+    out.append(fr)
+    out.append(cta_slide(acc, 'HORARIO', '', 6, n, tag))
+    return 'sesiones_mx', out
+
+if __name__ == '__main__':
+    os.makedirs(OUT, exist_ok=True)
+    sel = sys.argv[2].split(',') if len(sys.argv) > 2 else None
+    for fn in (car_punto, car_apal, car_fut, car_dd, car_wr, car_ses):
+        if sel and fn.__name__ not in sel: continue
+        cid, slides = fn()
+        for i, fr in enumerate(slides): save(fr, f'{OUT}/{cid}_{i + 1}.jpg')
+        print(cid, len(slides))

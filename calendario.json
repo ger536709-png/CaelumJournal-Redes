@@ -1,7 +1,7 @@
 {
  "start": "2026-11-30",
  "time": "18:00 America/Mazatlan",
- "pattern": "3 días de video (1 por día) y luego 1 día con 3 carruseles; se repite",
+ "pattern": "1 día con 3 videos (lecciones) y al día siguiente 3 carruseles; se repite",
  "entries": [
   {
    "date": "2026-11-30",
@@ -279,152 +279,149 @@
   {
    "date": "2026-12-17",
    "type": "video",
-   "id": "racha_v5",
-   "file": "videos/CaelumJournal_racha_v5.mp4",
-   "yt_title": "5 ganadas seguidas… y una pérdida lo borra todo #Shorts",
-   "caption": "5 ganadas seguidas no te hacen invencible 🤹\n\n\"Soy imparable. Ahora voy con todo.\"\nUna sola pérdida con tamaño de más borra 4 ganancias.\n\nEn racha o en caída: el mismo riesgo.\n\nComenta \"EGO\" si alguna vez subiste el riesgo en racha 👇\n📌 Guárdalo para tu próxima sesión.\n📤 Mándaselo a quien le pase.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #psicotrading #cuentafondeada #daytrading #gestionderiesgo",
-   "first_comment": "¿Qué haces después de 3 ganadas seguidas? 👇"
+   "id": "L01_trading",
+   "file": "videos/lecciones/CaelumJournal_L01_que_es_trading.mp4",
+   "yt_title": "¿Qué es el trading? Explicado en 1 minuto #Shorts",
+   "caption": "Lección 01 · ¿Qué es el trading? 📈\n\nComprar y vender un activo para ganar con el cambio de precio.\nLargo, corto, cuánto ganas (diferencia × tamaño) y por qué el stop loss va ANTES de entrar.\n\nComenta \"LECCIÓN\" y te respondo 👇\n\n📌 Guárdalo para repasar.\n📤 Mándaselo a quien está empezando.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
+   "first_comment": "¿Qué tema quieres que expliquemos después? 👇"
   },
   {
    "date": "2026-12-18",
    "type": "video",
-   "id": "sobreoperar_v5",
-   "file": "videos/CaelumJournal_sobreoperar_v5.mp4",
-   "yt_title": "8 trades en negativo vs 1 trade bueno #Shorts",
-   "caption": "Más lances, menos peces: así se ve sobreoperar 🎣\n\n\"¿No pica? Lanzo otra.\" 8 trades, cansado y en negativo.\n\nUn solo lance, y esperas. Un buen trade vale por 8 malos.\n\nComenta \"PEZ\" si te ha pasado 👇\n📌 Guárdalo para tu próxima sesión.\n📤 Mándaselo a quien le pase.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #psicotrading #cuentafondeada #daytrading #gestionderiesgo",
-   "first_comment": "¿Cuántos trades haces en un día normal? 👇"
+   "id": "L02_apalancamiento",
+   "file": "videos/lecciones/CaelumJournal_L02_apalancamiento.mp4",
+   "yt_title": "Con $1,000 mueves $100,000… y lo pierdes con 1% #Shorts",
+   "caption": "Lección 02 · Apalancamiento ⚖️\n\nCon 1:100, $1,000 de margen mueven $100,000. Un 1% en contra se come todo tu margen.\nCómo se controla: tamaño = riesgo ÷ distancia al stop.\n\nComenta \"MARGEN\" y te respondo 👇\n\n📌 Guárdalo para repasar.\n📤 Mándaselo a quien está empezando.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
+   "first_comment": "¿Qué apalancamiento te da tu bróker? 👇"
+  },
+  {
+   "date": "2026-12-18",
+   "type": "video",
+   "id": "L03_futuros_cfds",
+   "file": "videos/lecciones/CaelumJournal_L03_futuros_vs_cfds.mp4",
+   "yt_title": "Futuros vs CFDs: la diferencia que nadie te explica #Shorts",
+   "caption": "Lección 03 · Futuros vs CFDs 🥇\n\nMismo oro, dos contratos: bolsa (CME) vs bróker, tamaño fijo vs lotes, vencimiento vs swap, comisión vs spread.\n\nComenta \"FUTUROS\" y te respondo 👇\n\n📌 Guárdalo para repasar.\n📤 Mándaselo a quien está empezando.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
+   "first_comment": "¿Tú operas futuros o CFDs? 👇"
+  },
+  {
+   "date": "2026-12-18",
+   "type": "video",
+   "id": "L04_divisas",
+   "file": "videos/lecciones/CaelumJournal_L04_divisas.mp4",
+   "yt_title": "Cómo funcionan las divisas: pares, pips y lotes #Shorts",
+   "caption": "Lección 04 · Divisas 💱\n\nBase y cotizada, qué es un pip (0.0001) y cuánto vale en cada lote: $10, $1 o $0.10.\nEjemplo: 20 pips × $10 = $200.\n\nComenta \"PIP\" y te respondo 👇\n\n📌 Guárdalo para repasar.\n📤 Mándaselo a quien está empezando.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
+   "first_comment": "¿Qué par operas más? 👇"
   },
   {
    "date": "2026-12-19",
    "type": "posts",
    "items": [
     {
-     "id": "consistencia",
+     "id": "valor_punto",
      "images": [
-      "posts/consistencia_1.jpg",
-      "posts/consistencia_2.jpg",
-      "posts/consistencia_3.jpg",
-      "posts/consistencia_4.jpg"
+      "posts/valor_punto_1.jpg",
+      "posts/valor_punto_2.jpg",
+      "posts/valor_punto_3.jpg",
+      "posts/valor_punto_4.jpg",
+      "posts/valor_punto_5.jpg",
+      "posts/valor_punto_6.jpg",
+      "posts/valor_punto_7.jpg"
      ],
-     "caption": "La regla de consistencia explicada: por qué puedes ganar y no cobrar 📊\n\nDesliza →\n\nComenta \"CONSISTENCIA\" y te respondo 👇\n📌 Guárdalo.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #psicotrading #cuentafondeada #daytrading #gestionderiesgo",
-     "first_comment": "¿Tu cuenta tiene regla de consistencia? ¿De qué %? 👇"
+     "caption": "¿Cuánto ganas o pierdes si el precio se mueve 1 punto? 📊\n\nOro, índices y divisas en una tabla: GC, MGC, NQ, MNQ, ES, MES, YM, MYM, EURUSD y la fórmula del riesgo.\n\nDesliza →\nComenta \"PUNTO\" y te respondo 👇\n📌 Guárdalo.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
+     "first_comment": "¿Qué instrumento quieres que agreguemos? 👇"
     },
     {
-     "id": "colchon",
+     "id": "apalancamiento",
      "images": [
-      "posts/colchon_1.jpg",
-      "posts/colchon_2.jpg",
-      "posts/colchon_3.jpg",
-      "posts/colchon_4.jpg"
+      "posts/apalancamiento_1.jpg",
+      "posts/apalancamiento_2.jpg",
+      "posts/apalancamiento_3.jpg",
+      "posts/apalancamiento_4.jpg",
+      "posts/apalancamiento_5.jpg",
+      "posts/apalancamiento_6.jpg",
+      "posts/apalancamiento_7.jpg"
      ],
-     "caption": "Tu colchón real no es el que crees 🛟\n\nDesliza →\n\nComenta \"COLCHÓN\" y te respondo 👇\n📌 Guárdalo.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #psicotrading #cuentafondeada #daytrading #gestionderiesgo",
-     "first_comment": "¿Cuánto colchón real tienes hoy? 👇"
+     "caption": "Con $1,000 controlas $100,000. Y con 1% en contra… lo pierdes todo ⚠️\n\nApalancamiento sin humo: margen, margin call, stop out, límites de la UE y cómo se controla de verdad.\n\nDesliza →\nComenta \"MARGEN\" y te respondo 👇\n📌 Guárdalo.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
+     "first_comment": "¿Sabías cuál es tu apalancamiento real? 👇"
     },
     {
-     "id": "senales_tilt",
+     "id": "futuros_cfds",
      "images": [
-      "posts/senales_tilt_1.jpg",
-      "posts/senales_tilt_2.jpg",
-      "posts/senales_tilt_3.jpg",
-      "posts/senales_tilt_4.jpg"
+      "posts/futuros_cfds_1.jpg",
+      "posts/futuros_cfds_2.jpg",
+      "posts/futuros_cfds_3.jpg",
+      "posts/futuros_cfds_4.jpg",
+      "posts/futuros_cfds_5.jpg",
+      "posts/futuros_cfds_6.jpg",
+      "posts/futuros_cfds_7.jpg"
      ],
-     "caption": "5 señales de que estás en tilt 🧠\n\nDesliza →\n\nComenta \"TILT\" y te respondo 👇\n📌 Guárdalo.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #psicotrading #cuentafondeada #daytrading #gestionderiesgo",
-     "first_comment": "¿Cuál de las 5 te pasa más? 👇"
+     "caption": "Mismo oro. Mismo gráfico. Dos contratos distintos 🥇\n\nFuturos vs CFDs: dónde se negocian, tamaño, vencimiento y costos.\n\nDesliza →\nComenta \"FUTUROS\" y te respondo 👇\n📌 Guárdalo.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
+     "first_comment": "¿Futuros o CFDs? 👇"
     }
    ]
   },
   {
    "date": "2026-12-20",
    "type": "video",
-   "id": "journal_v5",
-   "file": "videos/CaelumJournal_journal_v5.mp4",
-   "yt_title": "Cayó en el mismo error 3 días seguidos #Shorts",
-   "caption": "Sin registro, repites el mismo error 🕳️\n\nLunes: mala suerte. Martes: mala suerte otra vez. Miércoles: ya no es suerte, es un patrón.\n\nLo anotas en tu journal… y lo ves venir.\n\nComenta \"JOURNAL\" si ya llevas uno 👇\n📌 Guárdalo para tu próxima sesión.\n📤 Mándaselo a quien le pase.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #psicotrading #cuentafondeada #daytrading #gestionderiesgo",
-   "first_comment": "¿Qué error repites más? Escríbelo aquí 👇"
+   "id": "L05_mismo_riesgo",
+   "file": "videos/lecciones/CaelumJournal_L05_mismo_riesgo.mp4",
+   "yt_title": "Mismo riesgo en oro, Nasdaq y EURUSD: así se calcula #Shorts",
+   "caption": "Lección 05 · Mismo riesgo, distinto instrumento 🎯\n\n$100 de riesgo: 0.50 lotes en EURUSD, 0.20 en oro, 2 MNQ en Nasdaq.\nEl error: usar siempre el mismo lote.\n\nComenta \"RIESGO\" y te respondo 👇\n\n📌 Guárdalo para repasar.\n📤 Mándaselo a quien está empezando.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
+   "first_comment": "¿Cuánto arriesgas por operación? 👇"
+  },
+  {
+   "date": "2026-12-20",
+   "type": "video",
+   "id": "L06_vela",
+   "file": "videos/lecciones/CaelumJournal_L06_vela_japonesa.mp4",
+   "yt_title": "Cómo leer una vela japonesa (de verdad) #Shorts",
+   "caption": "Lección 06 · La vela japonesa 🕯️\n\nApertura, máximo, mínimo y cierre. Cuerpo, mechas, rechazos y por qué 12 velas de 5 min son 1 de 1 hora.\n\nComenta \"VELA\" y te respondo 👇\n\n📌 Guárdalo para repasar.\n📤 Mándaselo a quien está empezando.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
+   "first_comment": "¿Qué temporalidad usas? 👇"
   },
   {
    "date": "2026-12-21",
-   "type": "video",
-   "id": "venganza_v5",
-   "file": "videos/CaelumJournal_venganza_v5.mp4",
-   "yt_title": "No te tumbó la pérdida. Te tumbó esto. #Shorts",
-   "caption": "Una pérdida no tumba tu cuenta. Lo que haces después, sí 🁢\n\n-1R. \"Me la tiene que devolver.\" Y otra… y otra… y otra.\n\nMismo -1R, otro final: aceptas, respiras y cierras la plataforma.\n\nComenta \"CALMA\" si alguna vez operaste por revancha 👇\n📌 Guárdalo para tu próxima sesión.\n📤 Mándaselo a quien le pase.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #psicotrading #cuentafondeada #daytrading #gestionderiesgo",
-   "first_comment": "¿Qué haces justo después de una pérdida? 👇"
-  },
-  {
-   "date": "2026-12-22",
-   "type": "video",
-   "id": "cosecha_v5",
-   "file": "videos/CaelumJournal_cosecha_v5.mp4",
-   "yt_title": "Ganó 5 de 10 trades… y aun así perdió #Shorts",
-   "caption": "Ganó 5 de 10 trades… y aun así perdió 🌳\n\n5 aciertos chiquitos y 5 pérdidas de -1R completo.\n\nMismas pérdidas, pero dejando correr a +2R: 5 × 2R − 5R = +5R.\n\nComenta \"COSECHA\" si cierras tus ganancias muy pronto 👇\n📌 Guárdalo para tu próxima sesión.\n📤 Mándaselo a quien le pase.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #psicotrading #cuentafondeada #daytrading #gestionderiesgo",
-   "first_comment": "¿Cuál es tu R:B promedio real? 👇"
-  },
-  {
-   "date": "2026-12-23",
    "type": "posts",
    "items": [
     {
-     "id": "horario",
+     "id": "drawdown",
      "images": [
-      "posts/horario_1.jpg",
-      "posts/horario_2.jpg",
-      "posts/horario_3.jpg",
-      "posts/horario_4.jpg"
+      "posts/drawdown_1.jpg",
+      "posts/drawdown_2.jpg",
+      "posts/drawdown_3.jpg",
+      "posts/drawdown_4.jpg",
+      "posts/drawdown_5.jpg",
+      "posts/drawdown_6.jpg"
      ],
-     "caption": "Cómo elegir tu horario para operar ⏰\n\nDesliza →\n\nComenta \"HORARIO\" y te respondo 👇\n📌 Guárdalo.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #psicotrading #cuentafondeada #daytrading #gestionderiesgo",
+     "caption": "Pierdes 50%. Para volver necesitas +100% 📉\n\nLa tabla de recuperación del drawdown y por qué el riesgo pequeño te salva la cuenta.\n\nDesliza →\nComenta \"DRAWDOWN\" y te respondo 👇\n📌 Guárdalo.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
+     "first_comment": "¿Cuánto arriesgas por trade? 👇"
+    },
+    {
+     "id": "winrate_rb",
+     "images": [
+      "posts/winrate_rb_1.jpg",
+      "posts/winrate_rb_2.jpg",
+      "posts/winrate_rb_3.jpg",
+      "posts/winrate_rb_4.jpg",
+      "posts/winrate_rb_5.jpg",
+      "posts/winrate_rb_6.jpg"
+     ],
+     "caption": "Puedes perder 6 de cada 10 trades… y aun así ganar 💡\n\nEl win rate mínimo según tu R:B, con la cuenta hecha.\n\nDesliza →\nComenta \"WINRATE\" y te respondo 👇\n📌 Guárdalo.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
+     "first_comment": "¿Cuál es tu R:B promedio? 👇"
+    },
+    {
+     "id": "sesiones_mx",
+     "images": [
+      "posts/sesiones_mx_1.jpg",
+      "posts/sesiones_mx_2.jpg",
+      "posts/sesiones_mx_3.jpg",
+      "posts/sesiones_mx_4.jpg",
+      "posts/sesiones_mx_5.jpg",
+      "posts/sesiones_mx_6.jpg"
+     ],
+     "caption": "¿A qué hora se mueve el mercado en México? ⏰\n\nTokio, Londres y Nueva York en hora del centro de México, el solapamiento y las noticias clave.\n\nDesliza →\nComenta \"HORARIO\" y te respondo 👇\n📌 Guárdalo.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
      "first_comment": "¿A qué hora operas tú? 👇"
-    },
-    {
-     "id": "tras_perdida",
-     "images": [
-      "posts/tras_perdida_1.jpg",
-      "posts/tras_perdida_2.jpg",
-      "posts/tras_perdida_3.jpg",
-      "posts/tras_perdida_4.jpg"
-     ],
-     "caption": "Qué anotar después de una pérdida 📝\n\nDesliza →\n\nComenta \"PÉRDIDA\" y te respondo 👇\n📌 Guárdalo.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #psicotrading #cuentafondeada #daytrading #gestionderiesgo",
-     "first_comment": "¿Qué haces tú después de perder? 👇"
-    },
-    {
-     "id": "fvg_basico",
-     "images": [
-      "posts/fvg_basico_1.jpg",
-      "posts/fvg_basico_2.jpg",
-      "posts/fvg_basico_3.jpg",
-      "posts/fvg_basico_4.jpg"
-     ],
-     "caption": "Qué es un Fair Value Gap, en 4 diapositivas 📈\n\nDesliza →\n\nComenta \"FVG\" y te respondo 👇\n📌 Guárdalo.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #psicotrading #cuentafondeada #daytrading #gestionderiesgo",
-     "first_comment": "¿Quieres el Order Block en carrusel también? 👇"
     }
    ]
-  },
-  {
-   "date": "2026-12-24",
-   "type": "video",
-   "id": "carril_v5",
-   "file": "videos/CaelumJournal_carril_v5.mp4",
-   "yt_title": "Vio a otro ganar $3,000… y el que cayó fue él #Shorts",
-   "caption": "Vio a otro ganar $3,000… y el que cayó fue él 🏃\n\n\"Yo también debería…\" y triplicó su riesgo.\nCorrió la carrera de otro.\n\nMi carrera, mi riesgo. Tu rival: tu yo de ayer.\n\nComenta \"CARRIL\" si te ha pasado viendo redes 👇\n📌 Guárdalo para tu próxima sesión.\n📤 Mándaselo a quien le pase.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #psicotrading #cuentafondeada #daytrading #gestionderiesgo",
-   "first_comment": "¿Te comparas con otros traders? Sí / No 👇"
-  },
-  {
-   "date": "2026-12-25",
-   "type": "video",
-   "id": "olas_v5",
-   "file": "videos/CaelumJournal_olas_v5.mp4",
-   "yt_title": "4 trades y ni una sola ola: operar fuera de horario #Shorts",
-   "caption": "4 trades… y ni una sola ola 🌊\n\nFuera de su horario: \"algo se tiene que mover\". Sin volumen, sin ola: 4 trades, -2R.\n\nEspera su sesión: 1 trade, +2R.\n\nComenta \"OLA\" si ya tienes tu horario fijo 👇\n📌 Guárdalo para tu próxima sesión.\n📤 Mándaselo a quien le pase.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #psicotrading #cuentafondeada #daytrading #gestionderiesgo",
-   "first_comment": "¿En qué sesión operas? Asia, Londres o NY 👇"
-  },
-  {
-   "date": "2026-12-26",
-   "type": "video",
-   "id": "fvg",
-   "file": "videos/CaelumJournal_fvg.mp4",
-   "yt_title": "Qué es un Fair Value Gap (FVG) en 1 minuto #Shorts",
-   "caption": "Este hueco en el gráfico es una de las zonas que más miran los traders 👀\n\nSe llama Fair Value Gap (FVG):\n1️⃣ 3 velas, la del medio es un impulso\n2️⃣ la mecha de la vela 1 y la de la vela 3 no se tocan\n3️⃣ ese espacio es un desequilibrio\n\nEs una zona, no una señal. Márcalos y anota en tu journal cuáles se respetan.\n\nComenta \"FVG\" y mañana te explico el Order Block 👇\n📌 Guárdalo para tu próxima sesión.\n📤 Mándaselo a quien le pase.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #fvg #smc #ict #daytrading",
-   "first_comment": "¿Ya usabas los FVG en tu análisis? Sí / No 👇"
   }
  ]
 }
