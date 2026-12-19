@@ -24,7 +24,7 @@ Gerardo dijo que el contenido anterior "no estaba funcionando". Ahora **todo** v
 - Voz en off Kokoro em_alex (SPD=1.08), subtítulos palabra por palabra, música chill-hop suave (`audio5.mix2`), -14 LUFS. Serie "LECCIÓN NN · TRADING DESDE CERO" con título arriba.
 - **Investigación de verdad**: cada dato con fuente fiable (CME, ESMA, BIS, bróker) y números que cuadren (haz la cuenta). Nada de señales ni asesoría.
 - Estructura: gancho fuerte (dato o pregunta) → explicación paso a paso con el gráfico haciendo los movimientos → ejemplo con números → error típico / ojo → **promo ligera de CaelumJournal** (`app_card`, "link en el perfil") → "Siguiente lección: …" + "Información general, no asesoría financiera.".
-- Guiones en `engine/v6/scripts6.py` (texto hablado con números en letra y anglicismos escritos como suenan: tréiding, márgin col, suap; marca hablada "Célum Yórnal"). Escena por lección `engine/v6/v6_<tema>.py` (plantillas: v6_trading, v6_apalanca, v6_futcfd, v6_divisas, v6_instrum, v6_vela).
+- Guiones en `engine/v6/scripts6.py` (texto hablado con números en letra y anglicismos escritos como suenan: tréiding, márgin col, suap; marca hablada "Célum Yórnal"). Escena por lección `engine/v6/v6_<tema>.py` (plantillas: v6_trading, v6_apalanca, v6_futcfd, v6_divisas, v6_instrum, v6_vela, v6_costos, v6_ordenes, v6_stop).
 - Pasos: `SPD=1.08 python3 tts6.py NOMBRE` → `python3 v6_x.py frames 3 10 20 …` (hoja de contacto, corrige solapes) → `python3 v6_x.py audio` → `python3 v6_x.py render` (sale `CaelumJournal_LNN_<tema>.mp4`) → copia a `videos/lecciones/`.
 
 ## 2a. Estilo v5 (2026-12-12, reemplazado por §2 para contenido nuevo)
@@ -78,8 +78,8 @@ Commit y push a `main`. Verifica con curl que los raw URLs respondan 200.
 Videos: peso (operar para recuperar), riesgo por operación, piensa en R, pérdida diaria, checklist, mismo riesgo, disciplina (pesa/correr/stop), escalera (proceso), boxeo (guardia tras pérdida), básquet (proceso vs resultado), planta (paciencia), cuerda floja (noticias/tamaño), FOMO (tren), tamaño (globo), racha (malabares), sobreoperar (pesca), journal (hoyo), venganza (dominó), cortar ganancias (cosecha), comparar con otros (carril/vallas), fuera de horario (surf sin olas), consistencia (vaso a gotas vs. cubetazo), operar cansado (manejar dormido), saber parar con objetivo diario (tragamonedas).
 Remasters v5 (2026-12-12): los 12 videos v4 rehechos con voz; los ya publicados se republicaron como versión v5 entre el 16 y el 25 de dic.
 Conceptos v5: FVG.
-Lecciones v6 (2026-12-17): 01 qué es el trading · 02 apalancamiento y cómo se controla · 03 futuros vs CFDs · 04 cómo funcionan las divisas · 05 mismo riesgo, distinto instrumento · 06 cómo leer una vela.
-Carruseles v6: cuánto vale 1 punto (oro, índices, divisas) · apalancamiento sin humo · futuros vs CFDs.
+Lecciones v6 (2026-12-17): 01 qué es el trading · 02 apalancamiento y cómo se controla · 03 futuros vs CFDs · 04 cómo funcionan las divisas · 05 mismo riesgo, distinto instrumento · 06 cómo leer una vela · 07 spread, comisión y swap · 08 tipos de órdenes · 09 dónde poner stop loss y take profit (2026-12-22).
+Carruseles v6: cuánto vale 1 punto (oro, índices, divisas) · apalancamiento sin humo · futuros vs CFDs · tabla de recuperación de drawdown · win rate mínimo según R:B · sesiones en hora de México · spread/comisión/swap · tipos de órdenes en 1 imagen · glosario de 12 términos (2026-12-23).
 Carruseles: consistencia, colchón real, 5 señales de tilt, elegir horario, qué anotar tras una pérdida, FVG básico, tilt, fórmula de tamaño, win rate/expectativa, trailing drawdown, 5 campos del journal, regla de 2 pérdidas, cuándo NO operar, cómo leer un R:B, errores al pasar a fondeada, plan de trading en 1 página, checklist pre-mercado, revisar tu semana en 10 min.
 Instagram previos de Gerardo: riesgo por operación, piensa en R, $250 por trade/$1,000 límite, mismo riesgo, operar para recuperar, checklist, reglas de fondeo.
 

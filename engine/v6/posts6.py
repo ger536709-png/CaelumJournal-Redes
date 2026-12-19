@@ -3,6 +3,7 @@ import sys, os, re, math, numpy as np, cv2
 from PIL import Image
 from lib6 import *
 from lib5 import twidth, text, rrect
+import lib5
 PH = 1350
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'posts6'
 
@@ -357,10 +358,132 @@ def car_ses():
     out.append(cta_slide(acc, 'HORARIO', '', 6, n, tag))
     return 'sesiones_mx', out
 
+# ================= CARRUSEL G · spread, comisión y swap =================
+def car_costos():
+    acc = GOLD; n = 7; tag = 'COSTOS'; out = []
+    fr = canvas(acc); chrome(fr, 1, n, acc, tag)
+    pill(fr, 'GUARDA ESTO', 160, 190, acc, INK, 28, 1, 'black')
+    y = rich(fr, 'Aciertas la dirección… y aun así *pierdes.*', 60, 320, 88, 960, DN)
+    rich(fr, 'Spread, comisión y swap: los 3 costos que se comen tus trades.', 60, y + 20, 38, 900, acc, 'semi', (200, 200, 206))
+    P, S = mini_chart(fr, 12, [(12, 4206, 1), (10, 4196, 1), (10, 4203, 1)], 4200, 60, 760, 960, 480, compact=True)
+    out.append(fr)
+    fr = canvas(acc); chrome(fr, 2, n, acc, tag); num_badge(fr, 1, acc)
+    rich(fr, 'El *spread*', 170, 210, 62, 840, acc)
+    rich(fr, 'La diferencia entre el precio al que compras (ask) y al que vendes (bid). Lo pagas al entrar.', 60, 320, 40, 960, acc, 'semi', (210, 210, 216))
+    rows(fr, 520, [('ASK · compras', '1.08510'), ('BID · vendes', '1.08500'), ('Spread', '1 pip')], acc, rh=130, vcol=TXT)
+    rrect(fr, 60, 940, W - 120, 140, 26, (46, 38, 10)); text(fr, '1 pip × 1 lote = $10', 'black', 60, GOLD, W / 2, 1032, 'c')
+    out.append(fr)
+    fr = canvas(BLUE); chrome(fr, 3, n, BLUE, tag); num_badge(fr, 2, BLUE)
+    rich(fr, 'La *comisión*', 170, 210, 62, 840, BLUE)
+    rich(fr, 'Un cobro fijo por operación. En futuros es por contrato y se cobra al entrar y al salir.', 60, 320, 40, 960, BLUE, 'semi', (210, 210, 216))
+    rows(fr, 520, [('Entrar', '1 cobro'), ('Salir', '1 cobro'), ('Ida y vuelta', '2 cobros')], BLUE, rh=130, vcol=TXT)
+    rich(fr, 'Más contratos = más comisión. Revisa la tabla de tu bróker o firma.', 60, 960, 38, 960, BLUE, 'bold')
+    out.append(fr)
+    fr = canvas(acc); chrome(fr, 4, n, acc, tag); num_badge(fr, 3, acc)
+    rich(fr, 'El *swap*', 170, 210, 62, 840, acc)
+    rich(fr, 'Lo que te cobran (o pagan) por dejar un CFD abierto al cierre del día. Depende de las tasas de interés.', 60, 320, 40, 960, acc, 'semi', (210, 210, 216))
+    rows(fr, 520, [('Lunes, martes, jueves, viernes', '×1'), ('Miércoles', '×3', 'cubre el fin de semana en muchos brókers')], acc, rh=150, vcol=TXT)
+    rich(fr, 'Si cierras antes del fin del día, *no pagas swap.*', 60, 900, 44, 960, UP, 'bold')
+    out.append(fr)
+    fr = canvas(DN); chrome(fr, 5, n, DN, tag); num_badge(fr, 4, DN)
+    rich(fr, 'Lo que te *cuestan*', 170, 210, 62, 840, DN)
+    rich(fr, 'Riesgo $100, objetivo $200 (R:B 1:2). Win rate para quedar en 0:', 60, 320, 40, 960, DN, 'semi', (210, 210, 216))
+    rows(fr, 470, [('Sin costos', '33%', 'gana $200 · pierde $100'), ('Con $20 de costos', '40%', 'gana $180 · pierde $120')], DN, rh=160, vcol=TXT)
+    text(fr, 'Cuenta: 120 ÷ (180 + 120) = 40%', 'med', 28, MUTE, 60, 860, 'l')
+    rich(fr, 'Los mismos trades, *7 puntos más* de win rate solo por los costos.', 60, 960, 44, 960, DN, 'bold')
+    out.append(fr)
+    fr = canvas(acc); chrome(fr, 6, n, acc, tag); num_badge(fr, 5, acc)
+    rich(fr, 'Cómo *bajarlos*', 170, 210, 62, 840, acc)
+    rows(fr, 320, [('Menos trades, mejor elegidos', '✓'), ('Evita entrar en noticias', '✓', 'el spread se abre'), ('Opera en horario líquido', '✓', 'spreads más bajos'),
+                   ('Cierra antes del fin del día', '✓', 'si no quieres swap'), ('Anota los costos en tu diario', '✓')], UP, rh=132, vcol=UP)
+    out.append(fr)
+    out.append(cta_slide(acc, 'COSTOS', '', 7, n, tag))
+    return 'costos_trading', out
+
+# ================= CARRUSEL H · tipos de órdenes =================
+def car_ordenes():
+    acc = BLUE; n = 7; tag = 'ÓRDENES'; out = []
+    fr = canvas(acc); chrome(fr, 1, n, acc, tag)
+    pill(fr, 'EN 1 IMAGEN', 160, 190, acc, WHITE, 28, 1, 'black')
+    y = rich(fr, 'Mercado, límite y stop: *¿cuál usar?*', 60, 320, 88, 960, acc)
+    rich(fr, 'El mapa de las 4 órdenes pendientes que tienes que saber de memoria.', 60, y + 20, 38, 900, acc, 'semi', (200, 200, 206))
+    P, S = mini_chart(fr, 31, [(12, 4204, 1), (12, 4196, 1), (10, 4200, .8)], 4200, 60, 680, 960, 560, compact=True, extra=(4187, 4213))
+    P.hline(fr, 4210, UP, 'COMPRA STOP · VENTA LÍMITE', 1); P.hline(fr, 4190, DN, 'COMPRA LÍMITE · VENTA STOP', 1)
+    out.append(fr)
+    fr = canvas(acc); chrome(fr, 2, n, acc, tag); num_badge(fr, 1, acc)
+    rich(fr, 'Orden de *mercado*', 170, 210, 62, 840, acc)
+    rows(fr, 320, [('Entra', 'YA'), ('Precio', 'el mejor disponible'), ('Riesgo', 'deslizamiento')], acc, rh=130, vcol=TXT)
+    rich(fr, 'Úsala cuando entrar importa más que el precio exacto.', 60, 760, 44, 960, acc, 'bold')
+    P, S = mini_chart(fr, 7, [(14, 4204, 1), (10, 4198, 1), (8, 4201, 1)], 4200, 60, 900, 960, 360, compact=True)
+    P.marker(fr, S.N - 1, S.c[-1][2], 'MERCADO', BLUE, 1)
+    out.append(fr)
+    fr = canvas(UP); chrome(fr, 3, n, UP, tag); num_badge(fr, 2, UP)
+    rich(fr, 'Orden *límite*', 170, 210, 62, 840, UP)
+    rows(fr, 320, [('Compra límite', 'DEBAJO', 'del precio actual'), ('Venta límite', 'ARRIBA', 'del precio actual')], UP, rh=150, vcol=TXT)
+    rich(fr, 'Garantiza tu precio (o mejor). *No* garantiza que entres.', 60, 720, 48, 960, UP, 'bold')
+    P, S = mini_chart(fr, 31, [(12, 4206, 1), (10, 4199, 1), (6, 4190.3, 1), (6, 4196, 1)], 4202, 60, 880, 960, 380, compact=True, extra=(4188,))
+    P.hline(fr, 4190, UP, 'COMPRA LÍMITE', 1)
+    out.append(fr)
+    fr = canvas(acc); chrome(fr, 4, n, GOLD, tag); num_badge(fr, 3, GOLD)
+    rich(fr, 'Orden *stop*', 170, 210, 62, 840, GOLD)
+    rows(fr, 320, [('Compra stop', 'ARRIBA', 'entras si rompe hacia arriba'), ('Venta stop', 'ABAJO', 'entras si rompe hacia abajo')], GOLD, rh=150, vcol=TXT)
+    rich(fr, 'Al tocarla se vuelve orden de mercado. Tu *stop loss* es una orden stop.', 60, 720, 48, 960, GOLD, 'bold')
+    P, S = mini_chart(fr, 33, [(12, 4196, 1), (10, 4202, 1), (6, 4212, 1.2), (4, 4211, 1)], 4198, 60, 880, 960, 380, compact=True, extra=(4214,))
+    P.hline(fr, 4210, GOLD, 'COMPRA STOP', 1)
+    out.append(fr)
+    fr = canvas(acc); chrome(fr, 5, n, acc, tag); num_badge(fr, 4, acc)
+    rich(fr, 'El *mapa*', 170, 210, 62, 840, acc)
+    glass(fr, 60, 320, W - 120, 860, 36)
+    yA, yP, yB = 470, 750, 1030
+    for yy, lc, ll, rc, rl in ((yA, UP, 'COMPRA STOP', DN, 'VENTA LÍMITE'), (yB, UP, 'COMPRA LÍMITE', DN, 'VENTA STOP')):
+        lib5.dline(fr, 100, yy, W - 100, (110, 110, 120), 2, 12, 8, 1)
+        pill(fr, ll, 300, yy - 50, lc, WHITE, 30, 1, 'black'); pill(fr, rl, 780, yy - 50, rc, WHITE, 30, 1, 'black')
+    cv2.line(fr, (100, yP), (W - 100, yP), BLUE, 4, cv2.LINE_AA)
+    pill(fr, 'PRECIO ACTUAL · 4,200', W / 2, yP, BLUE, WHITE, 32, 1, 'black')
+    text(fr, '4,210', 'black', 40, TXT, W / 2, yA + 60, 'c'); text(fr, '4,190', 'black', 40, TXT, W / 2, yB + 60, 'c')
+    out.append(fr)
+    fr = canvas(DN); chrome(fr, 6, n, DN, tag)
+    pill(fr, 'ERROR TÍPICO', 170, 190, DN, WHITE, 32, 1, 'black')
+    y = rich(fr, 'Compra límite *arriba* del precio.', 60, 330, 80, 960, DN)
+    y = rich(fr, 'Según la plataforma, se ejecuta al instante como si fuera a mercado o te la rechaza.', 60, y + 30, 40, 960, DN, 'semi', (210, 210, 216))
+    rows(fr, y + 50, [('¿Quieres comprar más barato?', 'límite'), ('¿Quieres comprar si rompe?', 'stop'), ('¿Tu entrada lleva SL y TP?', 'siempre')], acc, rh=130, vcol=TXT)
+    out.append(fr)
+    out.append(cta_slide(acc, 'ORDEN', '', 7, n, tag))
+    return 'tipos_ordenes', out
+
+# ================= CARRUSEL I · glosario =================
+def car_glos():
+    acc = BLUE; n = 6; tag = 'GLOSARIO'; out = []
+    fr = canvas(acc); chrome(fr, 1, n, acc, tag)
+    pill(fr, 'GUARDA ESTO', 160, 190, acc, WHITE, 28, 1, 'black')
+    y = rich(fr, '12 palabras de trading que tienes que *entender.*', 60, 320, 88, 960, acc)
+    rich(fr, 'Sin humo: qué significa cada una, en 1 línea.', 60, y + 20, 38, 900, acc, 'semi', (200, 200, 206))
+    grid = ['PIP', 'LOTE', 'SPREAD', 'SWAP', 'MARGEN', 'STOP', 'R', 'DRAWDOWN']
+    for j, w in enumerate(grid):
+        x = 60 + (j % 4) * 245; yy = y + 80 + (j // 4) * 120
+        rrect(fr, x, yy, 225, 96, 22, (28, 28, 33)); text(fr, w, 'black', 30, TXT, x + 112, yy + 60, 'c')
+    out.append(fr)
+    terms = [
+        [('Pip', 'en divisas, 0.0001 (0.01 en pares con yen)'), ('Punto / tick', 'el movimiento mínimo de un contrato'), ('Lote', 'tamaño estándar de la posición en CFDs')],
+        [('Spread', 'diferencia entre precio de compra y venta'), ('Comisión', 'cobro fijo por operación o contrato'), ('Swap', 'costo o pago por dejar un CFD abierto de noche')],
+        [('Margen', 'garantía que te bloquean para abrir'), ('Apalancamiento', 'controlar más dinero que el de tu cuenta'), ('Stop loss', 'orden que te saca si te equivocas')],
+        [('Take profit', 'orden que cobra en tu objetivo'), ('R', 'lo que arriesgas en un trade (1R)'), ('Drawdown', 'cuánto cae la cuenta desde su punto más alto')],
+    ]
+    for k, tt in enumerate(terms):
+        fr = canvas(acc); chrome(fr, k + 2, n, acc, tag)
+        for j, (w, d) in enumerate(tt):
+            yy = 200 + j * 340; glass(fr, 60, yy, W - 120, 300, 34)
+            text(fr, f'{k * 3 + j + 1:02d}', 'mono', 30, acc, 110, yy + 80, 'l', sp=2)
+            text(fr, w, 'black', 66, TXT, 110, yy + 160, 'l')
+            rich(fr, d, 110, yy + 225, 36, W - 240, acc, 'semi', (200, 200, 206))
+        out.append(fr)
+    out.append(cta_slide(acc, 'GLOSARIO', '', 6, n, tag))
+    return 'glosario', out
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     sel = sys.argv[2].split(',') if len(sys.argv) > 2 else None
-    for fn in (car_punto, car_apal, car_fut, car_dd, car_wr, car_ses):
+    for fn in (car_punto, car_apal, car_fut, car_dd, car_wr, car_ses, car_costos, car_ordenes, car_glos):
         if sel and fn.__name__ not in sel: continue
         cid, slides = fn()
         for i, fr in enumerate(slides): save(fr, f'{OUT}/{cid}_{i + 1}.jpg')

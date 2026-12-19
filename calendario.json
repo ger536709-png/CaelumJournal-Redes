@@ -422,6 +422,80 @@
      "first_comment": "¿A qué hora operas tú? 👇"
     }
    ]
+  },
+  {
+   "date": "2026-12-22",
+   "type": "video",
+   "id": "L07_costos",
+   "file": "videos/lecciones/CaelumJournal_L07_spread_comision_swap.mp4",
+   "yt_title": "Aciertas la dirección y aun así pierdes #Shorts",
+   "caption": "Lección 07 · Spread, comisión y swap 💸\n\nBid vs ask, comisión ida y vuelta y el swap triple del miércoles.\nRiesgo $100, objetivo $200: sin costos necesitas 33% de aciertos; con $20 de costos, 40%.\n\nComenta \"COSTOS\" y te respondo 👇\n\n📌 Guárdalo para repasar.\n📤 Mándaselo a quien está empezando.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
+   "first_comment": "¿Sabes cuánto pagas de costos por trade? Sí / No 👇"
+  },
+  {
+   "date": "2026-12-22",
+   "type": "video",
+   "id": "L08_ordenes",
+   "file": "videos/lecciones/CaelumJournal_L08_tipos_de_ordenes.mp4",
+   "yt_title": "Mercado, límite o stop: ¿cuál usas mal? #Shorts",
+   "caption": "Lección 08 · Tipos de órdenes 🎯\n\nMercado: entra ya, puede deslizar.\nLímite: tu precio o mejor, pero puede no llenarse.\nStop: entra si rompe y se vuelve orden de mercado.\n\nComenta \"ORDEN\" y te respondo 👇\n\n📌 Guárdalo para repasar.\n📤 Mándaselo a quien está empezando.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
+   "first_comment": "¿Qué orden usas más para entrar? 👇"
+  },
+  {
+   "date": "2026-12-22",
+   "type": "video",
+   "id": "L09_stop_tp",
+   "file": "videos/lecciones/CaelumJournal_L09_stop_y_take_profit.mp4",
+   "yt_title": "Tu stop no va donde te duele perder #Shorts",
+   "caption": "Lección 09 · Dónde poner stop loss y take profit 🛑\n\nEl stop va donde tu idea deja de tener sentido, un poco más allá del nivel.\nEjemplo: stop de $7, riesgo $140 → 20 oz. Objetivo en la resistencia: $14 = R:B 1:2.\n\nComenta \"STOP\" y te respondo 👇\n\n📌 Guárdalo para repasar.\n📤 Mándaselo a quien está empezando.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
+   "first_comment": "¿Alguna vez alejaste tu stop? Sí / No 👇"
+  },
+  {
+   "date": "2026-12-23",
+   "type": "posts",
+   "items": [
+    {
+     "id": "costos_trading",
+     "images": [
+      "posts/costos_trading_1.jpg",
+      "posts/costos_trading_2.jpg",
+      "posts/costos_trading_3.jpg",
+      "posts/costos_trading_4.jpg",
+      "posts/costos_trading_5.jpg",
+      "posts/costos_trading_6.jpg",
+      "posts/costos_trading_7.jpg"
+     ],
+     "caption": "Spread, comisión y swap: los costos que no ves 💸\n\n1. Spread: compras en el ask, vendes en el bid\n2. Comisión: por contrato, al entrar y al salir\n3. Swap: por dejar un CFD abierto de noche (×3 el miércoles en muchos brókers)\n\nCon R:B 1:2, $20 de costos suben tu win rate mínimo de 33% a 40%.\n\nComenta \"COSTOS\" y te respondo 👇\n📌 Guárdalo para revisar tus costos.\n\n@caelumjournal · Información general, no asesoría financiera.\n\n#trading #cuentafondeada #daytrading #aprendetrading #gestionderiesgo",
+     "first_comment": "¿Qué costo te pega más: spread, comisión o swap? 👇"
+    },
+    {
+     "id": "tipos_ordenes",
+     "images": [
+      "posts/tipos_ordenes_1.jpg",
+      "posts/tipos_ordenes_2.jpg",
+      "posts/tipos_ordenes_3.jpg",
+      "posts/tipos_ordenes_4.jpg",
+      "posts/tipos_ordenes_5.jpg",
+      "posts/tipos_ordenes_6.jpg",
+      "posts/tipos_ordenes_7.jpg"
+     ],
+     "caption": "Mercado, límite y stop en 1 imagen 🎯\n\nCompra límite: debajo del precio\nCompra stop: arriba del precio\nVenta límite: arriba del precio\nVenta stop: debajo del precio\n\nLímite = tu precio o mejor (puede no llenarse). Stop = entra si rompe (puede deslizar).\n\nComenta \"ORDEN\" y te respondo 👇\n📌 Guárdalo para tu próxima entrada.\n\n@caelumjournal · Información general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
+     "first_comment": "¿Te ha pasado poner la orden del lado equivocado? 👇"
+    },
+    {
+     "id": "glosario",
+     "images": [
+      "posts/glosario_1.jpg",
+      "posts/glosario_2.jpg",
+      "posts/glosario_3.jpg",
+      "posts/glosario_4.jpg",
+      "posts/glosario_5.jpg",
+      "posts/glosario_6.jpg"
+     ],
+     "caption": "12 palabras de trading que tienes que entender 📖\n\nPip, punto, lote, spread, comisión, swap, margen, apalancamiento, stop loss, take profit, R y drawdown.\nCada una explicada en 1 línea.\n\nComenta \"GLOSARIO\" y te respondo 👇\n📌 Guárdalo y compártelo con quien empieza.\n\n@caelumjournal · Información general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #aprendetrading #daytrading #cuentafondeada",
+     "first_comment": "¿Qué otra palabra agregarías al glosario? 👇"
+    }
+   ]
   }
  ]
 }
