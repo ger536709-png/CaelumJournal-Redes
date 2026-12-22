@@ -313,7 +313,7 @@
    "first_comment": "¿Qué par operas más? 👇"
   },
   {
-   "date": "2026-12-19",
+   "date": "2026-12-22",
    "type": "posts",
    "items": [
     {
@@ -361,7 +361,7 @@
    ]
   },
   {
-   "date": "2026-12-20",
+   "date": "2026-12-23",
    "type": "video",
    "id": "L05_mismo_riesgo",
    "file": "videos/lecciones/CaelumJournal_L05_mismo_riesgo.mp4",
@@ -370,7 +370,7 @@
    "first_comment": "¿Cuánto arriesgas por operación? 👇"
   },
   {
-   "date": "2026-12-20",
+   "date": "2026-12-23",
    "type": "video",
    "id": "L06_vela",
    "file": "videos/lecciones/CaelumJournal_L06_vela_japonesa.mp4",
@@ -379,7 +379,16 @@
    "first_comment": "¿Qué temporalidad usas? 👇"
   },
   {
-   "date": "2026-12-21",
+   "date": "2026-12-23",
+   "type": "video",
+   "id": "L07_costos",
+   "file": "videos/lecciones/CaelumJournal_L07_spread_comision_swap.mp4",
+   "yt_title": "Aciertas la dirección y aun así pierdes #Shorts",
+   "caption": "Lección 07 · Spread, comisión y swap 💸\n\nBid vs ask, comisión ida y vuelta y el swap triple del miércoles.\nRiesgo $100, objetivo $200: sin costos necesitas 33% de aciertos; con $20 de costos, 40%.\n\nComenta \"COSTOS\" y te respondo 👇\n\n📌 Guárdalo para repasar.\n📤 Mándaselo a quien está empezando.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
+   "first_comment": "¿Sabes cuánto pagas de costos por trade? Sí / No 👇"
+  },
+  {
+   "date": "2026-12-24",
    "type": "posts",
    "items": [
     {
@@ -424,16 +433,7 @@
    ]
   },
   {
-   "date": "2026-12-22",
-   "type": "video",
-   "id": "L07_costos",
-   "file": "videos/lecciones/CaelumJournal_L07_spread_comision_swap.mp4",
-   "yt_title": "Aciertas la dirección y aun así pierdes #Shorts",
-   "caption": "Lección 07 · Spread, comisión y swap 💸\n\nBid vs ask, comisión ida y vuelta y el swap triple del miércoles.\nRiesgo $100, objetivo $200: sin costos necesitas 33% de aciertos; con $20 de costos, 40%.\n\nComenta \"COSTOS\" y te respondo 👇\n\n📌 Guárdalo para repasar.\n📤 Mándaselo a quien está empezando.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
-   "first_comment": "¿Sabes cuánto pagas de costos por trade? Sí / No 👇"
-  },
-  {
-   "date": "2026-12-22",
+   "date": "2026-12-25",
    "type": "video",
    "id": "L08_ordenes",
    "file": "videos/lecciones/CaelumJournal_L08_tipos_de_ordenes.mp4",
@@ -442,7 +442,7 @@
    "first_comment": "¿Qué orden usas más para entrar? 👇"
   },
   {
-   "date": "2026-12-22",
+   "date": "2026-12-25",
    "type": "video",
    "id": "L09_stop_tp",
    "file": "videos/lecciones/CaelumJournal_L09_stop_y_take_profit.mp4",
@@ -451,7 +451,7 @@
    "first_comment": "¿Alguna vez alejaste tu stop? Sí / No 👇"
   },
   {
-   "date": "2026-12-23",
+   "date": "2026-12-26",
    "type": "posts",
    "items": [
     {
