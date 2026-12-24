@@ -480,10 +480,95 @@ def car_glos():
     out.append(cta_slide(acc, 'GLOSARIO', '', 6, n, tag))
     return 'glosario', out
 
+# ================= CARRUSEL J · checklist antes de entrar =================
+def car_check():
+    acc = UP; n = 7; tag = 'CHECKLIST'; out = []
+    fr = canvas(acc); chrome(fr, 1, n, acc, tag)
+    pill(fr, 'GUARDA ESTO', 160, 190, acc, WHITE, 28, 1, 'black')
+    y = rich(fr, '12 preguntas *antes de entrar* a un trade.', 60, 320, 92, 960, acc)
+    rich(fr, 'Si una sola falla, no entras. Así de simple.', 60, y + 20, 38, 900, acc, 'semi', (200, 200, 206))
+    P, S = mini_chart(fr, 41, [(12, 4204, 1), (10, 4194.5, 1), (8, 4200, 1)], 4200, 60, 800, 960, 440, compact=True)
+    out.append(fr)
+    groups = [('Antes del *gráfico*', UP, [('¿Está en mi plan?', 'setup escrito'), ('¿Es mi horario?', 'tu ventana'), ('¿Hay noticia fuerte cerca?', 'calendario')]),
+              ('En el *gráfico*', BLUE, [('¿A favor de la tendencia?', 'temporalidad mayor'), ('¿Nivel claro?', 'soporte / resistencia'), ('¿Cerró la vela de confirmación?', 'no antes')]),
+              ('Los *números*', GOLD, [('¿Stop donde la idea se rompe?', 'del otro lado'), ('¿Tamaño calculado?', 'riesgo ÷ distancia'), ('¿R:B mínimo de tu plan?', 'si no, no')]),
+              ('Tu *cuenta* y tú', DN, [('¿Cuánto te queda del límite diario?', 'en $'), ('¿Cuántos trades llevas hoy?', 'tu máximo'), ('¿Estás tranquilo?', 'sin tilt')])]
+    for k, (ttl, col, items) in enumerate(groups):
+        fr = canvas(col); chrome(fr, k + 2, n, col, tag); num_badge(fr, k + 1, col)
+        rich(fr, ttl, 170, 210, 62, 840, col)
+        for j, (q, sub) in enumerate(items):
+            yy = 320 + j * 270; glass(fr, 60, yy, W - 120, 230, 30)
+            rrect(fr, 100, yy + 70, 90, 90, 22, col)
+            text(fr, '✓', 'black', 56, INK if col == GOLD else WHITE, 145, yy + 135, 'c')
+            rich(fr, q, 220, yy + 105, 42, W - 320, col, 'black', TXT)
+            text(fr, sub, 'semi', 28, MUTE, 220, yy + 190, 'l')
+        out.append(fr)
+    fr = canvas(DN); chrome(fr, 6, n, DN, tag)
+    pill(fr, 'LA REGLA', 140, 190, DN, WHITE, 32, 1, 'black')
+    y = rich(fr, 'Si *una sola* respuesta es no, no entras.', 60, 330, 90, 960, DN)
+    rich(fr, 'Otro trade siempre llega. Tu cuenta no se recupera tan fácil.', 60, y + 30, 44, 960, DN, 'bold', TXT)
+    out.append(fr)
+    out.append(cta_slide(acc, 'CHECK', '', 7, n, tag))
+    return 'checklist_entrada', out
+
+# ================= CARRUSEL K · micro vs mini =================
+def car_micro():
+    acc = GOLD; n = 6; tag = 'CONTRATOS'; out = []
+    fr = canvas(acc); chrome(fr, 1, n, acc, tag)
+    pill(fr, 'GUARDA ESTO', 160, 190, acc, INK, 28, 1, 'black')
+    y = rich(fr, 'Micro vs mini: el mismo mercado, *10 veces* menos.', 60, 320, 88, 960, acc)
+    rich(fr, 'Valor por punto y por tick de los futuros más operados (CME Group).', 60, y + 20, 38, 900, acc, 'semi', (200, 200, 206))
+    for j, (a1, b1) in enumerate((('NQ', 'MNQ'), ('ES', 'MES'), ('GC', 'MGC'))):
+        x = 60 + j * 330; yy = y + 120
+        rrect(fr, x, yy, 300, 230, 26, (28, 28, 33))
+        text(fr, a1, 'black', 70, TXT, x + 150, yy + 100, 'c'); text(fr, 'vs ' + b1, 'black', 44, GOLD, x + 150, yy + 180, 'c')
+    out.append(fr)
+    tables = [('Índices · *Nasdaq-100*', [('NQ · por punto', '$20', 'tick 0.25 = $5.00'), ('MNQ · por punto', '$2', 'tick 0.25 = $0.50')]),
+              ('Índices · *S&P 500 y Dow*', [('ES · por punto', '$50', 'tick 0.25 = $12.50'), ('MES · por punto', '$5', 'tick 0.25 = $1.25'),
+                                              ('YM · por punto', '$5', 'tick 1 = $5'), ('MYM · por punto', '$0.50', 'tick 1 = $0.50')]),
+              ('*Oro*', [('GC · 100 oz · por $1', '$100', 'tick 0.10 = $10'), ('MGC · 10 oz · por $1', '$10', 'tick 0.10 = $1')])]
+    for k, (ttl, rws) in enumerate(tables):
+        fr = canvas(acc); chrome(fr, k + 2, n, acc, tag); num_badge(fr, k + 1, acc)
+        rich(fr, ttl, 170, 210, 58, 840, acc)
+        rows(fr, 320, rws, acc, rh=160, vcol=TXT)
+        text(fr, 'Fuente: especificaciones de contratos de CME Group.', 'med', 24, MUTE, 60, 320 + len(rws) * 160 + 30, 'l')
+        out.append(fr)
+    fr = canvas(UP); chrome(fr, 5, n, UP, tag); num_badge(fr, 4, UP)
+    rich(fr, '¿Para qué *sirve?*', 170, 210, 62, 840, UP)
+    y = rich(fr, 'Con micros ajustas el riesgo fino. Mismo stop de 25 puntos en Nasdaq:', 60, 330, 44, 960, UP, 'bold', TXT)
+    rows(fr, y + 40, [('1 NQ', '$500'), ('1 MNQ', '$50'), ('3 MNQ', '$150')], UP, rh=130, vcol=TXT)
+    rich(fr, 'Con minis, el salto mínimo de riesgo es *10 veces* más grande.', 60, y + 470, 40, 960, UP, 'bold')
+    out.append(fr)
+    out.append(cta_slide(acc, 'MICRO', '', 6, n, tag))
+    return 'micro_vs_mini', out
+
+# ================= CARRUSEL L · soporte y resistencia =================
+def car_sr():
+    acc = BLUE; n = 6; tag = 'NIVELES'; out = []
+    fr = canvas(acc); chrome(fr, 1, n, acc, tag)
+    y = rich(fr, 'Soporte y resistencia en *5 diapositivas.*', 60, 300, 90, 960, acc)
+    rich(fr, 'Dónde frena el precio y qué hacer con eso.', 60, y + 20, 38, 900, acc, 'semi', (200, 200, 206))
+    P, S = mini_chart(fr, 52, [(10, 4191.2, 1), (9, 4208.5, 1), (9, 4190.6, 1), (8, 4209.2, 1), (9, 4191.4, 1), (6, 4203, 1)], 4200, 60, y + 120, 960, 1240 - y - 120, compact=True, extra=(4188, 4212))
+    P.zone(fr, 4190, 4192, 0, None, UP, 1, 'SOPORTE', .2); P.zone(fr, 4208.5, 4210, 0, None, DN, 1, 'RESISTENCIA', .2)
+    out.append(fr)
+    sl = [('*Soporte*', UP, 'Zona donde el precio dejó de caer varias veces: aparecieron compradores.', [('Se marca como', 'zona'), ('Más toques', 'más visible'), ('Stop', 'debajo de la zona')]),
+          ('*Resistencia*', DN, 'Zona donde el precio dejó de subir: aparecieron vendedores.', [('Se marca como', 'zona'), ('Objetivo de compras', 'antes de ella'), ('Stop de ventas', 'arriba de la zona')]),
+          ('*Cambio de rol*', UP, 'Si rompe la resistencia y cierra arriba, muchas veces esa zona se vuelve soporte.', [('Rompe', 'con cierre'), ('Regresa a la zona', 'retesteo'), ('Aguanta', 'nuevo soporte')]),
+          ('Ruptura *falsa*', GOLD, 'Sale solo con una mecha y vuelve a cerrar dentro. Por eso se espera el cierre de la vela.', [('Mecha fuera, cierre dentro', 'falsa'), ('Cierre fuera', 'ruptura'), ('Antes del cierre', 'no sabes')])]
+    for k, (ttl, col, d, rws) in enumerate(sl):
+        fr = canvas(col); chrome(fr, k + 2, n, col, tag); num_badge(fr, k + 1, col)
+        rich(fr, ttl, 170, 210, 62, 840, col)
+        y = rich(fr, d, 60, 330, 46, 960, col, 'bold', TXT)
+        rows(fr, y + 50, rws, col, rh=130, vcol=TXT)
+        out.append(fr)
+    out[-1] = out[-1]
+    out.append(cta_slide(acc, 'NIVEL', '', 6, n, tag))
+    return 'soporte_resistencia', out
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     sel = sys.argv[2].split(',') if len(sys.argv) > 2 else None
-    for fn in (car_punto, car_apal, car_fut, car_dd, car_wr, car_ses, car_costos, car_ordenes, car_glos):
+    for fn in (car_punto, car_apal, car_fut, car_dd, car_wr, car_ses, car_costos, car_ordenes, car_glos, car_check, car_micro, car_sr):
         if sel and fn.__name__ not in sel: continue
         cid, slides = fn()
         for i, fr in enumerate(slides): save(fr, f'{OUT}/{cid}_{i + 1}.jpg')
