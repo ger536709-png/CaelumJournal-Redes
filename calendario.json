@@ -569,6 +569,78 @@
      "first_comment": "¿Marcas tus niveles en 5 min o en 1 hora? 👇"
     }
    ]
+  },
+  {
+   "date": "2026-12-29",
+   "type": "video",
+   "id": "L13_sesiones",
+   "file": "videos/lecciones/CaelumJournal_L13_sesiones_mercado.mp4",
+   "yt_title": "¿A qué hora se mueve el oro en México? #Shorts",
+   "caption": "Lección 13 · Sesiones del mercado ⏰\n\nAsia 18:00–03:00, Londres desde las 02:00 y Nueva York desde las 07:00 (hora del centro de México, invierno).\nDe 07:00 a 11:00 se solapan Londres y Nueva York.\nEn marzo, Londres y NY abren 1 hora antes en México.\n\nComenta \"HORARIO\" y te respondo 👇\n\n📌 Guárdalo para repasar.\n📤 Mándaselo a quien está empezando.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
+   "first_comment": "¿En qué sesión operas tú? 👇"
+  },
+  {
+   "date": "2026-12-29",
+   "type": "video",
+   "id": "L14_noticias",
+   "file": "videos/lecciones/CaelumJournal_L14_noticias_volatilidad.mp4",
+   "yt_title": "Noticias: por qué tu stop se llena peor #Shorts",
+   "caption": "Lección 14 · Noticias y volatilidad 📰\n\nNFP y CPI a las 07:30, tasas de la Fed a las 13:00 (hora del centro de México, invierno).\nAl salir el dato: el precio brinca, el spread se abre y tu stop se puede deslizar.\nEjemplo: stop de $5 con 20 oz = $100. Con $3 de deslizamiento, pierdes $160.\n\nComenta \"NOTICIAS\" y te respondo 👇\n\n📌 Guárdalo para repasar.\n📤 Mándaselo a quien está empezando.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
+   "first_comment": "¿Operas en noticias o te sales? 👇"
+  },
+  {
+   "date": "2026-12-29",
+   "type": "video",
+   "id": "L15_rrb",
+   "file": "videos/lecciones/CaelumJournal_L15_que_es_r_rb.mp4",
+   "yt_title": "Qué es la R y el R:B en trading #Shorts",
+   "caption": "Lección 15 · Qué es la R y el R:B 📏\n\n1R = lo que arriesgas en un trade (de la entrada al stop, en dinero).\nGanaste $200 arriesgando $100: +2R.\nStop $5 y objetivo $10: R:B 1:2.\n$500 arriesgando $100 = +5R; arriesgando $1,000 = +0.5R.\n\nComenta \"R\" y te respondo 👇\n\n📌 Guárdalo para repasar.\n📤 Mándaselo a quien está empezando.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
+   "first_comment": "¿Cuál es tu R promedio? 👇"
+  },
+  {
+   "date": "2026-12-30",
+   "type": "posts",
+   "items": [
+    {
+     "id": "noticias_alto_impacto",
+     "images": [
+      "posts/noticias_alto_impacto_1.jpg",
+      "posts/noticias_alto_impacto_2.jpg",
+      "posts/noticias_alto_impacto_3.jpg",
+      "posts/noticias_alto_impacto_4.jpg",
+      "posts/noticias_alto_impacto_5.jpg",
+      "posts/noticias_alto_impacto_6.jpg"
+     ],
+     "caption": "Las noticias que más mueven el mercado 📰\n\nNFP, CPI y tasas de la Fed, más desempleo, PIB e ISM, con su hora en México.\nQué pasa al salir el dato y tu plan para la semana.\n\nDesliza →\nComenta \"NOTICIAS\" y te respondo 👇\n📌 Guárdalo.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
+     "first_comment": "¿Revisas el calendario económico cada semana? Sí / No 👇"
+    },
+    {
+     "id": "breakeven",
+     "images": [
+      "posts/breakeven_1.jpg",
+      "posts/breakeven_2.jpg",
+      "posts/breakeven_3.jpg",
+      "posts/breakeven_4.jpg",
+      "posts/breakeven_5.jpg",
+      "posts/breakeven_6.jpg"
+     ],
+     "caption": "Mover a breakeven: cuándo sí y cuándo te cuesta 🛡️\n\nQué es, el error de moverlo muy pronto, reglas comunes y por qué tu breakeven real incluye costos.\n\nDesliza →\nComenta \"BE\" y te respondo 👇\n📌 Guárdalo.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
+     "first_comment": "¿Cuándo mueves tu stop a breakeven? 👇"
+    },
+    {
+     "id": "rutina_post_mercado",
+     "images": [
+      "posts/rutina_post_mercado_1.jpg",
+      "posts/rutina_post_mercado_2.jpg",
+      "posts/rutina_post_mercado_3.jpg",
+      "posts/rutina_post_mercado_4.jpg",
+      "posts/rutina_post_mercado_5.jpg",
+      "posts/rutina_post_mercado_6.jpg"
+     ],
+     "caption": "Tu rutina después de operar, en 10 minutos 📓\n\nCapturas, números en R, una cosa bien y un error, y el plan de mañana.\n\nDesliza →\nComenta \"RUTINA\" y te respondo 👇\n📌 Guárdalo.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
+     "first_comment": "¿Qué haces al terminar de operar? 👇"
+    }
+   ]
   }
  ]
 }

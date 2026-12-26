@@ -565,10 +565,107 @@ def car_sr():
     out.append(cta_slide(acc, 'NIVEL', '', 6, n, tag))
     return 'soporte_resistencia', out
 
+# ================= CARRUSEL M · noticias de alto impacto =================
+def car_news():
+    acc = GOLD; n = 6; tag = 'NOTICIAS'; out = []
+    fr = canvas(acc); chrome(fr, 1, n, acc, tag)
+    pill(fr, 'GUARDA ESTO', 160, 190, acc, INK, 28, 1, 'black')
+    y = rich(fr, 'Las noticias que *más mueven* el mercado.', 60, 320, 90, 960, acc)
+    rich(fr, 'Qué son, a qué hora salen en México y qué hacer antes.', 60, y + 20, 38, 900, acc, 'semi', (200, 200, 206))
+    P, S = mini_chart(fr, 57, [(10, 4200.5, .4), (1, 4192, 3), (1, 4206, 3), (8, 4203, 1.2)], 4200, 60, 820, 960, 420, compact=True)
+    out.append(fr)
+    fr = canvas(acc); chrome(fr, 2, n, acc, tag); num_badge(fr, 1, acc)
+    rich(fr, 'Las *3 grandes*', 170, 210, 62, 840, acc)
+    rows(fr, 300, [('Empleo EE. UU. (NFP)', '07:30', 'normalmente el primer viernes del mes'), ('Inflación (CPI)', '07:30', 'una vez al mes'),
+                   ('Tasas de la Fed', '13:00', '8 reuniones al año · conferencia 13:30')], acc, rh=150, vcol=TXT)
+    text(fr, 'Hora del centro de México (UTC−6), invierno. En verano de EE. UU., 1 hora antes.', 'med', 24, MUTE, 60, 800, 'l')
+    out.append(fr)
+    fr = canvas(BLUE); chrome(fr, 3, n, BLUE, tag); num_badge(fr, 2, BLUE)
+    rich(fr, 'También se *sienten*', 170, 210, 60, 840, BLUE)
+    rows(fr, 300, [('Solicitudes de desempleo', '07:30', 'cada jueves'), ('PIB de EE. UU.', '07:30', 'trimestral, con revisiones'),
+                   ('ISM manufacturero', '09:00', 'primer día hábil del mes')], BLUE, rh=150, vcol=TXT)
+    text(fr, 'Revisa el impacto (alto / medio / bajo) en tu calendario económico.', 'med', 24, MUTE, 60, 800, 'l')
+    out.append(fr)
+    fr = canvas(DN); chrome(fr, 4, n, DN, tag); num_badge(fr, 3, DN)
+    rich(fr, 'Qué *pasa* al salir', 170, 210, 60, 840, DN)
+    rows(fr, 300, [('El precio', 'brinca'), ('El spread', 'se abre'), ('Tu stop', 'se desliza')], DN, rh=120, vcol=TXT)
+    y = rich(fr, 'Stop de $5 con 20 oz = $100. Con $3 de deslizamiento pierdes *$160*.', 60, 700, 44, 960, DN, 'bold', TXT)
+    out.append(fr)
+    fr = canvas(UP); chrome(fr, 5, n, UP, tag); num_badge(fr, 4, UP)
+    rich(fr, 'Tu *plan* de la semana', 170, 210, 58, 840, UP)
+    rows(fr, 300, [('Domingo', 'revisa el calendario'), ('Antes del dato', 'fuera o menos tamaño'), ('Después', 'espera que se calme'),
+                   ('Cuenta fondeada', 'lee sus reglas')], UP, rh=120, vcol=TXT)
+    text(fr, 'Algunas firmas limitan operar cerca de noticias de alto impacto.', 'med', 24, MUTE, 60, 830, 'l')
+    out.append(fr)
+    out.append(cta_slide(acc, 'NOTICIAS', '', 6, n, tag))
+    return 'noticias_alto_impacto', out
+
+# ================= CARRUSEL N · mover a breakeven =================
+def car_be():
+    acc = BLUE; n = 6; tag = 'BREAKEVEN'; out = []
+    fr = canvas(acc); chrome(fr, 1, n, acc, tag)
+    y = rich(fr, 'Mover a *breakeven*: cuándo sí y cuándo te cuesta.', 60, 300, 86, 960, acc)
+    rich(fr, 'Llevar el stop a tu precio de entrada para ya no perder.', 60, y + 20, 38, 900, acc, 'semi', (200, 200, 206))
+    P, S = mini_chart(fr, 64, [(8, 4197, 1), (6, 4200, .8), (10, 4207, 1), (6, 4205, 1)], 4199, 60, 820, 960, 420, compact=True, extra=(4194, 4211))
+    P.position(fr, 'long', 14, 4200, 4195, 4210, .9, i1=29, qty_label='20 oz')
+    P.hline(fr, 4200, BLUE, 'stop → entrada', 1, x0=P.X(20), dash=False, th=3, tag=False)
+    out.append(fr)
+    fr = canvas(acc); chrome(fr, 2, n, acc, tag); num_badge(fr, 1, acc)
+    rich(fr, 'Qué *es*', 170, 210, 62, 840, acc)
+    y = rich(fr, 'El precio va a tu favor y mueves el stop a tu entrada. Si regresa, sales en cero (más o menos).', 60, 330, 46, 960, acc, 'bold', TXT)
+    rows(fr, y + 50, [('Entrada', '4,200'), ('Stop inicial', '4,195'), ('Precio llega a', '4,205 (+1R)'), ('Stop nuevo', '4,200')], acc, rh=118, vcol=TXT)
+    out.append(fr)
+    fr = canvas(DN); chrome(fr, 3, n, DN, tag); num_badge(fr, 2, DN)
+    rich(fr, 'El error: *muy pronto*', 170, 210, 58, 840, DN)
+    y = rich(fr, 'Si lo mueves con +$1 o +$2, el ruido normal del mercado te saca. Y luego el precio se va a tu objetivo sin ti.', 60, 330, 46, 960, DN, 'bold', TXT)
+    rows(fr, y + 50, [('Breakeven en +0.2R', 'te saca el ruido'), ('Resultado', '0R en vez de +2R')], DN, rh=118, vcol=TXT)
+    out.append(fr)
+    fr = canvas(UP); chrome(fr, 4, n, UP, tag); num_badge(fr, 3, UP)
+    rich(fr, 'Reglas *comunes*', 170, 210, 62, 840, UP)
+    rows(fr, 300, [('Después de +1R', 'regla fija'), ('Al romper estructura', 'nuevo mínimo más alto'), ('Tras tomar un parcial', 'resto en cero')], UP, rh=130, vcol=TXT)
+    text(fr, 'Elige una, escríbela en tu plan y no la cambies a media operación.', 'med', 26, MUTE, 60, 760, 'l')
+    out.append(fr)
+    fr = canvas(GOLD); chrome(fr, 5, n, GOLD, tag); num_badge(fr, 4, GOLD)
+    rich(fr, 'Ojo con los *costos*', 170, 210, 60, 840, GOLD)
+    y = rich(fr, 'Con comisión, salir en tu entrada exacta es una pérdida pequeña. Tu breakeven real es entrada + costos.', 60, 330, 46, 960, GOLD, 'bold', TXT)
+    rows(fr, y + 50, [('Sale en la entrada', '−comisión'), ('Breakeven real', 'entrada + costos')], GOLD, rh=118, vcol=TXT)
+    out.append(fr)
+    out.append(cta_slide(acc, 'BE', '', 6, n, tag))
+    return 'breakeven', out
+
+# ================= CARRUSEL O · rutina post-mercado =================
+def car_post():
+    acc = UP; n = 6; tag = 'RUTINA'; out = []
+    fr = canvas(acc); chrome(fr, 1, n, acc, tag)
+    pill(fr, 'GUARDA ESTO', 160, 190, acc, WHITE, 28, 1, 'black')
+    y = rich(fr, 'Tu rutina *después* de operar, en 10 minutos.', 60, 320, 90, 960, acc)
+    rich(fr, 'Lo que haces al cerrar el día decide cómo operas mañana.', 60, y + 20, 38, 900, acc, 'semi', (200, 200, 206))
+    yy = y + 110
+    for j, (m, s_) in enumerate((('2 min', 'capturas'), ('3 min', 'números'), ('3 min', 'revisión'), ('2 min', 'mañana'))):
+        x = 60 + j * 245; rrect(fr, x, yy, 225, 200, 24, (28, 28, 33))
+        text(fr, m, 'black', 48, UP, x + 112, yy + 95, 'c'); text(fr, s_, 'semi', 28, TXT, x + 112, yy + 150, 'c')
+    out.append(fr)
+    steps = [('*Captura* cada trade', UP, 'Entrada, stop y salida marcados en el gráfico. Aunque haya sido una pérdida.',
+              [('Gráfico', 'antes y después'), ('Niveles', 'marcados')]),
+             ('Anota los *números*', BLUE, 'El resultado en R, no solo en dinero. Y si seguiste tu plan: sí o no.',
+              [('Resultado', 'en R'), ('¿Seguí el plan?', 'sí / no'), ('Trades del día', 'vs tu máximo')]),
+             ('Revisa *sin juzgarte*', GOLD, 'Una cosa que hiciste bien y un error. Solo uno, para trabajarlo mañana.',
+              [('Hice bien', '1 cosa'), ('Error', '1 cosa'), ('Cómo me sentí', 'calma / tilt')]),
+             ('Prepara *mañana*', DN, 'Niveles clave, noticias del día y tu horario. Así no improvisas al abrir.',
+              [('Niveles', 'marcados'), ('Noticias', 'con hora'), ('Ventana', 'definida')])]
+    for k, (ttl, col, body, rr) in enumerate(steps):
+        fr = canvas(col); chrome(fr, k + 2, n, col, tag); num_badge(fr, k + 1, col)
+        rich(fr, ttl, 170, 210, 58, 840, col)
+        y = rich(fr, body, 60, 330, 46, 960, col, 'bold', TXT)
+        rows(fr, y + 50, rr, col, rh=118, vcol=TXT)
+        out.append(fr)
+    out.append(cta_slide(acc, 'RUTINA', '', 6, n, tag))
+    return 'rutina_post_mercado', out
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     sel = sys.argv[2].split(',') if len(sys.argv) > 2 else None
-    for fn in (car_punto, car_apal, car_fut, car_dd, car_wr, car_ses, car_costos, car_ordenes, car_glos, car_check, car_micro, car_sr):
+    for fn in (car_punto, car_apal, car_fut, car_dd, car_wr, car_ses, car_costos, car_ordenes, car_glos, car_check, car_micro, car_sr, car_news, car_be, car_post):
         if sel and fn.__name__ not in sel: continue
         cid, slides = fn()
         for i, fr in enumerate(slides): save(fr, f'{OUT}/{cid}_{i + 1}.jpg')
