@@ -157,7 +157,7 @@ class Platform:
         for lab, v in ((() if self.compact else (('O', o), ('H', h_), ('L', l_), ('C', c_)))):
             text(fr, lab, 'semi', 22, MUTE, xx, hy + 52, 'l', a); xx += twidth(lab, 'semi', 22) + 6
             s = fmt(v, S.dec); text(fr, s, 'semi', 22, cc, xx, hy + 52, 'l', a); xx += twidth(s, 'semi', 22) + 18
-        ch = c_ - S.c[0][0]; s = '' if self.compact else f"{'+' if ch >= 0 else ''}{fmt(ch, S.dec)} ({ch / S.c[0][0] * 100:+.2f}%)"
+        ch = c_ - S.c[0][0]; s = '' if self.compact else (f"{'+' if ch >= 0 else ''}{fmt(ch, S.dec)}" + (f" ({ch / S.c[0][0] * 100:+.2f}%)" if abs(S.c[0][0]) > 1e-9 else ''))
         text(fr, s, 'semi', 22, UP if ch >= 0 else DN, xx + 4, hy + 52, 'l', a)
         # retícula + eje
         step = nice_step(self.hi - self.lo, 6); p = math.ceil(self.lo / step) * step

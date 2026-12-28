@@ -641,6 +641,79 @@
      "first_comment": "¿Qué haces al terminar de operar? 👇"
     }
    ]
+  },
+  {
+   "date": "2026-12-31",
+   "type": "video",
+   "id": "L16_winrate",
+   "file": "videos/lecciones/CaelumJournal_L16_winrate_vs_rb.mp4",
+   "yt_title": "Ganas 70% de tus trades y pierdes dinero #Shorts",
+   "caption": "Lección 16 · Win rate vs R:B ⚖️\n\nTrader A: gana 4 de 10 a 1:2 → +2R.\nTrader B: gana 7 de 10 pero solo 0.5R → +0.5R. Con 6 de 10, ya pierde.\nWin rate mínimo = 1 ÷ (1 + R:B): 1:1 → 50%, 1:2 → 33%, 1:3 → 25%.\n\nComenta \"WINRATE\" y te respondo 👇\n\n📌 Guárdalo para repasar.\n📤 Mándaselo a quien está empezando.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
+   "first_comment": "¿Qué miras más: win rate o R:B? 👇"
+  },
+  {
+   "date": "2026-12-31",
+   "type": "video",
+   "id": "L17_drawdown",
+   "file": "videos/lecciones/CaelumJournal_L17_drawdown.mp4",
+   "yt_title": "Pierdes 50%: necesitas +100% para volver #Shorts",
+   "caption": "Lección 17 · El drawdown 📉\n\nCuenta de $10,000: pierdes $1,000 (−10%) y necesitas +11.1% para volver.\n−20% pide +25%. −30% pide +43%. −50% pide +100%.\n10 pérdidas seguidas: con 1% por trade ≈ −10%; con 5% ≈ −40%.\n\nComenta \"DRAWDOWN\" y te respondo 👇\n\n📌 Guárdalo para repasar.\n📤 Mándaselo a quien está empezando.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
+   "first_comment": "¿Cuál ha sido tu peor drawdown? 👇"
+  },
+  {
+   "date": "2026-12-31",
+   "type": "video",
+   "id": "L18_fondeo",
+   "file": "videos/lecciones/CaelumJournal_L18_cuentas_fondeadas.mp4",
+   "yt_title": "Cómo funciona una cuenta fondeada #Shorts",
+   "caption": "Lección 18 · Cuentas fondeadas 🏦\n\nPagas una evaluación y llegas a un objetivo sin romper límites.\nEjemplo con $25,000: objetivo +8% ($2,000), pérdida diaria 5% ($1,250), total 10% (nunca bajar de $22,500).\nEn muchas de futuros el límite es trailing. Cada firma tiene reglas distintas: léelas antes de pagar.\n\nComenta \"FONDEO\" y te respondo 👇\n\n📌 Guárdalo para repasar.\n📤 Mándaselo a quien está empezando.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
+   "first_comment": "¿Ya intentaste un reto de fondeo? Sí / No 👇"
+  },
+  {
+   "date": "2027-01-01",
+   "type": "posts",
+   "items": [
+    {
+     "id": "rb_real",
+     "images": [
+      "posts/rb_real_1.jpg",
+      "posts/rb_real_2.jpg",
+      "posts/rb_real_3.jpg",
+      "posts/rb_real_4.jpg",
+      "posts/rb_real_5.jpg",
+      "posts/rb_real_6.jpg"
+     ],
+     "caption": "Tu R:B en el plan dice 1:2. ¿Y en la realidad? 📏\n\nPor qué se encoge, un ejemplo con números y cómo cambia tu win rate mínimo (33% → 44%).\n\nDesliza →\nComenta \"REAL\" y te respondo 👇\n📌 Guárdalo.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
+     "first_comment": "¿Sabes cuál es tu R:B real? 👇"
+    },
+    {
+     "id": "parciales",
+     "images": [
+      "posts/parciales_1.jpg",
+      "posts/parciales_2.jpg",
+      "posts/parciales_3.jpg",
+      "posts/parciales_4.jpg",
+      "posts/parciales_5.jpg",
+      "posts/parciales_6.jpg"
+     ],
+     "caption": "Tomar parciales: lo que ganas y lo que dejas ✂️\n\nOro, 20 oz: con parcial en +1R ganas +1.5R si llega al objetivo y +0.5R si regresa.\nSin parcial: +2R o 0R.\n\nDesliza →\nComenta \"PARCIAL\" y te respondo 👇\n📌 Guárdalo.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
+     "first_comment": "¿Tomas parciales o dejas correr todo? 👇"
+    },
+    {
+     "id": "errores_fondeada",
+     "images": [
+      "posts/errores_fondeada_1.jpg",
+      "posts/errores_fondeada_2.jpg",
+      "posts/errores_fondeada_3.jpg",
+      "posts/errores_fondeada_4.jpg",
+      "posts/errores_fondeada_5.jpg",
+      "posts/errores_fondeada_6.jpg",
+      "posts/errores_fondeada_7.jpg"
+     ],
+     "caption": "5 errores al pasar a cuenta fondeada ⚠️\n\nSubir el tamaño, correr al retiro, no leer las reglas nuevas, ignorar la consistencia y olvidar el trailing.\n\nDesliza →\nComenta \"FONDEADA\" y te respondo 👇\n📌 Guárdalo.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
+     "first_comment": "¿Cuál de los 5 te ha pasado? 👇"
+    }
+   ]
   }
  ]
 }

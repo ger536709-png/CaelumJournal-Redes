@@ -662,10 +662,100 @@ def car_post():
     out.append(cta_slide(acc, 'RUTINA', '', 6, n, tag))
     return 'rutina_post_mercado', out
 
+# ================= CARRUSEL P · tu R:B real =================
+def car_rbreal():
+    acc = GOLD; n = 6; tag = 'R:B REAL'; out = []
+    fr = canvas(acc); chrome(fr, 1, n, acc, tag)
+    pill(fr, 'GUARDA ESTO', 160, 190, acc, INK, 28, 1, 'black')
+    y = rich(fr, 'Tu R:B en el plan dice 1:2. *¿Y en la realidad?*', 60, 320, 90, 960, acc)
+    rich(fr, 'La diferencia entre lo que planeas y lo que cierras.', 60, y + 20, 38, 900, acc, 'semi', (200, 200, 206))
+    yy = y + 120
+    for j, (a1, b1, c1) in enumerate((('PLAN', '1:2', BLUE), ('REAL', '1:1.3', DN))):
+        x = 60 + j * 495; rrect(fr, x, yy, 465, 230, 26, (28, 28, 33))
+        text(fr, a1, 'xb', 34, MUTE, x + 232, yy + 70, 'c'); text(fr, b1, 'black', 96, c1, x + 232, yy + 185, 'c')
+    out.append(fr)
+    fr = canvas(acc); chrome(fr, 2, n, acc, tag); num_badge(fr, 1, acc)
+    rich(fr, 'Por qué *se encoge*', 170, 210, 60, 840, acc)
+    rows(fr, 300, [('Cierras antes del objetivo', 'miedo'), ('Alejas el stop', 'pérdida > 1R'), ('Deslizamiento y costos', 'te comen R')], acc, rh=130, vcol=TXT)
+    out.append(fr)
+    fr = canvas(BLUE); chrome(fr, 3, n, BLUE, tag); num_badge(fr, 2, BLUE)
+    rich(fr, 'Un *ejemplo*', 170, 210, 62, 840, BLUE)
+    rows(fr, 300, [('Ganancia promedio', '+1.4R', 'plan: +2R'), ('Pérdida promedio', '−1.1R', 'plan: −1R'), ('R:B real', '1:1.3', '1.4 ÷ 1.1')], BLUE, rh=150, vcol=TXT)
+    out.append(fr)
+    fr = canvas(DN); chrome(fr, 4, n, DN, tag); num_badge(fr, 3, DN)
+    rich(fr, 'Lo que *cambia*', 170, 210, 62, 840, DN)
+    y = rich(fr, 'Win rate mínimo = pérdida ÷ (pérdida + ganancia).', 60, 330, 44, 960, DN, 'bold', TXT)
+    rows(fr, y + 50, [('Con el plan (1R vs 2R)', '33%'), ('Con lo real (1.1R vs 1.4R)', '44%')], DN, rh=130, vcol=TXT)
+    text(fr, 'Con el mismo win rate, lo real puede pasar de ganar a perder.', 'med', 26, MUTE, 60, y + 360, 'l')
+    out.append(fr)
+    fr = canvas(UP); chrome(fr, 5, n, UP, tag); num_badge(fr, 4, UP)
+    rich(fr, 'Cómo *medirlo*', 170, 210, 62, 840, UP)
+    rows(fr, 300, [('Anota cada resultado', 'en R'), ('Ganancias y pérdidas', 'promedio aparte'), ('Compara con tu plan', 'cada semana')], UP, rh=130, vcol=TXT)
+    out.append(fr)
+    out.append(cta_slide(acc, 'REAL', '', 6, n, tag))
+    return 'rb_real', out
+
+# ================= CARRUSEL Q · parciales =================
+def car_parc():
+    acc = BLUE; n = 6; tag = 'PARCIALES'; out = []
+    fr = canvas(acc); chrome(fr, 1, n, acc, tag)
+    y = rich(fr, 'Tomar *parciales*: lo que ganas y lo que dejas.', 60, 300, 88, 960, acc)
+    rich(fr, 'Cerrar una parte de la posición antes del objetivo.', 60, y + 20, 38, 900, acc, 'semi', (200, 200, 206))
+    P, S = mini_chart(fr, 77, [(8, 4197, 1), (6, 4200, .8), (8, 4205.5, 1), (8, 4210.5, 1)], 4199, 60, 820, 960, 420, compact=True, extra=(4194, 4212))
+    P.position(fr, 'long', 14, 4200, 4195, 4210, .9, i1=29, qty_label='20 oz')
+    P.hline(fr, 4205, GOLD, 'parcial 10 oz', 1, x0=P.X(14), dash=True, th=2, tag=False)
+    out.append(fr)
+    fr = canvas(acc); chrome(fr, 2, n, acc, tag); num_badge(fr, 1, acc)
+    rich(fr, 'El *ejemplo*', 170, 210, 62, 840, acc)
+    rows(fr, 300, [('Oro: entrada 4,200', 'stop 4,195'), ('20 oz', '1R = $100'), ('Objetivo 4,210', '+2R = $200')], acc, rh=130, vcol=TXT)
+    out.append(fr)
+    fr = canvas(UP); chrome(fr, 3, n, UP, tag); num_badge(fr, 2, UP)
+    rich(fr, 'Si llega al *objetivo*', 170, 210, 58, 840, UP)
+    rows(fr, 300, [('10 oz en +1R (4,205)', '+$50'), ('10 oz en +2R (4,210)', '+$100'), ('Total con parcial', '+1.5R'), ('Sin parcial', '+2R')], UP, rh=125, vcol=TXT)
+    out.append(fr)
+    fr = canvas(GOLD); chrome(fr, 4, n, GOLD, tag); num_badge(fr, 3, GOLD)
+    rich(fr, 'Si *regresa* tras +1R', 170, 210, 58, 840, GOLD)
+    rows(fr, 300, [('Con parcial + stop a entrada', '+0.5R'), ('Sin parcial, stop a entrada', '0R'), ('Sin parcial ni breakeven', '−1R')], GOLD, rh=130, vcol=TXT)
+    text(fr, 'Sin contar comisiones.', 'med', 26, MUTE, 60, 720, 'l')
+    out.append(fr)
+    fr = canvas(acc); chrome(fr, 5, n, acc, tag); num_badge(fr, 4, acc)
+    rich(fr, 'La *regla*', 170, 210, 62, 840, acc)
+    y = rich(fr, 'Los parciales bajan la variación de tus resultados, pero también tu R promedio. Decide antes y escríbelo en tu plan.', 60, 330, 46, 960, acc, 'bold', TXT)
+    rows(fr, y + 50, [('Cuándo', 'nivel fijo (ej. +1R)'), ('Cuánto', '% fijo (ej. 50%)')], acc, rh=120, vcol=TXT)
+    out.append(fr)
+    out.append(cta_slide(acc, 'PARCIAL', '', 6, n, tag))
+    return 'parciales', out
+
+# ================= CARRUSEL R · errores al pasar a fondeada =================
+def car_errf():
+    acc = DN; n = 7; tag = 'FONDEADA'; out = []
+    fr = canvas(acc); chrome(fr, 1, n, acc, tag)
+    pill(fr, 'GUARDA ESTO', 160, 190, acc, WHITE, 28, 1, 'black')
+    y = rich(fr, '5 errores al pasar a *cuenta fondeada*.', 60, 320, 92, 960, acc)
+    y = rich(fr, 'Pasar el reto es la mitad. Mantener la cuenta es la otra.', 60, y + 20, 38, 900, acc, 'semi', (200, 200, 206))
+    for j, s_ in enumerate(('Subir el tamaño', 'Correr al retiro', 'No leer las reglas nuevas', 'Ignorar la consistencia', 'Olvidar el trailing')):
+        yy = y + 60 + j * 88; rrect(fr, 60, yy, W - 120, 72, 18, (28, 28, 33))
+        text(fr, str(j + 1), 'black', 36, acc, 100, yy + 49, 'c'); text(fr, s_, 'bold', 32, TXT, 140, yy + 48, 'l')
+    out.append(fr)
+    errs = [('Subir el *tamaño*', 'Pasaste con 0.5% por trade. No cambies a 2% porque "ya es real".', [('Riesgo en el reto', '0.5%'), ('Riesgo en la fondeada', 'el mismo')]),
+            ('Correr al *retiro*', 'Operar de más para cobrar rápido es la forma más rápida de perder la cuenta.', [('Trades por día', 'tu máximo'), ('Meta', 'consistencia')]),
+            ('No leer las *reglas nuevas*', 'Muchas firmas cambian reglas en la fondeada: noticias, consistencia, días de retiro.', [('Antes de operar', 'lee todo'), ('Duda', 'pregunta a soporte')]),
+            ('Ignorar la *consistencia*', 'Algunas firmas limitan cuánto puede pesar tu mejor día sobre el total.', [('Un día gigante', 'puede frenar tu retiro'), ('Mejor', 'días parecidos')]),
+            ('Olvidar el *trailing*', 'En muchas de futuros el límite sube con tu cuenta. Tu colchón real es menor de lo que crees.', [('Colchón real', 'balance − límite'), ('Revísalo', 'cada día')])]
+    cols = [GOLD, BLUE, DN, GOLD, BLUE]
+    for k, (ttl, body, rr) in enumerate(errs):
+        col = cols[k]; fr = canvas(col); chrome(fr, k + 2, n, col, tag); num_badge(fr, k + 1, col)
+        rich(fr, ttl, 170, 210, 58, 840, col)
+        y = rich(fr, body, 60, 330, 46, 960, col, 'bold', TXT)
+        rows(fr, y + 50, rr, col, rh=120, vcol=TXT)
+        out.append(fr)
+    out.append(cta_slide(UP, 'FONDEADA', '', 7, n, tag))
+    return 'errores_fondeada', out
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     sel = sys.argv[2].split(',') if len(sys.argv) > 2 else None
-    for fn in (car_punto, car_apal, car_fut, car_dd, car_wr, car_ses, car_costos, car_ordenes, car_glos, car_check, car_micro, car_sr, car_news, car_be, car_post):
+    for fn in (car_punto, car_apal, car_fut, car_dd, car_wr, car_ses, car_costos, car_ordenes, car_glos, car_check, car_micro, car_sr, car_news, car_be, car_post, car_rbreal, car_parc, car_errf):
         if sel and fn.__name__ not in sel: continue
         cid, slides = fn()
         for i, fr in enumerate(slides): save(fr, f'{OUT}/{cid}_{i + 1}.jpg')
