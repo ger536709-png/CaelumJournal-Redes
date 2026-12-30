@@ -752,10 +752,84 @@ def car_errf():
     out.append(cta_slide(UP, 'FONDEADA', '', 7, n, tag))
     return 'errores_fondeada', out
 
+# ================= CARRUSEL S · tamaño de posición =================
+def car_size():
+    acc = BLUE; n = 6; tag = 'TAMAÑO'; out = []
+    fr = canvas(acc); chrome(fr, 1, n, acc, tag)
+    pill(fr, 'GUARDA ESTO', 160, 190, acc, WHITE, 28, 1, 'black')
+    y = rich(fr, 'Cómo calcular *cuánto* comprar en cada trade.', 60, 320, 90, 960, acc)
+    rich(fr, 'Primero decides cuánto arriesgar. El tamaño sale de ahí.', 60, y + 20, 38, 900, acc, 'semi', (200, 200, 206))
+    rrect(fr, 60, y + 120, W - 120, 220, 28, (24, 30, 52))
+    text(fr, 'Tamaño =', 'black', 48, TXT, W / 2, y + 195, 'c')
+    text(fr, 'riesgo $ ÷ (stop × valor por punto)', 'black', 40, BLUE, W / 2, y + 280, 'c')
+    out.append(fr)
+    ex = [('*Oro* (CFD)', GOLD, [('Riesgo', '$100'), ('Stop', '$5'), ('1 lote = 100 oz', '$100 por $1'), ('Tamaño', '0.20 lotes')], '100 ÷ (5 × 100) = 0.20'),
+          ('*Nasdaq* (micro)', BLUE, [('Riesgo', '$100'), ('Stop', '25 puntos'), ('MNQ', '$2 por punto'), ('Tamaño', '2 MNQ')], '100 ÷ (25 × 2) = 2'),
+          ('*EURUSD*', UP, [('Riesgo', '$100'), ('Stop', '20 pips'), ('1 lote', '$10 por pip'), ('Tamaño', '0.50 lotes')], '100 ÷ (20 × 10) = 0.50')]
+    for k, (ttl, col, rr, eq) in enumerate(ex):
+        fr = canvas(col); chrome(fr, k + 2, n, col, tag); num_badge(fr, k + 1, col)
+        rich(fr, ttl, 170, 210, 62, 840, col)
+        y = rows(fr, 300, rr, col, rh=118, vcol=TXT)
+        rrect(fr, 60, y + 30, W - 120, 120, 24, (28, 28, 33)); text(fr, eq, 'black', 44, col, W / 2, y + 108, 'c')
+        out.append(fr)
+    fr = canvas(DN); chrome(fr, 5, n, DN, tag); num_badge(fr, 4, DN)
+    rich(fr, 'Si no da *exacto*', 170, 210, 60, 840, DN)
+    y = rich(fr, 'Redondea hacia abajo. Si el stop es tan grande que ni el tamaño mínimo cabe en tu riesgo, ese trade no es para tu cuenta.', 60, 330, 46, 960, DN, 'bold', TXT)
+    rows(fr, y + 50, [('2.6 contratos', '→ 2'), ('Mínimo > tu riesgo', 'no entras')], DN, rh=120, vcol=TXT)
+    out.append(fr)
+    out.append(cta_slide(acc, 'TAMAÑO', '', 6, n, tag))
+    return 'tamano_posicion', out
+
+# ================= CARRUSEL T · plan de trading en 1 página =================
+def car_plan():
+    acc = UP; n = 6; tag = 'PLAN'; out = []
+    fr = canvas(acc); chrome(fr, 1, n, acc, tag)
+    pill(fr, 'GUARDA ESTO', 160, 190, acc, WHITE, 28, 1, 'black')
+    y = rich(fr, 'Tu plan de trading *en 1 página*.', 60, 320, 92, 960, acc)
+    rich(fr, '8 respuestas que tienes que escribir antes de operar.', 60, y + 20, 38, 900, acc, 'semi', (200, 200, 206))
+    for j, s_ in enumerate(('Qué opero', 'Cuándo', 'Qué setup', 'Cuánto arriesgo', 'Cuándo paro', 'Cómo gestiono', 'Cómo reviso', 'Qué cambio')):
+        x = 60 + (j % 2) * 490; yy = y + 70 + (j // 2) * 92
+        rrect(fr, x, yy, 470, 76, 18, (28, 28, 33)); text(fr, str(j + 1), 'black', 34, UP, x + 36, yy + 50, 'c'); text(fr, s_, 'bold', 30, TXT, x + 70, yy + 49, 'l')
+    out.append(fr)
+    pages_ = [('*Qué* y *cuándo*', BLUE, [('Mercados', 'ej. oro y Nasdaq'), ('Horario', 'ej. 07:00 – 10:00'), ('No opero', 'noticias fuertes')]),
+              ('Tu *setup*', GOLD, [('Contexto', 'tendencia en 1 h'), ('Zona', 'nivel marcado'), ('Gatillo', 'vela de confirmación')]),
+              ('Tu *riesgo*', DN, [('Por trade', 'ej. 0.5%'), ('Límite diario', 'ej. 2 pérdidas'), ('Trades por día', 'máximo 3')]),
+              ('Gestión y *revisión*', UP, [('Stop', 'del otro lado de la zona'), ('Objetivo', 'siguiente nivel'), ('Revisión', 'cada viernes')])]
+    for k, (ttl, col, rr) in enumerate(pages_):
+        fr = canvas(col); chrome(fr, k + 2, n, col, tag); num_badge(fr, k + 1, col)
+        rich(fr, ttl, 170, 210, 60, 840, col)
+        rows(fr, 300, rr, col, rh=130, vcol=TXT)
+        text(fr, 'Ejemplos: cambia cada valor por el tuyo.', 'med', 26, MUTE, 60, 720, 'l')
+        out.append(fr)
+    out.append(cta_slide(acc, 'PLAN', '', 6, n, tag))
+    return 'plan_trading', out
+
+# ================= CARRUSEL U · liquidez en 4 slides =================
+def car_liq():
+    acc = GOLD; n = 6; tag = 'LIQUIDEZ'; out = []
+    fr = canvas(acc); chrome(fr, 1, n, acc, tag)
+    y = rich(fr, 'Liquidez y barridos en *4 slides*.', 60, 300, 90, 960, acc)
+    rich(fr, 'Por qué el precio toca tu stop y luego se va.', 60, y + 20, 38, 900, acc, 'semi', (200, 200, 206))
+    P, S = mini_chart(fr, 88, [(8, 4199, 1), (8, 4194.4, 1), (8, 4201, 1), (6, 4194.6, 1), (1, 4196, 2.2), (8, 4205, 1)], 4199, 60, 820, 960, 420, compact=True, extra=(4190, 4207))
+    P.hline(fr, 4194.2, GOLD, 'mínimos iguales', 1, tag=False)
+    out.append(fr)
+    pages_ = [('Qué *es*', BLUE, 'Donde hay muchas órdenes esperando: stops y órdenes pendientes.', [('Arriba de máximos', 'stops de cortos'), ('Abajo de mínimos', 'stops de largos')]),
+              ('Dónde *se junta*', GOLD, 'En lo que todos ven: máximos y mínimos del día, dobles techos y suelos, niveles redondos.', [('Mínimos iguales', 'mucha liquidez'), ('Nivel redondo', 'ej. 4,200')]),
+              ('Barrido vs *ruptura*', DN, 'Lo que decide es el cierre de la vela.', [('Mecha fuera, cierra dentro', 'barrido'), ('Cierra fuera y sigue', 'ruptura')]),
+              ('Y tu *stop*', UP, 'Si está justo en el nivel obvio, es parte de esa liquidez. Dale espacio del otro lado de la zona.', [('Stop en el nivel', 'fácil de tomar'), ('Stop con espacio', 'más aire')])]
+    for k, (ttl, col, body, rr) in enumerate(pages_):
+        fr = canvas(col); chrome(fr, k + 2, n, col, tag); num_badge(fr, k + 1, col)
+        rich(fr, ttl, 170, 210, 60, 840, col)
+        y = rich(fr, body, 60, 330, 46, 960, col, 'bold', TXT)
+        rows(fr, y + 50, rr, col, rh=120, vcol=TXT)
+        out.append(fr)
+    out.append(cta_slide(acc, 'LIQUIDEZ', '', 6, n, tag))
+    return 'liquidez_4', out
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     sel = sys.argv[2].split(',') if len(sys.argv) > 2 else None
-    for fn in (car_punto, car_apal, car_fut, car_dd, car_wr, car_ses, car_costos, car_ordenes, car_glos, car_check, car_micro, car_sr, car_news, car_be, car_post, car_rbreal, car_parc, car_errf):
+    for fn in (car_punto, car_apal, car_fut, car_dd, car_wr, car_ses, car_costos, car_ordenes, car_glos, car_check, car_micro, car_sr, car_news, car_be, car_post, car_rbreal, car_parc, car_errf, car_size, car_plan, car_liq):
         if sel and fn.__name__ not in sel: continue
         cid, slides = fn()
         for i, fr in enumerate(slides): save(fr, f'{OUT}/{cid}_{i + 1}.jpg')

@@ -714,6 +714,78 @@
      "first_comment": "¿Cuál de los 5 te ha pasado? 👇"
     }
    ]
+  },
+  {
+   "date": "2027-01-02",
+   "type": "video",
+   "id": "L19_ob",
+   "file": "videos/lecciones/CaelumJournal_L19_order_block.mp4",
+   "yt_title": "Order Block explicado fácil #Shorts",
+   "caption": "Lección 19 · Order Block 🧱\n\nAlcista: la última vela bajista antes de un impulso que rompe un máximo. Bajista: al revés.\nSe marca de su máximo a su mínimo; muchas veces el precio regresa (mitigación).\nEjemplo: zona 4,197–4,201, impulso a 4,212 que rompe 4,206.\nEs una zona, no una garantía.\n\nComenta \"OB\" y te respondo 👇\n\n📌 Guárdalo para repasar.\n📤 Mándaselo a quien está empezando.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
+   "first_comment": "¿Usas order blocks en tu análisis? 👇"
+  },
+  {
+   "date": "2027-01-02",
+   "type": "video",
+   "id": "L20_fvg",
+   "file": "videos/lecciones/CaelumJournal_L20_fair_value_gap.mp4",
+   "yt_title": "Fair Value Gap: el hueco que deja el precio #Shorts",
+   "caption": "Lección 20 · Fair Value Gap 🕳️\n\n3 velas: en uno alcista, el máximo de la vela 1 no toca el mínimo de la vela 3.\nEjemplo: 4,202 y 4,205 → hueco de $3.\nMuchas veces el precio regresa a rellenarlo, pero no siempre. Úsalo con estructura y niveles.\n\nComenta \"FVG\" y te respondo 👇\n\n📌 Guárdalo para repasar.\n📤 Mándaselo a quien está empezando.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
+   "first_comment": "¿Marcas FVG en tu gráfico? 👇"
+  },
+  {
+   "date": "2027-01-02",
+   "type": "video",
+   "id": "L21_gestion",
+   "file": "videos/lecciones/CaelumJournal_L21_gestion_posicion.mp4",
+   "yt_title": "Cómo manejar un trade abierto #Shorts",
+   "caption": "Lección 21 · Gestión de la posición 🎛️\n\nBreakeven, parciales y stop que sigue al precio.\nEjemplo: entrada 4,200, stop 4,195, 20 oz. En +1R cierras 10 oz (+$50) y llevas el stop a 4,200. El resto sale en 4,208 (+$80).\nTotal: +$130 = +1.3R.\n\nComenta \"GESTIÓN\" y te respondo 👇\n\n📌 Guárdalo para repasar.\n📤 Mándaselo a quien está empezando.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
+   "first_comment": "¿Qué haces cuando tu trade va +1R? 👇"
+  },
+  {
+   "date": "2027-01-03",
+   "type": "posts",
+   "items": [
+    {
+     "id": "tamano_posicion",
+     "images": [
+      "posts/tamano_posicion_1.jpg",
+      "posts/tamano_posicion_2.jpg",
+      "posts/tamano_posicion_3.jpg",
+      "posts/tamano_posicion_4.jpg",
+      "posts/tamano_posicion_5.jpg",
+      "posts/tamano_posicion_6.jpg"
+     ],
+     "caption": "Cómo calcular cuánto comprar en cada trade 🧮\n\nTamaño = riesgo $ ÷ (stop × valor por punto).\nOro 0.20 lotes, Nasdaq 2 MNQ y EURUSD 0.50 lotes con el mismo riesgo de $100.\n\nDesliza →\nComenta \"TAMAÑO\" y te respondo 👇\n📌 Guárdalo.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
+     "first_comment": "¿Calculas tu tamaño o usas siempre el mismo? 👇"
+    },
+    {
+     "id": "plan_trading",
+     "images": [
+      "posts/plan_trading_1.jpg",
+      "posts/plan_trading_2.jpg",
+      "posts/plan_trading_3.jpg",
+      "posts/plan_trading_4.jpg",
+      "posts/plan_trading_5.jpg",
+      "posts/plan_trading_6.jpg"
+     ],
+     "caption": "Tu plan de trading en 1 página 📝\n\nQué opero, cuándo, qué setup, cuánto arriesgo, cuándo paro, cómo gestiono, cómo reviso y qué cambio.\n\nDesliza →\nComenta \"PLAN\" y te respondo 👇\n📌 Guárdalo.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
+     "first_comment": "¿Tienes tu plan escrito? Sí / No 👇"
+    },
+    {
+     "id": "liquidez_4",
+     "images": [
+      "posts/liquidez_4_1.jpg",
+      "posts/liquidez_4_2.jpg",
+      "posts/liquidez_4_3.jpg",
+      "posts/liquidez_4_4.jpg",
+      "posts/liquidez_4_5.jpg",
+      "posts/liquidez_4_6.jpg"
+     ],
+     "caption": "Liquidez y barridos en 4 slides 💧\n\nQué es, dónde se junta, barrido vs ruptura y qué hacer con tu stop.\n\nDesliza →\nComenta \"LIQUIDEZ\" y te respondo 👇\n📌 Guárdalo.\n\n@caelumjournal\nInformación general, no asesoría financiera.\n\n#trading #tradingparaprincipiantes #daytrading #cuentafondeada #aprendetrading",
+     "first_comment": "¿Dónde pones tu stop: en el nivel o con espacio? 👇"
+    }
+   ]
   }
  ]
 }
