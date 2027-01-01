@@ -826,10 +826,94 @@ def car_liq():
     out.append(cta_slide(acc, 'LIQUIDEZ', '', 6, n, tag))
     return 'liquidez_4', out
 
+# ================= CARRUSEL V · rutina pre-mercado =================
+def car_pre():
+    acc = BLUE; n = 6; tag = 'PREMERCADO'; out = []
+    fr = canvas(acc); chrome(fr, 1, n, acc, tag)
+    pill(fr, 'GUARDA ESTO', 160, 190, acc, WHITE, 28, 1, 'black')
+    y = rich(fr, 'Tu rutina *antes* de operar, en 15 minutos.', 60, 320, 90, 960, acc)
+    rich(fr, 'Llegar con un plan cambia cómo tomas cada decisión.', 60, y + 20, 38, 900, acc, 'semi', (200, 200, 206))
+    yy = y + 110
+    for j, (m, s_) in enumerate((('3 min', 'contexto'), ('4 min', 'niveles'), ('3 min', 'noticias'), ('5 min', 'plan'))):
+        x = 60 + j * 245; rrect(fr, x, yy, 225, 200, 24, (28, 28, 33))
+        text(fr, m, 'black', 48, BLUE, x + 112, yy + 95, 'c'); text(fr, s_, 'semi', 28, TXT, x + 112, yy + 150, 'c')
+    out.append(fr)
+    steps = [('Mira el *contexto*', BLUE, 'Empieza en la temporalidad grande: ¿tendencia o rango? Eso decide qué buscas hoy.',
+              [('4H o diario', 'tendencia o rango'), ('Sesgo del día', 'compras / ventas / nada')]),
+             ('Marca tus *niveles*', GOLD, 'Solo los que vas a usar. Menos líneas, más claridad.',
+              [('Ayer', 'máximo y mínimo'), ('Asia', 'máximo y mínimo'), ('Zonas claras', '2 o 3')]),
+             ('Revisa las *noticias*', DN, 'Anota la hora de los datos fuertes en hora de México. Cerca de esa hora no entras.',
+              [('Alto impacto', 'con su hora'), ('Sin trades', 'ej. ±15 min')]),
+             ('Escribe tu *plan del día*', UP, 'Qué setup esperas, dónde, cuánto arriesgas y cuándo paras.',
+              [('Setup', 'cuál y dónde'), ('Riesgo', 'ej. 0.5% por trade'), ('Paro si', 'ej. 2 pérdidas')])]
+    for k, (ttl, col, body, rr) in enumerate(steps):
+        fr = canvas(col); chrome(fr, k + 2, n, col, tag); num_badge(fr, k + 1, col)
+        rich(fr, ttl, 170, 210, 58, 840, col)
+        y = rich(fr, body, 60, 330, 46, 960, col, 'bold', TXT)
+        rows(fr, y + 50, rr, col, rh=118, vcol=TXT)
+        out.append(fr)
+    out.append(cta_slide(acc, 'PREMERCADO', '', 6, n, tag))
+    return 'rutina_pre_mercado', out
+
+# ================= CARRUSEL W · cuándo NO operar =================
+def car_nop():
+    acc = DN; n = 6; tag = 'NO OPERAR'; out = []
+    fr = canvas(acc); chrome(fr, 1, n, acc, tag)
+    y = rich(fr, 'Cuándo *NO* operar: 12 momentos.', 60, 320, 92, 960, acc)
+    rich(fr, 'No operar también es una decisión de trading.', 60, y + 20, 38, 900, acc, 'semi', (200, 200, 206))
+    for j, (s_, c) in enumerate((('El mercado', GOLD), ('Tu estado', DN), ('Tus reglas', BLUE), ('Sin setup', UP))):
+        x = 60 + (j % 2) * 490; yy = y + 80 + (j // 2) * 110
+        rrect(fr, x, yy, 470, 92, 20, (28, 28, 33)); rrect(fr, x, yy, 8, 92, 4, c); text(fr, s_, 'bold', 34, TXT, x + 40, yy + 58, 'l')
+    out.append(fr)
+    pages_ = [('Por *el mercado*', GOLD, 'Momentos en que el precio no se comporta como tu setup espera.',
+               [('Noticia fuerte en minutos', 'espera'), ('Fuera de tu horario', 'espera'), ('Feriado o cierre corto', 'espera')]),
+              ('Por *tu estado*', DN, 'Tu cabeza también es una condición de mercado.',
+               [('Cansado o sin dormir', 'no'), ('Enojado tras una pérdida', 'no'), ('Necesitas ese dinero hoy', 'no')]),
+              ('Por *tus reglas*', BLUE, 'Si llegaste a un límite, el día terminó. Sin excepciones.',
+               [('Límite diario tocado', 'cierra'), ('Máximo de trades', 'cierra'), ('Regla de pérdidas seguidas', 'cierra')]),
+              ('Sin *setup*', UP, 'Esperar es parte del plan. El mercado abre todos los días.',
+               [('No hay setup', 'espera'), ('Setup a medias', 'no cuenta'), ('"Por si acaso"', 'no')])]
+    for k, (ttl, col, body, rr) in enumerate(pages_):
+        fr = canvas(col); chrome(fr, k + 2, n, col, tag); num_badge(fr, k + 1, col)
+        rich(fr, ttl, 170, 210, 60, 840, col)
+        y = rich(fr, body, 60, 330, 46, 960, col, 'bold', TXT)
+        rows(fr, y + 50, rr, col, rh=118, vcol=col)
+        out.append(fr)
+    out.append(cta_slide(acc, 'NO OPERAR', '', 6, n, tag))
+    return 'cuando_no_operar', out
+
+# ================= CARRUSEL X · temporalidades =================
+def car_tf():
+    acc = BLUE; n = 6; tag = 'TEMPORALIDADES'; out = []
+    fr = canvas(acc); chrome(fr, 1, n, acc, tag)
+    y = rich(fr, 'Temporalidades *de arriba hacia abajo*.', 60, 300, 88, 960, acc)
+    rich(fr, 'La grande decide la dirección. La chica, solo el momento.', 60, y + 20, 38, 900, acc, 'semi', (200, 200, 206))
+    for j, (tf_, s_, c) in enumerate((('4H', 'dirección', BLUE), ('1H', 'zona', GOLD), ('15m', 'entrada', UP))):
+        yy = y + 150 + j * 130; x = 60 + j * 90
+        rrect(fr, x, yy, W - 120 - j * 180, 110, 22, (28, 28, 33)); rrect(fr, x, yy, 8, 110, 4, c)
+        text(fr, tf_, 'black', 52, c, x + 40, yy + 74, 'l'); text(fr, s_, 'bold', 36, TXT, x + W - 120 - j * 180 - 36, yy + 70, 'r')
+    out.append(fr)
+    pages_ = [('*4H*: la dirección', BLUE, 'Cómo van los máximos y mínimos te dice qué buscar.',
+               [('Cada vez más altos', 'compras'), ('Cada vez más bajos', 'ventas'), ('Sin orden claro', 'rango')]),
+              ('*1H*: la zona', GOLD, 'Dónde te interesa entrar a favor de esa dirección.',
+               [('Dirección bajista', 'zona arriba'), ('Dirección alcista', 'zona abajo')]),
+              ('*15m*: la entrada', UP, 'Dentro de la zona esperas la señal de tu plan. El stop va del otro lado de la zona.',
+               [('Señal', 'la de tu plan'), ('Stop', 'fuera de la zona')]),
+              ('Combinaciones *comunes*', DN, 'Guía común: cada temporalidad, de 4 a 6 veces la siguiente.',
+               [('Swing', 'semana · día · 4H'), ('Intradía', '4H · 1H · 15m'), ('Corto plazo', '1H · 15m · 3m')])]
+    for k, (ttl, col, body, rr) in enumerate(pages_):
+        fr = canvas(col); chrome(fr, k + 2, n, col, tag); num_badge(fr, k + 1, col)
+        rich(fr, ttl, 170, 210, 60, 840, col)
+        y = rich(fr, body, 60, 330, 46, 960, col, 'bold', TXT)
+        rows(fr, y + 50, rr, col, rh=118, vcol=TXT)
+        out.append(fr)
+    out.append(cta_slide(acc, 'TEMPORALIDADES', '', 6, n, tag))
+    return 'temporalidades', out
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     sel = sys.argv[2].split(',') if len(sys.argv) > 2 else None
-    for fn in (car_punto, car_apal, car_fut, car_dd, car_wr, car_ses, car_costos, car_ordenes, car_glos, car_check, car_micro, car_sr, car_news, car_be, car_post, car_rbreal, car_parc, car_errf, car_size, car_plan, car_liq):
+    for fn in (car_punto, car_apal, car_fut, car_dd, car_wr, car_ses, car_costos, car_ordenes, car_glos, car_check, car_micro, car_sr, car_news, car_be, car_post, car_rbreal, car_parc, car_errf, car_size, car_plan, car_liq, car_pre, car_nop, car_tf):
         if sel and fn.__name__ not in sel: continue
         cid, slides = fn()
         for i, fr in enumerate(slides): save(fr, f'{OUT}/{cid}_{i + 1}.jpg')
